@@ -219,30 +219,61 @@ export const campaignTopLists: Record<string, TopListCampaign> = {
       {
         name: "Soap Voice Clean & Capture Bundle",
         tagline: "Clean up spoken voice and create instant transcripts",
-        href: "https://www.musehub.com/bundle/soap-voice-recording-bundle?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_101126_crosslink&utm_content=top-trending-plugins",
+        href: "https://www.musehub.com/bundle/soap-voice-recording-bundle?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_291026_crosslink&utm_content=top-trending-plugins",
       },
       {
         name: "MuseFX",
         tagline: "Essential collection of mix effects",
-        href: "https://www.musehub.com/plugin/musefx?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_101126_crosslink&utm_content=top-trending-plugins",
+        href: "https://www.musehub.com/plugin/musefx?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_291026_crosslink&utm_content=top-trending-plugins",
       },
       {
         name: "Speaker Splitter Pro",
         tagline: "Automatically split mixed-speaker audio into separate tracks",
-        href: "https://www.musehub.com/plugin/speaker-splitter-pro?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_101126_crosslink&utm_content=top-trending-plugins",
+        href: "https://www.musehub.com/plugin/speaker-splitter-pro?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_291026_crosslink&utm_content=top-trending-plugins",
       },
       {
         name: "Trinity EQ",
         tagline: "Shape your sound with precision and warmth",
-        href: "https://www.musehub.com/plugin/trinity-eq?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_101126_crosslink&utm_content=top-trending-plugins",
+        href: "https://www.musehub.com/plugin/trinity-eq?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_291026_crosslink&utm_content=top-trending-plugins",
       },
       {
         name: "Voice by Auribus",
         tagline: "AI-powered professional vocals",
-        href: "https://www.musehub.com/plugin/auribus?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_101126_crosslink&utm_content=top-trending-plugins",
+        href: "https://www.musehub.com/plugin/auribus?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_291026_crosslink&utm_content=top-trending-plugins",
       },
     ],
     startDate: "2026-10-29",
     endDate: "2026-11-27",
+  },
+  topList20261127: {
+    items: [
+      {
+        name: "Soap Voice Cleaner",
+        tagline: "Clean up spoken voice in 3 simple clicks",
+        href: "https://www.musehub.com/plugin/soap-voice-cleaner?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_271126_crosslink&utm_content=top-trending-plugins",
+      },
+      {
+        name: "MuseFX",
+        tagline: "Essential collection of mix effects",
+        href: "https://www.musehub.com/plugin/musefx?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_271126_crosslink&utm_content=top-trending-plugins",
+      },
+      {
+        name: "LANDR FX Voice",
+        tagline: "One knob for polished, studio-quality vocals",
+        href: "https://www.musehub.com/plugin/landr-fx-voice?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_271126_crosslink&utm_content=top-trending-plugins",
+      },
+      {
+        name: "De-Space",
+        tagline: "Clean up room sound, background noise and tone in one plugin",
+        href: "https://www.musehub.com/plugin/de-space-507?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_271126_crosslink&utm_content=top-trending-plugins",
+      },
+      {
+        name: "S1 De-Esser",
+        tagline: "Tame harsh sibilance while keeping vocals clear",
+        href: "https://www.musehub.com/plugin/s1-de-esser?utm_medium=referral&utm_source=AU&utm_campaign=MH_WW_REF_AU_WEB_ALL_271126_crosslink&utm_content=top-trending-plugins",
+      },
+    ],
+    startDate: "2026-11-27",
+    endDate: "2026-12-27",
   },
 };
