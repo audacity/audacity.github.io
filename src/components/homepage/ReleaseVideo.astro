@@ -14,6 +14,8 @@ import soapIcon from "../../assets/img/plugins/soap-voice-clean-capture.png";
 import museFxIcon from "../../assets/img/plugins/musefx.png";
 import speakerSplitterIcon from "../../assets/img/plugins/speaker-splitter-pro.png";
 import trinityEqIcon from "../../assets/img/plugins/trinity-eq.png";
+import landrFxVoiceIcon from "../../assets/img/plugins/landr-fx-voice.png";
+import deSpaceIcon from "../../assets/img/plugins/de-space.png";
 
 const t = useTranslations(Astro.currentLocale);
 
@@ -38,8 +40,10 @@ const plugins = getTopPlugins()
    its MuseHub slug (the last path segment of the link). The tiles follow the
    Figma frame: the Soap bundle's art is cut out on a yellow tile, Speaker
    Splitter's is a crop of its store art with the "Pro" label painted over, and
-   Trinity EQ's is a 40×28 picture on a navy tile. Entries with no art here
-   get a plain tile. */
+   Trinity EQ's is a 40×28 picture on a navy tile. Soap Voice Cleaner's store
+   icon is the same spray bottle as the bundle's, so it shares that tile; LANDR
+   FX Voice and De-Space are centre crops of their store icons. Entries with no
+   art here get a plain tile. */
 type PluginArt = {
   icon: ImageMetadata;
   tile?: "soap" | "speaker-splitter" | "trinity";
@@ -52,6 +56,9 @@ const pluginArt: Record<string, PluginArt> = {
     tile: "speaker-splitter",
   },
   "trinity-eq": { icon: trinityEqIcon, tile: "trinity" },
+  "soap-voice-cleaner": { icon: soapIcon, tile: "soap" },
+  "landr-fx-voice": { icon: landrFxVoiceIcon },
+  "de-space-507": { icon: deSpaceIcon },
 };
 const slugOf = (href: string) =>
   new URL(href).pathname.split("/").filter(Boolean).pop() ?? "";
