@@ -49,7 +49,7 @@ No, Audacity is free for everyone. If you found yourself paying for Audacity, on
 Audacity is tested compatible with the following operating systems:
 
 - Windows 10 & 11, with Vista, 7 and 8.1 believed to work
-- MacOS 12 & 13, with OS X versions since 10.9 believed to still work
+- macOS 13 (Ventura) or later. Audacity 3.7.9 is the last version for macOS 12 and earlier; it is on the [older versions](/download/older-versions) page
 - Linux: Ubuntu 22.04, with most major distributions believed to work.
 
 ### Is Audacity only available for desktop?

@@ -2,8 +2,17 @@
 import DownloadPageLayout from "../../layouts/DownloadPageLayout.astro";
 import { audacityReleases } from "../../assets/data/audacityReleases";
 import { museHubReleases } from "../../assets/data/museHubReleases";
+import { olderReleases } from "../../assets/data/olderReleases";
 
 const { mac, version } = audacityReleases;
+
+/*
+  Audacity 4 needs macOS 13. The last 3.x release is the one for anything
+  older, read off the release data so it isn't a second hand-maintained
+  version number. Its GitHub release page is linked rather than the universal
+  dmg: macOS 10.14 and earlier need the Intel-only build from the same page.
+*/
+const lastV3 = olderReleases.find((r) => r.version.startsWith("3."));
 ---
 
 <DownloadPageLayout
@@ -16,19 +25,35 @@ const { mac, version } = audacityReleases;
   iconName="apple"
   iconColor="text-black"
 >
+  <Fragment slot="requirements">
+    <p>Requires macOS 13 (Ventura) or later.</p>
+    {
+      lastV3 && (
+        <p>
+          macOS 12 and earlier: Audacity{" "}
+          <a
+            class="text-text-primary underline underline-offset-4 decoration-text-primary/40 hover:text-accent hover:decoration-accent transition-colors"
+            href={lastV3.releaseUrl}
+            target="_blank"
+            rel="noopener"
+          >
+            {lastV3.version}
+          </a>{" "}
+          is the last version that runs on them.
+        </p>
+      )
+    }
+  </Fragment>
+
   <h3 class="text-18 lg:text-24 text-text-primary font-semibold">
     About these downloads
   </h3>
   <h4 class="mt-4 md:mt-8">System requirements</h4>
   <p class="mt-2">
-    Audacity is tested on macOS 14 & 15, and may also work on any macOS release
-    from macOS 10.11 El Capitan onward. Both Intel (x86_64) and Apple Silicon
-    (ARM 64) versions are available, as well as a universal binary. There are no
-    specific CPU or GPU requirements.
-  </p>
-  <p class="mt-2">
-    macOS 10.14 and earlier don't support the universal dmg. Use the Intel-only
-    dmg instead.
+    Audacity 4 requires macOS 13 (Ventura) or later, and is tested on macOS 14 &
+    15. Both Intel (x86_64) and Apple Silicon (ARM 64) versions are available,
+    as well as a universal binary. There are no specific CPU or GPU
+    requirements.
   </p>
   <p class="mt-2">
     <strong>Note:</strong> Audacity requires fast, uninterrupted access to a hard
@@ -43,8 +68,17 @@ const { mac, version } = audacityReleases;
     > from this site.
   </p>
   <p class="mt-2">
-    The last tested compatible versions for relevant operating systems are:
+    The last versions for older operating systems are:
     <ul class="list">
+      {
+        lastV3 && (
+          <li>
+            macOS 10.11-12: Audacity {lastV3.version}. On macOS 10.14 and
+            earlier, use the Intel-only dmg; the universal dmg doesn't run
+            there.
+          </li>
+        )
+      }
       <li>OS X 10.6-10.8: Audacity 2.2.2</li>
       <li>OS X 10.5: Audacity 2.1.1 (Intel), Audacity 2.0.6 (PPC)</li>
       <li>OS X 10.4: Audacity 2.0.6</li>
