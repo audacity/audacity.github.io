@@ -98,6 +98,20 @@ const pluginsURL = pluginsContent[OS]
             href={versionChangelogHref}>{t("download.viewChangelog")}</a
           >
         </p>
+        {
+          /*
+            The minimum OS, stated where the download is chosen rather than
+            in the notes below it (issue #118: macOS 12 users installed 4.0
+            and it never launched). Only the macOS page fills it.
+          */
+        }
+        {
+          Astro.slots.has("requirements") && (
+            <div class="flex flex-col gap-1 text-16 text-text-primary/60">
+              <slot name="requirements" />
+            </div>
+          )
+        }
       </div>
     </section>
 
