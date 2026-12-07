@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ScrollyLaptopTour from "../components/about/ScrollyLaptopTour/ScrollyLaptopTour.jsx";
 import CreatorWorkflows from "../components/about/CreatorWorkflows.jsx";
 import { optimiseCreators } from "../components/about/creators.js";
 import { optimisePanelImages } from "../components/about/panelImages.js";
@@ -18,9 +17,10 @@ import "@audacity-ui/components/style.css";
 
 /*
   The about page. It opens on Audacity 4, the product as it is today, with the
-  launch tour and the showcase sections that did not move to the homepage
-  (core editing, workspaces and effect windows went there), then turns to the
-  project, the team and how to get involved. /audacity-4 redirects here.
+  launch-page sections that did not move to the homepage (core editing,
+  workspaces and effect windows went there; the laptop tour was retired), then
+  turns to the project, the team and how to get involved. /audacity-4
+  redirects here.
 */
 const pageTitle = "About Audacity | Free, Open Source Audio Editor";
 const pageDescription =
@@ -37,9 +37,6 @@ const panelImages = await optimisePanelImages();
   transparentNav={true}
 >
   <div class="scroll-bg-page">
-    <div class="about-section about-section--scrolly">
-      <ScrollyLaptopTour client:visible />
-    </div>
     <div class="about-section about-section--customisable-ui">
       <CustomisableUI client:visible />
     </div>
@@ -140,12 +137,10 @@ const panelImages = await optimisePanelImages();
     background-color: transparent !important;
   }
   /*
-    Clip horizontal overflow at the page container level. This contains
-    elements (LaptopFrame base at 108% width, WorkspaceCanvas initial
-    1280px paint) that briefly exceed the viewport before JS scales
-    them down. overflow-x: clip prunes without creating a scroll
-    container, so position: sticky inside keeps working correctly.
-    Placed here rather than on .about-section--scrolly alone because the
+    Clip horizontal overflow at the page container level, for any demo that
+    paints wider than the viewport before JS scales it down. overflow-x: clip
+    prunes without creating a scroll container, so position: sticky inside
+    keeps working correctly. Placed on the page container because the
     bg-background-dark transparency rule can prevent child clip contexts
     from being promoted, allowing overflow to escape.
   */
@@ -180,8 +175,8 @@ const panelImages = await optimisePanelImages();
     z-index: 2;
   }
 
-  .scroll-bg-page > .about-section:nth-child(n + 2),
-  .scroll-bg-page > .about-section:nth-child(n + 2) section {
+  .scroll-bg-page > .about-section,
+  .scroll-bg-page > .about-section section {
     /* svh (small viewport height) so section min-heights stay stable
        as mobile browser chrome shows/hides — dvh would grow/shrink on
        every scroll and cause the whole page to reflow. */
@@ -192,14 +187,6 @@ const panelImages = await optimisePanelImages();
     justify-content: center;
   }
 
-  /*
-    Hero sits darker than the editor chapter (#1c164e) below so the
-    laptop tour reads as its own quieter stage before the page opens
-    up into the flat purple chapter.
-  */
-  .about-section--scrolly {
-    background-color: #0e0c30;
-  }
   /*
     Photography "who it's for" beat. Sits between Customisable UI and AudioCom,
     carrying a top→bottom colour bridge (Customisable UI #1c164e → AudioCom
@@ -464,14 +451,9 @@ const panelImages = await optimisePanelImages();
       slide it away while the closing CTA section is on screen so the
       section's own buttons take over without the two competing.
     */
-    const scrolly = document.querySelector(".about-section--scrolly");
-
     const update = () => {
-      /* Stay out of the laptop tour entirely: the bar only appears
-         once the scrolly section has scrolled fully out of view. */
-      const engaged = scrolly
-        ? scrolly.getBoundingClientRect().bottom <= 0
-        : window.scrollY > window.innerHeight * 0.8;
+      /* The bar appears once the visitor is most of a viewport in. */
+      const engaged = window.scrollY > window.innerHeight * 0.8;
       /* The bar starts sliding away as "Free for all, forever" appears,
          a beat before the section's own download button arrives. */
       const ctaSection = getCtaSection();
