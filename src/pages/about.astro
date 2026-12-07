@@ -1,0 +1,291 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaSection from "../components/about/CtaSection.jsx";
+import HeroSwoosh from "../components/homepage/HeroSwoosh.astro";
+import TeamCall from "../components/about/team/TeamCall.jsx";
+import AboutIntro from "../components/about/AboutIntro.astro";
+import AboutHistory from "../components/about/AboutHistory.astro";
+import AboutOwnership from "../components/about/AboutOwnership.astro";
+import GetInvolved from "../components/about/GetInvolved.astro";
+
+/*
+  The about page: what Audacity is, its history, who makes it, the team, and
+  how to get involved, then the download. It follows the pattern open-source
+  peers use (identity first, ownership stated plainly, people named,
+  contributing linked out) and leaves the product to the homepage, where the
+  Audacity 4 showcase now lives. The launch page's other showcase components
+  are unused since this page stopped being the launch page.
+*/
+const pageTitle = "About Audacity | Free, Open Source Audio Editor";
+const pageDescription =
+  "What Audacity is, its history since 2000, who makes it and how to get involved.";
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  showPromoBanner={false}
+  transparentNav={true}
+>
+  <div class="scroll-bg-page">
+    <div class="about-section about-section--intro">
+      <AboutIntro />
+    </div>
+    <div class="about-section about-section--history">
+      <AboutHistory />
+    </div>
+    <div class="about-section about-section--ownership">
+      <AboutOwnership />
+    </div>
+    <div class="about-section about-section--team">
+      <TeamCall client:visible />
+      <p
+        class="mx-auto w-full max-w-[980px] px-6 lg:px-0 -mt-8 lg:-mt-12 pb-20 lg:pb-28 text-text-contrast/65 text-sm md:text-base"
+      >
+        The team is part of a larger community.{" "}
+        <a
+          href="https://github.com/audacity/audacity/graphs/contributors"
+          class="text-text-contrast underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+          target="_blank"
+          rel="noopener"
+        >
+          Everyone who has contributed code
+        </a>
+      </p>
+    </div>
+    <div class="about-section about-section--get-involved">
+      <GetInvolved />
+    </div>
+    <div class="about-section about-section--cta">
+      <div class="cta-finale">
+        <div class="cta-finale__swoosh" data-cta-swoosh aria-hidden="true">
+          <HeroSwoosh />
+        </div>
+        <CtaSection client:load />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  html {
+    --page-bg: rgb(10, 13, 26);
+  }
+  body {
+    background-color: var(--page-bg) !important;
+    /*
+      Belt-and-braces clip on horizontal overflow. Something inside
+      the page is wider than the viewport on some sizes (likely a
+      demo's fixed-width inner container that's escaping its
+      overflow-hidden ancestor). Killing the right-scroll at the body
+      so the page stays single-column-scrolling while we hunt it.
+    */
+    overflow-x: hidden;
+  }
+  /*
+    Each section component uses bg-background-dark as its own default
+    background, but on this page every section has a bespoke wrapper colour
+    (see .about-section--* rules below). Making the component sections
+    transparent lets those wrapper colours show through — that's what
+    creates the colour-per-chapter scroll effect. The CTA section's
+    bg-background-dark section must also be transparent so the HeroSwoosh
+    (positioned at z-index 0 behind it) remains visible.
+  */
+  .scroll-bg-page .bg-background-dark {
+    background-color: transparent !important;
+  }
+  /*
+    Clip horizontal overflow at the page container level, for any demo that
+    paints wider than the viewport before JS scales it down. overflow-x: clip
+    prunes without creating a scroll container, so position: sticky inside
+    keeps working correctly. Placed on the page container because the
+    bg-background-dark transparency rule can prevent child clip contexts
+    from being promoted, allowing overflow to escape.
+  */
+  .scroll-bg-page {
+    overflow-x: clip;
+  }
+  .about-section {
+    position: relative;
+  }
+
+  /*
+    Three-layer sandwich for the chapter-break swoosh spill:
+      Layer 1 (step 4 in the root stacking context): about-section wrappers
+        — these carry the section's background colour. No explicit z-index.
+      Layer 2 (z-index: 1): the .about-interstitial sections (see Interstitial
+        .astro). Painting at step 5 puts the bleeding swoosh ABOVE every
+        section's background (otherwise the next section's bg would clip
+        the downward bleed in DOM order).
+      Layer 3 (z-index: 2): each section's CONTENT (this rule). Text and
+        imagery sit above the swoosh layer so they remain readable when the
+        spill enters their territory.
+
+    NOTE: `client:visible` sections are wrapped in <astro-island>, which is
+    `display: contents` — so position/z-index set on it are ignored and the
+    real content box below would fall back to z-index auto (0), letting the
+    swoosh paint OVER it (that's the AudioCom/UnderTheHood overlap bug). The
+    second selector reaches through the island to the actual content box.
+  */
+  .about-section > *,
+  .about-section > astro-island > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /*
+    The opening statement and the closing download panel each take a full
+    screen; the sections between size to their content.
+  */
+  .scroll-bg-page > .about-section--intro,
+  .scroll-bg-page > .about-section--intro section,
+  .scroll-bg-page > .about-section--cta,
+  .scroll-bg-page > .about-section--cta section {
+    /* svh (small viewport height) so section min-heights stay stable
+       as mobile browser chrome shows/hides — dvh would grow/shrink on
+       every scroll and cause the whole page to reflow. */
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /*
+    The page darkens as it goes, from the indigo of the opening statement to
+    the near-black the team, contributing and download sections share with
+    the footer.
+  */
+  .about-section--intro {
+    background-color: #0e0c30;
+  }
+  .about-section--history {
+    background-color: #141336;
+  }
+  .about-section--ownership {
+    background-color: #120927;
+  }
+  .about-section--team,
+  .about-section--get-involved {
+    background-color: rgb(8, 6, 28);
+  }
+
+  .about-section--cta {
+    background-color: rgb(8, 6, 28);
+  }
+  /*
+    Drop the footer's own dark backdrop on this page so it reads as a
+    continuation of the CTA section — same colour, no seam.
+  */
+  body:has(.about-section--cta) footer.bg-background-deep {
+    background-color: rgb(8, 6, 28);
+  }
+
+  /*
+    Finale: the second swoosh, moved out from in front of the team section to
+    sit BEHIND the "Free for all, forever" CTA as the page's closing flourish.
+    The CTA content layers above it; the swoosh is dimmed so the copy stays
+    legible.
+  */
+  .about-section--cta .cta-finale {
+    position: relative;
+  }
+  /*
+    Descendant, not child: CtaSection hydrates now (the download buttons
+    need React handlers), so an <astro-island> wrapper sits between
+    .cta-finale and the <section>.
+  */
+  .about-section--cta .cta-finale section {
+    position: relative;
+    z-index: 1;
+  }
+  .cta-finale__swoosh {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(92vw, 1100px);
+    aspect-ratio: 669 / 554;
+    transform: translate3d(-50%, -50%, 0);
+    z-index: 0;
+    pointer-events: none;
+  }
+  /*
+    Hold the swoosh's fan-in paused until the finale scrolls into view, then
+    play it once (mirrors the old interstitial behaviour). !important beats
+    HeroSwoosh's own scoped path animation.
+  */
+  .cta-finale__swoosh svg.hero-swoosh path {
+    animation-play-state: paused !important;
+  }
+  .cta-finale__swoosh.has-entered svg.hero-swoosh path {
+    animation-play-state: running !important;
+  }
+  /*
+    The CTA copy sits in a dark, subtly-outlined panel so the swoosh reads as
+    bursting from BEHIND it. Constrained narrower than the swoosh so the fan
+    spills out around the panel's edges. Overrides CtaSection's inner
+    max-w-screen-xl container (only on this page, via the .cta-finale scope).
+  */
+  .about-section--cta .cta-finale section > div {
+    max-width: 44rem;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+    background-color: rgba(9, 7, 26, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.5rem;
+  }
+</style>
+
+<script>
+  import { trackEvent } from "../utils/matomo";
+
+  /*
+    Tracks clicks on the closing panel's download buttons. Delegated from the
+    document rather than bound to the panel: the panel lives inside a hydrated
+    island, and a hydration mismatch replaces its DOM, which would drop a
+    listener bound to the old node.
+  */
+  function trackClosingDownloads() {
+    document.addEventListener("click", (e) => {
+      if (
+        e.target instanceof Element &&
+        e.target.closest("[data-au4-download-cta]")
+      ) {
+        trackEvent("Promo CTA", "AU4 closing section download", "audacity-4");
+      }
+    });
+  }
+
+  function init() {
+    const host = document.querySelector<HTMLElement>(".scroll-bg-page");
+    if (!host) return;
+
+    trackClosingDownloads();
+
+    // Finale swoosh: hold its fan-in until it scrolls into view, then play once.
+    const ctaSwoosh = document.querySelector<HTMLElement>("[data-cta-swoosh]");
+    if (ctaSwoosh && "IntersectionObserver" in window) {
+      const swooshIO = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("has-entered");
+              swooshIO.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0, rootMargin: "0px 0px -15% 0px" },
+      );
+      swooshIO.observe(ctaSwoosh);
+    } else if (ctaSwoosh) {
+      ctaSwoosh.classList.add("has-entered");
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>

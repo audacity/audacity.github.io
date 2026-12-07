@@ -1,0 +1,82 @@
+---
+/*
+  Who makes Audacity, stated plainly: Muse Group, the licence, and the
+  community. One section rather than a footnote, because it is the first
+  thing many visitors come to an about page to find out. Godot's governance
+  page is the model for the tone: matter-of-fact, neither defensive nor
+  promotional.
+*/
+const FACTS = [
+  { term: "Owner", detail: "Muse Group", href: "https://mu.se/" },
+  { term: "Licence", detail: "GNU GPL v3" },
+  {
+    term: "Source code",
+    detail: "GitHub",
+    href: "https://github.com/audacity/audacity",
+  },
+  { term: "Platforms", detail: "Windows, macOS, Linux" },
+];
+---
+
+<section class="px-6 lg:px-10 py-24 lg:py-32">
+  <div
+    class="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_24rem] gap-14 lg:gap-24"
+  >
+    <div class="max-w-3xl" data-entrance>
+      <div
+        class="font-mono text-sm tracking-[0.2em] uppercase text-text-contrast/40"
+        aria-hidden="true"
+      >
+        Who makes it
+      </div>
+      <h2
+        class="mt-4 font-harmony text-text-contrast text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
+      >
+        Muse Group and the community
+      </h2>
+      <div
+        class="mt-8 flex flex-col gap-5 text-text-contrast/70 text-base md:text-lg leading-relaxed"
+      >
+        <p>
+          Audacity has been part of Muse Group since 2021. Muse Group also makes
+          MuseScore and Ultimate Guitar, and employs Audacity's core team.
+        </p>
+        <p>
+          Audacity is free software under the GNU General Public License,
+          version 3. Anyone can use, study, change and share it. The source
+          code, the issue tracker and every pull request are public on GitHub.
+        </p>
+        <p>
+          Volunteers translate the interface, test development builds and answer
+          questions on the forum. Feature ideas are discussed in the open.
+        </p>
+      </div>
+    </div>
+
+    <dl class="self-end border-t border-white/10" data-entrance-group="70">
+      {
+        FACTS.map((f) => (
+          <div class="flex items-baseline justify-between gap-6 py-5 border-b border-white/10">
+            <dt class="font-mono text-xs tracking-[0.3em] uppercase text-text-contrast/45">
+              {f.term}
+            </dt>
+            <dd class="text-text-contrast text-base md:text-lg text-right">
+              {f.href ? (
+                <a
+                  href={f.href}
+                  class="underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {f.detail}
+                </a>
+              ) : (
+                f.detail
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

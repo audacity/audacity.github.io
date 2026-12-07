@@ -1,5 +1,6 @@
 import React from "react";
 import { useEntrance } from "../../hooks/useEntrance.js";
+import JoinAudioDotComButton from "../button/JoinAudioDotComButton";
 
 const PANELS = [
   {
@@ -54,7 +55,12 @@ function AudioComPanel({ panel, idx, src }) {
   );
 }
 
-function AudioCom({ images = {} }) {
+/*
+  cta: optional { href, matomoEventName, label }. The homepage passes the
+  audio.com sign-up link this section took over from the old homepage block,
+  with the same campaign tags and Matomo event.
+*/
+function AudioCom({ images = {}, cta }) {
   const headerEntrance = useEntrance();
   return (
     <section className="bg-background-dark px-6 lg:px-10 py-24 lg:py-32">
@@ -71,6 +77,16 @@ function AudioCom({ images = {} }) {
             Save to the cloud, share with the world. It's that simple with
             audio.com
           </p>
+          {cta && (
+            <div className="mt-8">
+              <JoinAudioDotComButton
+                href={cta.href}
+                matomoEventName={cta.matomoEventName}
+                label={cta.label}
+                large
+              />
+            </div>
+          )}
         </header>
 
         <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">

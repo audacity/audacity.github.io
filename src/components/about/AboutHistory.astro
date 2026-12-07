@@ -1,0 +1,90 @@
+---
+/*
+  A dated timeline of the project. Dates from 3.0 on come from the release
+  data (src/assets/data/olderReleases.ts); the earlier milestones and the
+  Muse Group year are the project's public history and are not in the repo,
+  so check them against a source before changing them.
+*/
+const MILESTONES = [
+  {
+    year: "1999",
+    title: "A university project",
+    body: "Dominic Mazzoni and Roger Dannenberg start Audacity at Carnegie Mellon University.",
+  },
+  {
+    year: "2000",
+    title: "First public release",
+    body: "Audacity is released as free, open-source software.",
+  },
+  {
+    year: "2012",
+    title: "Audacity 2.0",
+    body: "The first major version after more than a decade of 1.x releases.",
+  },
+  {
+    year: "2021",
+    title: "Audacity 3.0 and Muse Group",
+    body: "Projects become a single .aup3 file. Later that year Audacity joins Muse Group.",
+  },
+  {
+    year: "2022",
+    title: "Realtime effects",
+    body: "Audacity 3.2 adds realtime effects and VST3 support.",
+  },
+  {
+    year: "2026",
+    title: "Audacity 4",
+    body: "A new interface built on Qt, redesigned editing and effects, and workspaces.",
+    link: { label: "What's new in Audacity 4", href: "/" },
+  },
+];
+---
+
+<section class="px-6 lg:px-10 py-24 lg:py-32">
+  <div class="max-w-[1600px] mx-auto">
+    <div class="max-w-3xl" data-entrance>
+      <div
+        class="font-mono text-sm tracking-[0.2em] uppercase text-text-contrast/40"
+        aria-hidden="true"
+      >
+        History
+      </div>
+      <h2
+        class="mt-4 font-harmony text-text-contrast text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
+      >
+        Since 2000
+      </h2>
+    </div>
+
+    <ol
+      class="mt-14 lg:mt-20 border-t border-white/10"
+      data-entrance-group="70"
+    >
+      {
+        MILESTONES.map((m) => (
+          <li class="grid grid-cols-1 md:grid-cols-[12rem_1fr] lg:grid-cols-[16rem_1fr] gap-2 md:gap-8 py-8 lg:py-10 border-b border-white/10">
+            <div class="font-harmony text-text-contrast/50 text-3xl md:text-4xl leading-none">
+              {m.year}
+            </div>
+            <div class="max-w-2xl">
+              <h3 class="font-sans font-semibold text-text-contrast text-lg md:text-xl leading-tight">
+                {m.title}
+              </h3>
+              <p class="mt-2 text-text-contrast/65 text-sm md:text-base leading-relaxed">
+                {m.body}
+              </p>
+              {m.link && (
+                <a
+                  href={m.link.href}
+                  class="mt-4 inline-block text-sm md:text-base text-text-contrast underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+                >
+                  {m.link.label}
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

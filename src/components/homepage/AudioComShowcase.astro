@@ -1,0 +1,36 @@
+---
+import AudioCom from "../about/AudioCom.jsx";
+import { optimisePanelImages } from "../about/panelImages.js";
+
+/*
+  "Project paradise", the audio.com section from the Audacity 4 launch page,
+  in place of the homepage's older audio.com block. The sign-up button keeps
+  that block's link, campaign tags and Matomo event, so its numbers carry on.
+*/
+const panelImages = await optimisePanelImages();
+---
+
+<div class="home-audiocom">
+  <AudioCom
+    images={panelImages}
+    cta={{
+      href: "https://audio.com/audacity/auth/sign-in?mtm_campaign=audacityteamorg&mtm_content=Block_button",
+      matomoEventName: "homepage block CTA",
+      label: "Join audio.com",
+    }}
+    client:visible
+  />
+</div>
+
+<style is:global>
+  /*
+    The launch page's quieter indigo, one step darker than the editor band
+    above, so the screenshots sit forward.
+  */
+  .home-audiocom {
+    background-color: #141336;
+  }
+  .home-audiocom .bg-background-dark {
+    background-color: transparent !important;
+  }
+</style>
