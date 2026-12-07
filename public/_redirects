@@ -48,20 +48,21 @@
 /alpha	/download	302
 /beta	/download	302
 
-# /next was the Audacity 4 pre-release page; it lands on the about page, which
-# opens on Audacity 4. Note /nightly chains through here. Forced (!) because
-# next.astro still builds a real page at this path, and Netlify lets an
-# existing file shadow an unforced redirect.
-/next	/about	302!
+# /next was the Audacity 4 pre-release page; it lands on the homepage, where
+# the Audacity 4 showcase lives. Note /nightly chains through here. Forced (!)
+# because next.astro still builds a real page at this path, and Netlify lets
+# an existing file shadow an unforced redirect.
+/next	/	302!
 
 # /au4 was the pre-release shortlink, then a page of its own; it lands on the
-# about page, which opens on Audacity 4.
-/au4	/about	302
+# homepage with the Audacity 4 showcase.
+/au4	/	302
 
-# The Audacity 4 launch page became the about page (Dec 2026). The launch
-# address stays in the release blog post, press and old links, and the about
-# page still opens on Audacity 4, so they arrive where they meant to.
-/audacity-4	/about	301
+# The Audacity 4 launch page was retired in Dec 2026: its editor showcase moved
+# to the homepage and the page itself became /about. The launch address stays
+# in the release blog post, press and old links, which meant "what's new in
+# Audacity 4", so they land on the homepage showcase rather than on /about.
+/audacity-4	/	301
 
 # campaign links
 /survey	https://docs.google.com/forms/d/e/1FAIpQLSe3ClP3sHiEQZmwwPMiJ3OzUO586yInWIME076unOdV9kG5-Q/viewform
