@@ -1,13 +1,14 @@
 ---
 import CoreEditing from "../about/CoreEditing.jsx";
 import Workspaces from "../about/Workspaces.jsx";
+import CustomisableUI from "../about/CustomisableUI.jsx";
 import EffectWindows from "../about/EffectWindows.jsx";
 
 /*
   The editor chapter from the Audacity 4 launch page, moved onto the homepage
-  below the release section: core editing, workspaces and effect windows. The
-  three share one flat purple band, as they did on the launch page, so they
-  read as a single chapter about the editor rather than three loud blocks.
+  below the release section: core editing, workspaces, the customisable UI and
+  effect windows. They share one flat purple band, as the first three did on the launch page, so they
+  read as a single chapter about the editor rather than four loud blocks.
   Each is an island that hydrates only when scrolled to.
 */
 ---
@@ -15,13 +16,14 @@ import EffectWindows from "../about/EffectWindows.jsx";
 <div class="home-editor">
   <CoreEditing client:visible />
   <Workspaces client:visible />
+  <CustomisableUI client:visible />
   <EffectWindows client:visible />
 </div>
 
 <style is:global>
   /*
     The sections paint bg-background-dark by default; inside this band they go
-    transparent so the band's single colour runs through all three.
+    transparent so the band's single colour runs through all four.
   */
   .home-editor {
     background-color: #1c164e;
