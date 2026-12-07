@@ -65,31 +65,6 @@ const pageDescription =
       </div>
     </div>
   </div>
-
-  {
-    /*
-      Sticky download bar. The page's download buttons live in the
-      closing CTA section, several viewports down; this bar keeps the
-      action reachable once the visitor has started scrolling, and
-      slides away as the closing CTA section takes over. Clicking it
-      scrolls to that section (the script upgrades the #download jump
-      to a smooth scroll). Hidden until the script decides otherwise.
-    */
-  }
-  <div id="au4-cta-bar" class="au4-cta-bar">
-    <p
-      class="hidden sm:block pl-4 pr-3 font-muse-sans text-sm text-text-contrast/70 whitespace-nowrap"
-    >
-      Free, open source, available for macOS, Windows and Linux.
-    </p>
-    <a
-      id="au4-floating-cta"
-      href="#download"
-      class="inline-flex items-center justify-center rounded-full border border-white/20 text-text-contrast px-5 py-2.5 font-muse-sans text-sm font-semibold hover:border-white/40 transition-colors whitespace-nowrap"
-    >
-      Download Audacity 4
-    </a>
-  </div>
 </BaseLayout>
 
 <style is:global>
@@ -260,141 +235,18 @@ const pageDescription =
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 1.5rem;
   }
-
-  /*
-    Sticky download bar. Same translucent panel treatment as the CTA
-    finale's copy panel so it reads as part of the page. Slides down
-    out of view when hidden; the script toggles .is-visible.
-  */
-  /*
-    A compact pill seated in a slim translucent capsule — the same panel
-    material as the CTA finale, at a fraction of the footprint. Centered
-    where it can't be missed on wide screens, small enough to stay out
-    of the way.
-  */
-  .au4-cta-bar {
-    position: fixed;
-    z-index: 40;
-    left: 0;
-    right: 0;
-    bottom: 0.75rem;
-    margin-inline: auto;
-    width: fit-content;
-    max-width: calc(100% - 1.5rem);
-    display: flex;
-    align-items: center;
-    padding: 0.375rem;
-    background-color: rgba(9, 7, 26, 0.85);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 9999px;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(150%);
-    transition:
-      opacity 0.3s ease,
-      transform 0.3s ease,
-      visibility 0s linear 0.3s;
-  }
-  .au4-cta-bar.is-visible {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition:
-      opacity 0.3s ease,
-      transform 0.3s ease;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .au4-cta-bar {
-      transform: none;
-      transition:
-        opacity 0.3s ease,
-        visibility 0s linear 0.3s;
-    }
-    .au4-cta-bar.is-visible {
-      transition: opacity 0.3s ease;
-    }
-  }
 </style>
 
 <script>
   import { trackEvent } from "../utils/matomo";
 
-  function initFloatingCta() {
-    const bar = document.getElementById("au4-cta-bar");
-    const cta = document.getElementById("au4-floating-cta");
-    if (!bar || !cta) return;
-
-    /*
-      Resolved PER USE, never captured: the CTA section lives inside a
-      hydrated island, and when React hydration mismatches (browser
-      extensions mutating the DOM before hydrate is enough to cause it)
-      the island's DOM is REPLACED, not adopted. A node captured at
-      DOMContentLoaded is then detached, its rects read as zeros, and
-      the bar never shows. Looking the section up by id each time stays
-      correct no matter how often the island re-renders. The bar and
-      the button are static page HTML, so capturing those is safe.
-    */
-    const getCtaSection = () => document.getElementById("download");
-
-    cta.addEventListener("click", (e) => {
-      trackEvent("Promo CTA", "AU4 sticky download bar", "audacity-4");
-      /*
-        The bar no longer leaves the page: it hands the visitor to the
-        CTA section's own MuseHub/direct pair. href="#download" stays as
-        the no-JS fallback.
-
-        The animation is GSAP's ScrollToPlugin, not native smooth
-        scrolling: the scroll-driven sections above the CTA fight the
-        browser's own animation (observed: multi-second stalls, landing
-        viewports short, or not moving at all), while GSAP writes the
-        scroll position every frame and re-resolves the target on the
-        way in, so it always lands exactly. The tour already ships GSAP.
-      */
-      e.preventDefault();
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      const ctaSection = getCtaSection();
-      if (!ctaSection) return;
-      if (reduced) {
-        ctaSection.scrollIntoView({ behavior: "auto", block: "start" });
-        return;
-      }
-      void (async () => {
-        const [{ gsap }, { ScrollToPlugin }] = await Promise.all([
-          import("gsap"),
-          import("gsap/ScrollToPlugin"),
-        ]);
-        gsap.registerPlugin(ScrollToPlugin);
-        /*
-          The target's document position can shift a little while the
-          tween is in flight (the plugin resolves it once, at start), so
-          a short settle pass closes any remaining gap on arrival.
-        */
-        const glide = (duration) => {
-          const section = getCtaSection();
-          if (!section) return;
-          gsap.to(window, {
-            duration,
-            ease: duration > 0.5 ? "power2.inOut" : "power1.out",
-            scrollTo: { y: section, autoKill: false },
-            onComplete: () => {
-              const sec = getCtaSection();
-              if (!sec) return;
-              const off = Math.abs(sec.getBoundingClientRect().top);
-              if (off > 4 && duration > 0.5) glide(0.25);
-            },
-          });
-        };
-        glide(1.1);
-      })();
-    });
-    /*
-      Delegated for the same reason: a listener bound to the island's
-      wrapper dies with the node on a hydration re-render.
-    */
+  /*
+    Tracks clicks on the closing panel's download buttons. Delegated from the
+    document rather than bound to the panel: the panel lives inside a hydrated
+    island, and a hydration mismatch replaces its DOM, which would drop a
+    listener bound to the old node.
+  */
+  function trackClosingDownloads() {
     document.addEventListener("click", (e) => {
       if (
         e.target instanceof Element &&
@@ -403,74 +255,13 @@ const pageDescription =
         trackEvent("Promo CTA", "AU4 closing section download", "audacity-4");
       }
     });
-    /*
-      Show the bar once the visitor has scrolled a viewport in, and
-      slide it away while the closing CTA section is on screen so the
-      section's own buttons take over without the two competing.
-    */
-    const update = () => {
-      /* The bar appears once the visitor is most of a viewport in. */
-      const engaged = window.scrollY > window.innerHeight * 0.8;
-      /* The bar starts sliding away as "Free for all, forever" appears,
-         a beat before the section's own download button arrives. */
-      const ctaSection = getCtaSection();
-      const nearCta = ctaSection
-        ? ctaSection.getBoundingClientRect().top < window.innerHeight
-        : false;
-      bar.classList.toggle("is-visible", engaged && !nearCta);
-    };
-
-    /*
-      The cookie consent banner (#consent-popup) pins itself to the
-      viewport bottom above everything else until dismissed, exactly
-      where the bar sits. While it is visible, raise the bar to rest
-      on top of it.
-    */
-    const consent = document.getElementById("consent-popup");
-    const syncBannerOffset = () => {
-      let offset = 0;
-      if (consent) {
-        const r = consent.getBoundingClientRect();
-        /*
-          Offset only while the banner actually intersects the viewport.
-          The old `r.top < innerHeight` check alone was catastrophically
-          wrong once consent is accepted: the banner element stays in the
-          document, scrolls away with the page, its top goes thousands of
-          pixels NEGATIVE — and `innerHeight - r.top` launched the bar
-          ~7000px off-screen on every scroll tick. Broken for every
-          consent-accepted visitor since launch day; invisible in testing
-          because fresh profiles always have the banner pinned on screen.
-        */
-        const onScreen =
-          r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
-        if (onScreen) {
-          offset = Math.max(0, window.innerHeight - r.top);
-        }
-      }
-      bar.style.bottom = offset ? `calc(0.75rem + ${offset}px)` : "";
-    };
-    if (consent) {
-      new MutationObserver(syncBannerOffset).observe(consent, {
-        attributes: true,
-        attributeFilter: ["class", "style"],
-      });
-      consent.addEventListener("click", () => setTimeout(syncBannerOffset, 50));
-    }
-    window.addEventListener("resize", syncBannerOffset);
-
-    const onScroll = () => {
-      syncBannerOffset();
-      update();
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
   }
 
   function init() {
     const host = document.querySelector<HTMLElement>(".scroll-bg-page");
     if (!host) return;
 
-    initFloatingCta();
+    trackClosingDownloads();
 
     // Finale swoosh: hold its fan-in until it scrolls into view, then play once.
     const ctaSwoosh = document.querySelector<HTMLElement>("[data-cta-swoosh]");
