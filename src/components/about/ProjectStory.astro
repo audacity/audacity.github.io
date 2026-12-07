@@ -1,0 +1,91 @@
+---
+/*
+  What Audacity is, for the about page: the section that follows the product
+  tour and introduces the people behind it. Static, in the same column-grid
+  language as Under the hood above it. The facts here are the ones the site
+  already states (FAQ history answer, contribute page); keep them in step.
+*/
+const ITEMS = [
+  {
+    tag: "Open source",
+    headline: "Developed in public",
+    body: "The source code, the issue tracker and every pull request are public on GitHub. Anyone can build Audacity, read how it works or propose a change.",
+    link: {
+      label: "Audacity on GitHub",
+      href: "https://github.com/audacity/audacity",
+    },
+  },
+  {
+    tag: "Muse Group",
+    headline: "Part of Muse Group",
+    body: "Since 2020, Audacity has been part of Muse Group, alongside MuseScore and Ultimate Guitar. It remains free and open source.",
+    link: { label: "Muse Group", href: "https://mu.se/" },
+  },
+  {
+    tag: "Community",
+    headline: "Shaped by its users",
+    body: "Volunteers translate the interface, test development builds and answer questions on the forum. Feature ideas are discussed in the open.",
+    link: { label: "Audacity forum", href: "https://forum.audacityteam.org/" },
+  },
+];
+---
+
+<section class="px-6 lg:px-10 py-24 lg:py-32">
+  <div class="max-w-[1600px] mx-auto">
+    <div class="max-w-3xl" data-entrance>
+      <div
+        class="font-mono text-sm tracking-[0.2em] uppercase text-text-contrast/40"
+        aria-hidden="true"
+      >
+        The project
+      </div>
+      <h2
+        class="mt-4 font-harmony text-text-contrast text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
+      >
+        Audacity, since 2000
+      </h2>
+      <p class="mt-6 text-text-contrast/70 text-base md:text-lg">
+        A free, open-source audio editor and recorder for Windows, macOS and
+        Linux.
+      </p>
+    </div>
+
+    <div
+      class="mt-14 lg:mt-20 border-t border-white/10 grid grid-cols-1 md:grid-cols-3"
+      data-entrance-group="90"
+    >
+      {
+        ITEMS.map((item, i) => (
+          <div
+            class:list={[
+              "py-10 lg:py-12 md:px-6 lg:px-8 border-b md:border-b-0 border-white/10 flex flex-col",
+              i > 0 && "md:border-l",
+              i === 0 && "md:pl-0",
+            ]}
+          >
+            <div
+              class="font-mono text-xs tracking-[0.3em] uppercase text-text-contrast/45"
+              aria-hidden="true"
+            >
+              {item.tag}
+            </div>
+            <h3 class="mt-6 font-harmony text-text-contrast text-3xl md:text-4xl leading-[1.05]">
+              {item.headline}
+            </h3>
+            <p class="mt-6 text-text-contrast/65 text-sm md:text-base leading-relaxed">
+              {item.body}
+            </p>
+            <a
+              href={item.link.href}
+              class="mt-6 self-start text-sm md:text-base text-text-contrast underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+              target="_blank"
+              rel="noopener"
+            >
+              {item.link.label}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

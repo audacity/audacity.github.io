@@ -30,10 +30,9 @@ function NavigationReact(props) {
       target: "",
     },
     {
-      href: `${localePrefix}/audacity-4`,
-      linkText: "Audacity 4",
+      href: `${localePrefix}/about`,
+      linkText: labels.about ?? "About",
       target: "",
-      badge: labels.new ?? "New",
     },
     {
       href: `${localePrefix}/help`,

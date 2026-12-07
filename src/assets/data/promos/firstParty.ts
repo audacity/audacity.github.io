@@ -83,7 +83,7 @@ export const firstPartyPromos: Record<string, PromoData> = {
     priority: 50,
     // Both slash forms: suppressOnPaths matches the pathname exactly, unlike
     // routeAllowlist's prefix matching.
-    suppressOnPaths: ["/audacity-4", "/audacity-4/"],
+    suppressOnPaths: ["/about", "/about/"],
     message:
       "Use Audio.com to back up your projects, and share them from anywhere!",
     cta: {

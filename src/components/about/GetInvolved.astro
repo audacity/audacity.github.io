@@ -1,0 +1,108 @@
+---
+/*
+  The about page's route into contributing: four ways in, each with its first
+  link, and the contribute page for the rest. A summary of /contribute, not a
+  copy of it; the detail and the CLA live there.
+*/
+const ROUTES = [
+  {
+    title: "Develop",
+    body: "Audacity is written mostly in C++. Build it from the repository; contributing code requires signing the CLA.",
+    link: {
+      label: "Build instructions",
+      href: "https://github.com/audacity/audacity/blob/master/BUILDING.md",
+      external: true,
+    },
+  },
+  {
+    title: "Test and report bugs",
+    body: "Development builds are attached to every pull request. Problems with released versions go in the issue tracker.",
+    link: {
+      label: "Report a bug",
+      href: "https://github.com/audacity/audacity/issues/new/choose",
+      external: true,
+    },
+  },
+  {
+    title: "Translate",
+    body: "Volunteers translate Audacity into many languages through Transifex, without writing any code.",
+    link: { label: "Translating guide", href: "/contribute/translating" },
+  },
+  {
+    title: "Support other users",
+    body: "Answering questions on the forum is a contribution in itself, and so is a good video tutorial.",
+    link: {
+      label: "Audacity forum",
+      href: "https://forum.audacityteam.org/",
+      external: true,
+    },
+  },
+];
+---
+
+<section class="px-6 lg:px-10 py-24 lg:py-32">
+  <div class="max-w-[1600px] mx-auto">
+    <div
+      class="flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+      data-entrance
+    >
+      <div class="max-w-3xl">
+        <div
+          class="font-mono text-sm tracking-[0.2em] uppercase text-text-contrast/40"
+          aria-hidden="true"
+        >
+          Contribute
+        </div>
+        <h2
+          class="mt-4 font-harmony text-text-contrast text-5xl md:text-6xl lg:text-7xl leading-[1.05]"
+        >
+          Get involved
+        </h2>
+        <p class="mt-6 text-text-contrast/70 text-base md:text-lg">
+          Audacity takes contributions with or without code.
+        </p>
+      </div>
+      <a
+        href="/contribute"
+        class="self-start md:self-auto inline-flex items-center justify-center rounded-full border border-white/20 text-text-contrast px-5 py-2.5 text-sm font-semibold hover:border-white/40 transition-colors whitespace-nowrap"
+      >
+        All the ways to contribute
+      </a>
+    </div>
+
+    <div
+      class="mt-14 lg:mt-20 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+      data-entrance-group="90"
+    >
+      {
+        ROUTES.map((route, i) => (
+          <div
+            class:list={[
+              "py-10 lg:py-12 sm:px-6 lg:px-8 border-b lg:border-b-0 border-white/10 flex flex-col",
+              i % 2 === 1 && "sm:border-l",
+              i > 0 && "lg:border-l",
+              i === 0 && "sm:pl-0",
+              i === 2 && "sm:pl-0 lg:pl-8",
+            ]}
+          >
+            <h3 class="font-harmony text-text-contrast text-2xl md:text-3xl leading-[1.1]">
+              {route.title}
+            </h3>
+            <p class="mt-4 text-text-contrast/65 text-sm md:text-base leading-relaxed">
+              {route.body}
+            </p>
+            <a
+              href={route.link.href}
+              class="mt-6 self-start text-sm md:text-base text-text-contrast underline underline-offset-4 decoration-white/30 hover:decoration-white transition-colors"
+              {...(route.link.external
+                ? { target: "_blank", rel: "noopener" }
+                : {})}
+            >
+              {route.link.label}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -4,10 +4,7 @@ import ScrollyLaptopTour from "../components/about/ScrollyLaptopTour/ScrollyLapt
 import CreatorWorkflows from "../components/about/CreatorWorkflows.jsx";
 import { optimiseCreators } from "../components/about/creators.js";
 import { optimisePanelImages } from "../components/about/panelImages.js";
-import CoreEditing from "../components/about/CoreEditing.jsx";
-import Workspaces from "../components/about/Workspaces.jsx";
 import CustomisableUI from "../components/about/CustomisableUI.jsx";
-import EffectWindows from "../components/about/EffectWindows.jsx";
 import MuseHub from "../components/about/MuseHub.jsx";
 import { museHubTrendingPluginsURL } from "../assets/data/museHubLinks";
 import AudioCom from "../components/about/AudioCom.jsx";
@@ -15,11 +12,19 @@ import UnderTheHood from "../components/about/UnderTheHood.jsx";
 import CtaSection from "../components/about/CtaSection.jsx";
 import HeroSwoosh from "../components/homepage/HeroSwoosh.astro";
 import TeamCall from "../components/about/team/TeamCall.jsx";
+import ProjectStory from "../components/about/ProjectStory.astro";
+import GetInvolved from "../components/about/GetInvolved.astro";
 import "@audacity-ui/components/style.css";
 
-const pageTitle =
-  "Audacity 4 | The Newest Version of the Renowned Audio Editor";
-const pageDescription = "Flagship tour of what's new in Audacity 4.";
+/*
+  The about page. It opens on Audacity 4, the product as it is today, with the
+  launch tour and the showcase sections that did not move to the homepage
+  (core editing, workspaces and effect windows went there), then turns to the
+  project, the team and how to get involved. /audacity-4 redirects here.
+*/
+const pageTitle = "About Audacity | Free, Open Source Audio Editor";
+const pageDescription =
+  "What's new in Audacity 4, what the Audacity project is, who makes it and how to get involved.";
 
 const creators = await optimiseCreators();
 const panelImages = await optimisePanelImages();
@@ -35,12 +40,6 @@ const panelImages = await optimisePanelImages();
     <div class="about-section about-section--scrolly">
       <ScrollyLaptopTour client:visible />
     </div>
-    <div class="about-section about-section--core-editing">
-      <CoreEditing client:visible />
-    </div>
-    <div class="about-section about-section--workspaces">
-      <Workspaces client:visible />
-    </div>
     <div class="about-section about-section--customisable-ui">
       <CustomisableUI client:visible />
     </div>
@@ -54,9 +53,6 @@ const panelImages = await optimisePanelImages();
     <div class="about-section about-section--audiocom">
       <AudioCom images={panelImages} client:visible />
     </div>
-    <div class="about-section about-section--effect-windows">
-      <EffectWindows client:visible />
-    </div>
     <div class="about-section about-section--musehub">
       <MuseHub
         images={panelImages}
@@ -67,8 +63,14 @@ const panelImages = await optimisePanelImages();
     <div class="about-section about-section--under-the-hood">
       <UnderTheHood client:visible />
     </div>
+    <div class="about-section about-section--project">
+      <ProjectStory />
+    </div>
     <div class="about-section about-section--team">
       <TeamCall client:visible />
+    </div>
+    <div class="about-section about-section--get-involved">
+      <GetInvolved />
     </div>
     <div class="about-section about-section--cta">
       <div class="cta-finale">
@@ -207,12 +209,9 @@ const panelImages = await optimisePanelImages();
     background: linear-gradient(to bottom, #1c164e 0%, #141336 100%);
   }
   /*
-    CoreEditing → Workspaces → CustomisableUI form one continuous chapter
-    about the editor itself, so they share a single flat purple. Any
-    seam between them would visually break up related content.
+    The editor chapter's flat purple. Core editing and workspaces shared it
+    until they moved to the homepage, where they keep the same band.
   */
-  .about-section--core-editing,
-  .about-section--workspaces,
   .about-section--customisable-ui {
     background-color: #1c164e;
   }
@@ -223,14 +222,6 @@ const panelImages = await optimisePanelImages();
   */
   .about-section--audiocom {
     background-color: #141336;
-  }
-  /*
-    Effects section runs a dark-mode-esque stage — near-black with a
-    subtle purple undertone — so the individual effect window UI
-    mockups pop as bright product shots against a rich, quiet ground.
-  */
-  .about-section--effect-windows {
-    background-color: #0a0912;
   }
   /*
     Muted violet drawn from MuseHub's #9B41FD accent — dark enough to
@@ -249,7 +240,14 @@ const panelImages = await optimisePanelImages();
   .about-section--under-the-hood {
     background-color: #120927;
   }
-  .about-section--team {
+  /*
+    The closing chapter, about the people rather than the product: project,
+    team and contributing share the CTA's near-black, so the page settles
+    into one ground from here to the footer.
+  */
+  .about-section--project,
+  .about-section--team,
+  .about-section--get-involved {
     background-color: rgb(8, 6, 28);
   }
 

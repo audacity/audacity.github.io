@@ -48,16 +48,20 @@
 /alpha	/download	302
 /beta	/download	302
 
-# /next was the Audacity 4 pre-release page; for launch it lands on the
-# Audacity 4 promo. Note /nightly chains through here. Forced (!) because
+# /next was the Audacity 4 pre-release page; it lands on the about page, which
+# opens on Audacity 4. Note /nightly chains through here. Forced (!) because
 # next.astro still builds a real page at this path, and Netlify lets an
 # existing file shadow an unforced redirect.
-/next	/audacity-4	302!
+/next	/about	302!
 
-# /au4 was the pre-release shortlink, then a page of its own; the Audacity 4
-# promo now lives at /audacity-4, so it lands there. 302 while the launch-day
-# route could still change.
-/au4	/audacity-4	302
+# /au4 was the pre-release shortlink, then a page of its own; it lands on the
+# about page, which opens on Audacity 4.
+/au4	/about	302
+
+# The Audacity 4 launch page became the about page (Dec 2026). The launch
+# address stays in the release blog post, press and old links, and the about
+# page still opens on Audacity 4, so they arrive where they meant to.
+/audacity-4	/about	301
 
 # campaign links
 /survey	https://docs.google.com/forms/d/e/1FAIpQLSe3ClP3sHiEQZmwwPMiJ3OzUO586yInWIME076unOdV9kG5-Q/viewform
@@ -71,10 +75,6 @@
 /help/faq	/FAQ
 /download/plug-ins/	https://plugins.audacityteam.org/
 /help/documentation/	/help/
-# Was /FAQ#team--news (old-site mapping), but the Audacity 4 promo page
-# lived at /about for a while, so send it there. 302 alongside /au4 while
-# the launch-day route could still change.
-/about	/audacity-4	302
 /about/desktop-privacy-notice/	/legal/archive/privacy-notice-audacity-3	301
 /about/desktop-privacy-policy/	/legal/archive/privacy-notice-audacity-3	301
 /desktop-privacy-policy/	/legal/archive/privacy-notice-audacity-3	301
