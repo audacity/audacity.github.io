@@ -56,7 +56,7 @@ const href = museHubURL(
     href={href}
     target="_blank"
     rel="noopener"
-    class="flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-black px-6 text-16 font-semibold text-white transition-opacity after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:opacity-90 sm:ml-auto sm:w-fit"
+    class="flex h-11 w-full shrink-0 items-center justify-center gap-2 musehub-banner__cta rounded-full px-6 text-16 font-semibold text-white transition-[filter] after:absolute after:inset-0 after:rounded-xl after:content-[''] hover:brightness-90 sm:ml-auto sm:w-fit"
   >
     {t("download.museHubCta")}<span aria-hidden="true">&rarr;</span>
   </a>
@@ -69,6 +69,10 @@ const href = museHubURL(
   }
   .musehub-banner:hover {
     border-color: #a953ff;
+  }
+  /* MuseHub's own button purple, from musehub.com. */
+  .musehub-banner__cta {
+    background-color: #9046f4;
   }
   .musehub-banner__tile {
     background-color: #f4ebff;
