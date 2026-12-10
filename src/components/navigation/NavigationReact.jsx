@@ -33,12 +33,18 @@ function NavigationReact(props) {
       href: `${localePrefix}/audacity-4`,
       linkText: "Audacity 4",
       target: "",
-      badge: labels.new ?? "New",
     },
     {
       href: `${localePrefix}/help`,
       linkText: labels.help ?? "Help",
       target: "",
+    },
+    // Same store as the footer's Merch link. One "New" badge at a time.
+    {
+      href: "https://merch.audacityteam.org/",
+      linkText: labels.merch ?? "Merch",
+      target: "_blank",
+      badge: labels.new ?? "New",
     },
   ];
 
@@ -54,7 +60,7 @@ function NavigationReact(props) {
         target={navLink.target}
         key={index}
         className={
-          "inline-flex items-center gap-2 " +
+          "inline-flex items-center gap-2 whitespace-nowrap " +
           (isActive
             ? "font-muse-sans text-16 text-accent"
             : "font-muse-sans text-16 text-text-contrast hover:text-accent transition-colors")
@@ -83,7 +89,12 @@ function NavigationReact(props) {
 
   return (
     <nav className={`z-3 ${backgroundClass}`}>
-      <div className="flex h-14 items-center max-w-screen-2xl mx-auto px-6 md:px-10 gap-8">
+      {/*
+        gap-6 below xl: with Merch as a fifth item, gap-8 wrapped "Audacity
+        4" at 640px and "Try Audacity Cloud Storage" at 1024px. Links never
+        wrap; the tighter gap is what makes them fit.
+      */}
+      <div className="flex h-14 items-center max-w-screen-2xl mx-auto px-6 md:px-10 gap-6 xl:gap-8">
         <a
           className="flex w-fit items-center shrink-0"
           href={localePrefix || "/"}
@@ -91,14 +102,14 @@ function NavigationReact(props) {
           <AudacityLogoSVG className="h-8 fill-accent" />
         </a>
 
-        <div className="hidden sm:flex items-center gap-8">
+        <div className="hidden sm:flex items-center gap-6 xl:gap-8">
           {navLinks.map((navLink, index) => renderNavLink(navLink, index))}
         </div>
 
         <div className="hidden lg:flex flex-1 justify-end items-center gap-5">
           <a
             href={`${localePrefix}/cloud-saving`}
-            className="font-muse-sans text-16 text-text-contrast hover:text-accent transition-colors"
+            className="whitespace-nowrap font-muse-sans text-16 text-text-contrast hover:text-accent transition-colors"
           >
             {labels.tryCloud ?? "Try Audacity Cloud Storage"}
           </a>
