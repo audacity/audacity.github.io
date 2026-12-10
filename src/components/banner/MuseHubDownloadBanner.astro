@@ -1,0 +1,91 @@
+---
+/*
+  MUSH-2501: MuseHub banner at the top of /download, from Khaled's mockup.
+  Hidden for Linux visitors by the page (MuseHub isn't available there).
+
+  One link: the CTA. Its ::after stretches over the card so the whole banner
+  is clickable without a second anchor to track. Matomo's link tracking logs
+  the click as an outlink; MuseHub counts it by utm_content=download-banner.
+*/
+import { useTranslations } from "../../i18n";
+import {
+  museHubURL,
+  MUSEHUB_DOWNLOAD_BANNER_LAUNCH_DAY,
+} from "../../assets/data/museHubLinks";
+
+const t = useTranslations(Astro.currentLocale);
+const href = museHubURL(
+  "/app/audacity",
+  "download-banner",
+  MUSEHUB_DOWNLOAD_BANNER_LAUNCH_DAY,
+);
+---
+
+<section
+  data-musehub-banner
+  class="musehub-banner group relative flex flex-col gap-5 rounded-xl border bg-white p-5 transition-colors sm:flex-row sm:items-center sm:p-6"
+>
+  <div class="flex items-center gap-4 sm:gap-5">
+    <span
+      class="musehub-banner__tile flex h-14 w-14 shrink-0 items-center justify-center rounded-xl"
+      aria-hidden="true"
+    >
+      <svg
+        class="h-6 w-auto"
+        viewBox="0 0 24.7852 27.3916"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M7.82617 27.3916H0V0H7.82617V27.3916ZM24.7852 27.3916H22.1758V0H24.7852V27.3916ZM14.999 7.01172C18.5559 7.01172 21.4395 9.89522 21.4395 13.4521C21.4394 17.009 18.5558 19.8926 14.999 19.8926C11.4422 19.8926 8.55863 17.009 8.55859 13.4521C8.55859 9.89522 11.4422 7.01173 14.999 7.01172Z"
+        ></path>
+      </svg>
+    </span>
+    <div class="flex flex-col gap-1">
+      <h2
+        class="text-18 font-semibold leading-snug text-text-primary md:text-20"
+      >
+        {t("download.museHubTitle")}
+      </h2>
+      <p class="text-16 text-text-primary/60">
+        {t("download.museHubSubline")}
+      </p>
+    </div>
+  </div>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    class="musehub-banner__cta flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 px-6 text-16 font-semibold transition-colors after:absolute after:inset-0 after:rounded-xl after:content-[''] sm:ml-auto sm:w-fit"
+  >
+    {t("download.museHubCta")}<span aria-hidden="true">&rarr;</span>
+  </a>
+</section>
+
+<style>
+  /* MuseHub's purple, sampled from the mockup; the site palette has none. */
+  .musehub-banner {
+    border-color: #e1c3ff;
+  }
+  .musehub-banner:hover {
+    border-color: #a953ff;
+  }
+  /* White button outlined in MuseHub's own purple, from musehub.com.
+     Purple on white clears 4.5:1; hover only tints it. */
+  .musehub-banner__cta {
+    background-color: #fff;
+    border-color: #9046f4;
+    color: #9046f4;
+  }
+  .musehub-banner:hover .musehub-banner__cta {
+    background-color: #f4ebff;
+  }
+  .musehub-banner__tile {
+    background-color: #f4ebff;
+    color: #a953ff;
+  }
+  /* MuseHub isn't available on Linux (set by /download's OS script). */
+  :global(html[data-download-os="linux"]) .musehub-banner {
+    display: none;
+  }
+</style>

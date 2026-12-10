@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import OperatingSystemCard from "../components/card/OperatingSystemCard";
+import MuseHubDownloadBanner from "../components/banner/MuseHubDownloadBanner.astro";
 import "../styles/icons.css";
 import {
   audacityReleases,
@@ -45,6 +46,26 @@ const formatCampaignLinkLabel = (
   description="Download Audacity for Windows, macOS and Linux"
 >
   <main id="main" class="download-page flex-1 flex flex-col">
+    <script is:inline>
+      /*
+        Runs before the banner is parsed, so a Linux visitor never sees it
+        flash. Unknown platforms (phones, no match) get the Windows/macOS
+        layout. The card script at the end of the page reads the same value.
+        Its own attribute: BaseLayout's data-os ("win"/"mac"/"linux") also
+        honours the manual's saved OS toggle, which shouldn't hide a banner.
+      */
+      (function () {
+        var ua = navigator.userAgent;
+        var os = /Windows/i.test(ua)
+          ? "windows"
+          : /Mac OS X|Macintosh/i.test(ua)
+            ? "macos"
+            : /Linux|Ubuntu|Debian|Fedora/i.test(ua) && !/Android/i.test(ua)
+              ? "linux"
+              : null;
+        if (os) document.documentElement.setAttribute("data-download-os", os);
+      })();
+    </script>
     <!-- Page head. No dark band: this is a transactional page, and the
          downloads themselves should be the first thing reached. -->
     <section>
@@ -73,30 +94,41 @@ const formatCampaignLinkLabel = (
     <div
       class="max-w-screen-lg mx-auto w-full px-6 xs:px-12 md:px-8 pt-8 pb-12 md:pb-16 flex flex-col gap-12 md:gap-16"
     >
-      <section>
-        <h2
-          class="text-12 uppercase tracking-wider font-semibold text-text-primary/50"
-        >
-          {t("download.downloadFor")}
-        </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-          <OperatingSystemCard
-            title="Windows"
-            description="x86_64 and ARM64 installers"
-            targetURL="/download/windows"
-          />
-          <OperatingSystemCard
-            title="macOS"
-            description="Universal, Apple Silicon and Intel"
-            targetURL="/download/mac"
-          />
-          <OperatingSystemCard
-            title="Linux"
-            description="x86_64 and ARM64 AppImages"
-            targetURL="/download/linux"
-          />
-        </div>
-      </section>
+      {
+        /*
+          MUSH-2501: MuseHub leads on Windows and macOS, and the platform
+          cards become the alternatives. Linux has no MuseHub, so there the
+          banner is hidden and the cards keep their own heading.
+        */
+      }
+      <div class="flex flex-col gap-10 md:gap-12">
+        <MuseHubDownloadBanner />
+        <section>
+          <h2
+            class="text-12 uppercase tracking-wider font-semibold text-text-primary/50"
+          >
+            <span class="heading-other">{t("download.otherOptions")}</span>
+            <span class="heading-linux">{t("download.downloadFor")}</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+            <OperatingSystemCard
+              title="Windows"
+              description="x86_64 and ARM64 installers"
+              targetURL="/download/windows"
+            />
+            <OperatingSystemCard
+              title="macOS"
+              description="Universal, Apple Silicon and Intel"
+              targetURL="/download/mac"
+            />
+            <OperatingSystemCard
+              title="Linux"
+              description="x86_64 and ARM64 AppImages"
+              targetURL="/download/linux"
+            />
+          </div>
+        </section>
+      </div>
       <aside>
         {
           hasDownloadCampaigns && (
@@ -304,6 +336,13 @@ const formatCampaignLinkLabel = (
 </BaseLayout>
 
 <style is:global>
+  .download-page .heading-linux,
+  html[data-download-os="linux"] .download-page .heading-other {
+    display: none;
+  }
+  html[data-download-os="linux"] .download-page .heading-linux {
+    display: inline;
+  }
   .download-page [data-recommended="true"] {
     border-color: #ff3254;
     box-shadow: 0 0 0 1px #ff3254;
@@ -332,13 +371,12 @@ const formatCampaignLinkLabel = (
     island on the hottest page.
   */
   (function () {
-    var ua = navigator.userAgent;
-    var os = null;
-    if (/Windows/i.test(ua)) os = { key: "Windows", href: "/download/windows" };
-    else if (/Mac OS X|Macintosh/i.test(ua))
-      os = { key: "macOS", href: "/download/mac" };
-    else if (/Linux|Ubuntu|Debian|Fedora/i.test(ua) && !/Android/i.test(ua))
-      os = { key: "Linux", href: "/download/linux" };
+    // Detected once, at the top of the page.
+    var os = {
+      windows: { key: "Windows" },
+      macos: { key: "macOS" },
+      linux: { key: "Linux" },
+    }[document.documentElement.getAttribute("data-download-os")];
     if (!os) return;
 
     var card = document.querySelector('[data-os-card="' + os.key + '"]');

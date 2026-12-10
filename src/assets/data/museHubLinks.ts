@@ -7,9 +7,19 @@
 */
 export const MUSEHUB_LINKS_LAUNCH_DAY = "231126";
 
+/*
+  MUSH-2501: the /download banner is its own launch, so it carries its own
+  date. If it goes live later than 14 Dec 2026, set this to the real day.
+*/
+export const MUSEHUB_DOWNLOAD_BANNER_LAUNCH_DAY = "141226";
+
 /** A MuseHub page with the cross-link UTMs, tagged with where the click came from. */
-export function museHubURL(path: string, content: string): string {
-  return `https://www.musehub.com${path}?utm_source=AU&utm_medium=referral&utm_campaign=MH_WW_REF_AU_WEB_ALL_${MUSEHUB_LINKS_LAUNCH_DAY}_crosslink&utm_content=${content}`;
+export function museHubURL(
+  path: string,
+  content: string,
+  launchDay: string = MUSEHUB_LINKS_LAUNCH_DAY,
+): string {
+  return `https://www.musehub.com${path}?utm_source=AU&utm_medium=referral&utm_campaign=MH_WW_REF_AU_WEB_ALL_${launchDay}_crosslink&utm_content=${content}`;
 }
 
 /** MuseHub's trending-plugins category, tagged with where the click came from. */
