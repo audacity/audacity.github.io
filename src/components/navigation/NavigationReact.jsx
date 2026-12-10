@@ -33,12 +33,18 @@ function NavigationReact(props) {
       href: `${localePrefix}/audacity-4`,
       linkText: "Audacity 4",
       target: "",
-      badge: labels.new ?? "New",
     },
     {
       href: `${localePrefix}/help`,
       linkText: labels.help ?? "Help",
       target: "",
+    },
+    // Same store as the footer's Merch link. One "New" badge at a time.
+    {
+      href: "https://merch.audacityteam.org/",
+      linkText: labels.merch ?? "Merch",
+      target: "_blank",
+      badge: labels.new ?? "New",
     },
   ];
 
