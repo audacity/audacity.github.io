@@ -1,6 +1,8 @@
 ---
 /*
-  MUSH-2501: MuseHub banner at the top of /download, from Khaled's mockup.
+  MUSH-2501: MuseHub banner at the top of /download, from Khaled's mockup,
+  in Audacity's own palette (Yaroslav's review): dark blue icon and text,
+  the site red for the primary CTA, no outline.
   Hidden for Linux visitors by the page (MuseHub isn't available there).
 
   One link: the CTA. Its ::after stretches over the card so the whole banner
@@ -23,11 +25,11 @@ const href = museHubURL(
 
 <section
   data-musehub-banner
-  class="musehub-banner group relative flex flex-col gap-5 rounded-xl border bg-white p-5 transition-colors sm:flex-row sm:items-center sm:p-6"
+  class="musehub-banner group relative flex flex-col gap-5 rounded-xl bg-white p-5 sm:flex-row sm:items-center sm:p-6"
 >
   <div class="flex items-center gap-4 sm:gap-5">
     <span
-      class="musehub-banner__tile flex h-14 w-14 shrink-0 items-center justify-center rounded-xl"
+      class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-text-primary/5 text-text-primary"
       aria-hidden="true"
     >
       <svg
@@ -43,7 +45,7 @@ const href = museHubURL(
     </span>
     <div class="flex flex-col gap-1">
       <h2
-        class="text-18 font-semibold leading-snug text-text-primary md:text-20"
+        class="text-18 font-semibold leading-snug text-text-primary transition-colors group-hover:text-accent md:text-20"
       >
         {t("download.museHubTitle")}
       </h2>
@@ -56,34 +58,13 @@ const href = museHubURL(
     href={href}
     target="_blank"
     rel="noopener"
-    class="musehub-banner__cta flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full border-2 px-6 text-16 font-semibold transition-colors after:absolute after:inset-0 after:rounded-xl after:content-[''] sm:ml-auto sm:w-fit"
+    class="flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 text-16 font-semibold text-white transition-opacity group-hover:opacity-90 after:absolute after:inset-0 after:rounded-xl after:content-[''] sm:ml-auto sm:w-fit"
   >
     {t("download.museHubCta")}<span aria-hidden="true">&rarr;</span>
   </a>
 </section>
 
 <style>
-  /* MuseHub's purple, sampled from the mockup; the site palette has none. */
-  .musehub-banner {
-    border-color: #e1c3ff;
-  }
-  .musehub-banner:hover {
-    border-color: #a953ff;
-  }
-  /* White button outlined in MuseHub's own purple, from musehub.com.
-     Purple on white clears 4.5:1; hover only tints it. */
-  .musehub-banner__cta {
-    background-color: #fff;
-    border-color: #9046f4;
-    color: #9046f4;
-  }
-  .musehub-banner:hover .musehub-banner__cta {
-    background-color: #f4ebff;
-  }
-  .musehub-banner__tile {
-    background-color: #f4ebff;
-    color: #a953ff;
-  }
   /* MuseHub isn't available on Linux (set by /download's OS script). */
   :global(html[data-download-os="linux"]) .musehub-banner {
     display: none;

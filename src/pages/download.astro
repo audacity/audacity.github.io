@@ -347,23 +347,13 @@ const formatCampaignLinkLabel = (
     border-color: #ff3254;
     box-shadow: 0 0 0 1px #ff3254;
   }
-  .download-page [data-recommended="true"] .os-cue {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 2.75rem;
-    border-radius: 9999px;
-    background: #ff3254;
-    color: #fff;
-    padding: 0 1.25rem;
-  }
 </style>
 
 <script is:inline>
   /*
-    Promotes the card for the visitor's platform instead of adding a second
-    download button beside it: one primary action, sitting where people
-    already look to choose a platform. Runs only on a confident match —
+    Highlights the card for the visitor's platform and names it in the cue.
+    The cue stays a text link: the MuseHub banner above is the page's one
+    primary action (MUSH-2501 review). Runs only on a confident match —
     anything else leaves three equal choices, the honest default on the
     site's busiest page.
 
@@ -385,6 +375,6 @@ const formatCampaignLinkLabel = (
     if (badge) badge.hidden = false;
     card.setAttribute("data-recommended", "true");
     var cue = card.querySelector("[data-os-cue]");
-    if (cue) cue.textContent = "Download for " + os.key;
+    if (cue) cue.textContent = "Download for " + os.key + " \u2192";
   })();
 </script>
