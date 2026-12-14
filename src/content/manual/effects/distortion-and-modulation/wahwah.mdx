@@ -1,0 +1,47 @@
+---
+title: "Wahwah"
+section: "Effects"
+sectionOrder: 60
+order: 55.5
+description: Sweep a resonant filter back and forth for the wah-pedal sound.
+draft: false
+---
+
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+Sweeps a band-pass filter back and forth across the spectrum, so the tone
+of the sound opens and closes in a steady rhythm — the guitar wah-pedal
+sound of the 1970s. The resonance of the filter brings out whichever
+frequencies it is passing through at the moment.
+
+<UIShot name="effects/Wahwah" alt="The Wahwah dialog" />
+
+## Where to find it
+
+**Effect → Distortion and modulation → Wahwah**, with audio selected.
+Wahwah also works as a track effect: add it from a track's effects panel to
+hear it live during playback without altering the audio — see
+[Realtime Effects](/manual/effects/realtime-effects).
+
+## Controls
+
+The sweep is driven by a low-frequency oscillator (LFO).
+
+- **LFO frequency** — 0.1 to 4 Hz, default 1.5 Hz. How fast the filter
+  sweeps back and forth.
+- **LFO start phase** — 0 to 360 degrees, default 0. Where in the sweep the
+  effect begins, which decides whether the tone starts out rising or
+  falling.
+- **Depth** — 0 to 100%, default 70%. How wide a range of frequencies the
+  filter sweeps through. High values give more movement; low values a
+  steadier tone.
+- **Resonance** — 0.1 to 10, default 2.5. How sharply the filter peaks.
+  Higher values give a more pronounced, vocal "wah".
+- **Wah frequency offset** — 0 to 100%, default 30%. Moves the whole sweep
+  up or down the spectrum. Set it low for a wah in the bass.
+- **Output gain** — −30 to 30 dB, default −6 dB. The level of the result.
+
+## Notes
+
+The result can peak higher than the original. If it clips, lower Output
+gain and apply the effect again.

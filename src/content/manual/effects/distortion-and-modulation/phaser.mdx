@@ -1,0 +1,55 @@
+---
+title: "Phaser"
+section: "Effects"
+sectionOrder: 60
+order: 53.7
+description: Sweep a series of notches up and down the spectrum for a swirling, rotating sound.
+draft: false
+---
+
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+Mixes the audio with a phase-shifted copy of itself, which cuts a series of
+notches into the spectrum, then sweeps those notches up and down with a
+slow oscillator. The result is the swirling, airy movement of a phaser
+pedal — similar to a flanger, but subtler. The name comes from "phase
+shifter".
+
+<UIShot name="effects/Phaser" alt="The Phaser dialog" />
+
+## Where to find it
+
+**Effect → Distortion and modulation → Phaser**, with audio selected.
+Phaser also works as a track effect: add it from a track's effects panel to
+hear it live during playback without altering the audio — see
+[Realtime Effects](/manual/effects/realtime-effects).
+
+## Controls
+
+The sweep is driven by a low-frequency oscillator (LFO).
+
+- **LFO frequency** — 0.001 to 4 Hz, default 0.4 Hz. How fast the notches
+  sweep up and down.
+- **LFO start phase** — 0 to 360 degrees, default 0. Where in the sweep the
+  effect begins. At 0 the notches start high and sweep down; at 180 they
+  start low and sweep up.
+- **Stages** — 2 to 24 in steps of 2, default 2. Each stage adds more
+  notches and peaks, so more stages give a denser, more complex sound.
+- **Depth** — 0 to 255, default 100. How far up the spectrum the sweep
+  reaches. Low values keep it in the bass; high values take it into the
+  treble.
+- **Feedback** — −100 to 100%, default 0. Feeds the result back into the
+  effect for a stronger, more resonant sound, close to a wah at high
+  values. Negative values feed back an inverted signal, which gives a
+  different colour. At the extremes the effect becomes unstable and
+  distorts heavily.
+- **Dry/wet** — 0 to 255, default 128. The mix of original and processed
+  sound. At 0 you hear only the original; at 255, only the processed
+  signal. The effect is strongest at the halfway default, because it comes
+  from the two interacting.
+- **Output gain** — −30 to 30 dB, default −6 dB. The level of the result.
+
+## Notes
+
+The result can peak higher than the original. If it clips, lower Output
+gain and apply the effect again.

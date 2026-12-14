@@ -3,17 +3,43 @@ title: "Echo"
 section: "Effects"
 sectionOrder: 60
 order: 54
-description: Not available in Audacity 4 — use Delay instead.
-draft: true
+description: Repeat the selection at a fixed spacing, each repeat quieter than the last.
+draft: false
 ---
 
-**Echo is not among the effects that ship with Audacity 4.** It was a
-separate effect in Audacity 3, offering a delay time and a decay factor.
+import UIShot from "../../../../components/manual/UIShot.astro";
 
-Use [Delay](/manual/effects/delay-and-reverb/delay)
-instead. It covers the same ground — a series of repeats at a set spacing,
-each quieter than the last — and adds control over the number of repeats, the
-way their spacing changes over time, and pitch shifting between them.
+Mixes repeats of the selected audio back into itself, at a fixed spacing,
+each one quieter than the one before by the same factor. It has two
+settings and no more. Use [Delay](/manual/effects/delay-and-reverb/delay)
+when you need a set number of repeats, a tail past the end of the
+selection, changing spacing or pitch-shifted repeats.
 
-For a sense of space rather than distinct repeats, use
-[Reverb](/manual/effects/delay-and-reverb/reverb).
+<UIShot name="effects/Echo" alt="The Echo dialog" />
+
+## Where to find it
+
+**Effect → Delay and reverb → Echo**, with audio selected.
+
+## Controls
+
+- **Delay time** — in seconds, from 0.001, default 1. The gap between the
+  original and the first repeat, and between each repeat after that.
+- **Decay factor** — from 0, default 0.5. How loud each repeat is compared
+  with the one before. At 0.5 each repeat is half as loud as the last; at 0
+  there are no repeats; at 1 the repeats never get quieter. Above 1 they
+  grow louder each time.
+
+## Notes
+
+Echo works only within the selection: it doesn't add audio after the end,
+so the repeats stop where the selection stops. To let them ring out, add
+silence to the end of the track first with
+[Silence](/manual/generators/silence), select the audio and the silence
+together, then apply Echo. If the Delay time is longer than the selection,
+no repeats are heard at all.
+
+The repeats add to the original, so the result often peaks higher than it
+did. If it clips, undo, lower the level with
+[Amplify](/manual/effects/volume-and-compression/amplify), and apply Echo
+again.

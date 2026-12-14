@@ -1,0 +1,57 @@
+---
+title: "Legacy Compressor"
+section: "Effects"
+sectionOrder: 60
+order: 67.5
+description: The Audacity 3.5 compressor, kept so earlier work can be reproduced.
+draft: false
+---
+
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+Reduces the distance between the loud and quiet parts of the selection,
+then by default raises the whole result so its peak sits at 0 dB. This is
+the compressor Audacity shipped up to version 3.5. Use the current
+[Compressor](/manual/effects/volume-and-compression/compressor) for new
+work — it has a knee, lookahead and make-up gain you set yourself, and runs
+as a track effect — and Legacy Compressor when you need to match a result
+made with the old one.
+
+<UIShot name="effects/Legacy_compressor" alt="The Legacy Compressor dialog" />
+
+## Where to find it
+
+**Effect → Volume and compression → Legacy Compressor**, with audio
+selected.
+
+## Controls
+
+- **Threshold** — −60 to −1 dB, default −12 dB. The level above which the
+  audio is compressed.
+- **Noise floor** — −80 to −20 dB, default −40 dB. Audio below this level
+  is treated as background and isn't raised, which keeps pauses in speech
+  from filling up with room noise.
+- **Ratio** — 1.1 to 10, default 2, meaning 2:1. How hard audio above the
+  threshold is pulled down.
+- **Attack time** — 0.1 to 5 seconds, default 0.2. How quickly compression
+  takes hold once the level crosses the threshold. Short times catch sudden
+  peaks but make the gain changes easier to hear.
+- **Release time** — 1 to 30 seconds, default 1. How quickly the level
+  returns once the audio drops below the threshold. Long times can swallow
+  quiet sounds that follow loud ones; short times can pump the level up in
+  short pauses.
+- **Make-up gain for 0 dB after compressing** — on by default. Raises the
+  result so its peak reaches 0 dB, by the same amount across every selected
+  track.
+- **Compress based on peaks** — off by default. When off, the compressor
+  measures the average (RMS) level and turns down what is above the
+  threshold. When on, it measures peaks and works upwards instead: it
+  raises the audio, raising the quieter parts more than the louder ones.
+
+## Notes
+
+The compressor looks ahead in the audio so it can start reducing the level
+before a peak arrives. There is no setting for this.
+
+The curve in the dialog shows only Threshold and Ratio. The other controls
+change the result without changing the curve.

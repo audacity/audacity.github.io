@@ -1,0 +1,122 @@
+---
+title: "Distortion"
+section: "Effects"
+sectionOrder: 60
+order: 53.5
+description: Reshape the waveform to add grit, overdrive or harmonics, from light crunch to fuzz.
+draft: false
+---
+
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+Reshapes the waveform by passing every sample through a curve, which adds
+harmonics that weren't in the original. Gentle curves give the warmth of an
+overdriven amplifier; hard ones give fuzz, clipping and walkie-talkie
+crunch. A few types are less about distortion than level control, kept from
+older Audacity effects.
+
+<UIShot name="effects/Distortion" alt="The Distortion dialog" />
+
+## Where to find it
+
+**Effect → Distortion and modulation → Distortion**, with audio selected.
+Distortion also works as a track effect: add it from a track's effects
+panel to hear it live during playback without altering the audio — see
+[Realtime Effects](/manual/effects/realtime-effects).
+
+## Controls
+
+Pick a **Distortion type** first. The knobs below it change with the type,
+so each type is listed with its own controls. Whatever the type, anything
+above 0 dB is clipped at 0 dB as well.
+
+Ranges are the same wherever a control appears: levels in dB run from −100
+to 0 (default −6), **Noise floor** from −80 to −20 dB (default −70), amounts
+from 0 to 100 (default 50), and repeat counts from 0 to 5 (default 1).
+
+### Clipping
+
+- **Hard Clipping** — the default. Cuts off the peaks at a set level.
+  **Clipping level** sets where; **Drive** boosts the signal, in dB, before
+  it's clipped; **Make-up gain** raises the result, and at 100 a full-scale
+  input comes out at full scale. Hard clipping produces harsh high
+  harmonics and some aliasing.
+- **Soft Clipping** — as Hard Clipping, with rounded corners where the
+  peaks are cut. **Clipping threshold** sets where the rounding starts,
+  **Hardness** how sharp the corners are (100 is hard), and **Make-up gain**
+  works as above.
+
+### Overdrive
+
+- **Soft Overdrive**, **Medium Overdrive** and **Hard Overdrive** — smooth
+  curves, from the gentlest to the most aggressive. Soft Overdrive adds the
+  least crunch and is useful for lengthening the sustain of an instrument.
+  Each has **Distortion amount** and **Output level**; at an output level of
+  0 the result is silent.
+
+### Harmonics
+
+- **Cubic Curve (odd harmonics)** — adds a harmonic at three times each
+  frequency, the shaping used in many guitar distortion pedals. It is mild
+  on its own; **Repeat processing** runs it again up to five more times for
+  a stronger effect and more odd harmonics. Also has **Distortion amount**
+  and **Output level**.
+- **Even Harmonics** — adds harmonics at two, four, six times each
+  frequency. **Distortion amount** sets the strength and **Harmonic
+  brightness** how many harmonics are added.
+
+### Other types
+
+- **Expand and Compress** — an S-shaped curve that makes quiet sounds
+  quieter and loud sounds louder, so it behaves like soft clipping on peaks
+  and crossover distortion on low levels. **Distortion amount** and
+  **Output level**.
+- **Leveller** — modelled on the Leveller effect from older versions of
+  Audacity. **Noise floor** keeps background noise from being raised;
+  **Degree of levelling** sets the strength, where 1 to 5 match the old
+  effect's Light, Moderate, Heavy, Heavier and Heaviest; **Levelling fine
+  adjustment** sets it between those steps.
+- **Rectifier Distortion** — modelled on an electronic rectifier.
+  **Distortion amount** cuts away the lower half of the waveform as it rises
+  to 50, which gives half-wave rectification, then folds that half up onto
+  the upper side until, at 100, it is fully flipped, giving full-wave
+  rectification.
+- **Hard Limiter 1413** — modelled on the Hard Limiter plugin from older
+  versions of Audacity. **Limit** sets the level peaks are held to;
+  **Wet level** is how much of the limited signal is used, and **Residual
+  level** how much of the part above the limit is mixed back in.
+
+### DC blocking filter
+
+Available for Even Harmonics and Rectifier Distortion, the two types that
+distort the waveform unevenly and so shift it off the centre line. Tick it
+to filter that shift (DC offset) out of the result.
+
+## Presets
+
+The effect comes with factory presets you can load from the presets bar in
+the dialog:
+
+- Hard clip −12dB, 80% make-up gain
+- Soft clip −12dB, 80% make-up gain
+- Fuzz Box
+- Walkie-talkie
+- Blues drive sustain
+- Light Crunch Overdrive
+- Heavy Overdrive
+- 3rd Harmonic (Perfect Fifth)
+- Valve Overdrive
+- 2nd Harmonic (Octave)
+- Gated Expansion Distortion
+- Leveller, Light, Moderate, Heavy, Heavier and Heaviest, each with a −70dB
+  noise floor
+- Half-wave Rectifier
+- Full-wave Rectifier
+- Full-wave Rectifier (DC blocked)
+- Percussion Limiter
+
+## Notes
+
+Distortion can push the level up sharply. Lower the output level or
+make-up gain if the result clips, or bring the track down afterwards with
+[Amplify](/manual/effects/volume-and-compression/amplify).
