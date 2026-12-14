@@ -3,15 +3,15 @@
 
 # Audacity 4 manual coverage audit
 
-Audacity source: `2f42f1c968` · manual pages: 204 (165 published, 0 stubs) · extraction warnings: 0
+Audacity source: `ab5e9a663b` · manual pages: 205 (163 published, 0 stubs) · extraction warnings: 0
 
 | Category | Total | Written | Stub | Missing | Won't document |
 | --- | --- | --- | --- | --- | --- |
-| Menu items | 120 | 117 | 0 | 0 | 3 |
-| Effects | 54 | 54 | 0 | 0 | 0 |
-| Preference pages | 11 | 11 | 0 | 0 | 0 |
-| Target-state topics (AU3 manual) | 46 | 39 | 0 | 4 | 3 |
-| Shortcuts (inline mentions) | 175 | 107 | — | 68 | — |
+| Menu items | 93 | 76 | 0 | 16 | 1 |
+| Effects | 60 | 54 | 0 | 6 | 0 |
+| Preference pages | 13 | 10 | 0 | 3 | 0 |
+| Target-state topics (AU3 manual) | 46 | 37 | 0 | 6 | 3 |
+| Shortcuts (inline mentions) | 130 | 52 | — | 78 | — |
 
 ## Menu items
 
@@ -20,135 +20,113 @@ has no real content yet.
 
 | Menu path | Item | Action code | Status | Page |
 | --- | --- | --- | --- | --- |
-| File | New… | `file-new` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Open… | `file-open` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Import… | `project-import` | ✅ written | [menu-bar/import](../src/content/manual/menu-bar/import.mdx) |
-| File | Save | `file-save` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Save to cloud… | `file-save-to-cloud` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Save as… | `file-save-as` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Update cloud audio preview | `audacity://cloud/update-audio-preview` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Export audio… | `export-audio` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File → Export other | Export labels | `export-labels` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File → Export other | Export MIDI | `export-midi` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Share audio | `file-share-audio` | ✅ written (heading) | [project-toolbar](../src/content/manual/project-toolbar.mdx) |
-| File | Close project | `file-close` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| File | Exit | `quit` | ✅ written | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
-| Edit | Undo | `action://trackedit/undo` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Redo | `action://trackedit/redo` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Cut | `action://cut` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Copy | `action://copy` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Paste | `action://paste` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Delete | `action://delete` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Duplicate | `duplicate` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Delete and close gap (per track) | `delete-per-track-ripple` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Rename clip | `rename-item` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Trim clip | `trim-clip` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Split | `split` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Split into new track | `split-into-new-track` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Split clips at silences | `disjoin` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Join selected clips | `join` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Group clips | `group-clips` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Clip | Ungroup clips | `ungroup-clips` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Label | Add label | `label-add` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Label | Rename label | `rename-item` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Label | Paste new label | `paste-new-label` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit → Label | Manage labels | `open-label-editor` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Silence audio | `silence-audio-selection` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Metadata editor | `open-metadata-editor` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Edit | Preferences | `preference-dialog` | ✅ written | [preferences](../src/content/manual/preferences.mdx) |
-| Select | Select all | `select-all` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select | Clear selection | `clear-selection` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select | Select all tracks | `select-all-tracks` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Region | Left of playback position | `select-left-of-playback-position` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Region | Right of playback position | `select-right-of-playback-position` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Region | Track start to cursor | `select-track-start-to-cursor` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Region | Cursor to track end | `select-cursor-to-track-end` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Region | Track start to end | `select-track-start-to-end` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Audio clips | Previous clip boundary to cursor _(disabled)_ | `select-previous-clip-boundary-to-cursor` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Audio clips | Cursor to next clip boundary _(disabled)_ | `select-cursor-to-next-clip-boundary` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Audio clips | Previous clip _(disabled)_ | `select-previous-clip` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Audio clips | Next clip _(disabled)_ | `select-next-clip` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Spectral | Toggle spectral selection _(disabled)_ | `toggle-spectral-selection` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select → Looping | Toggle loop region | `toggle-loop-region` | ✅ written | [timeline/toggle-loop-region](../src/content/manual/timeline/toggle-loop-region.mdx) |
-| Select → Looping | Clear loop region | `clear-loop-region` | ✅ written | [timeline/clear-loop-region](../src/content/manual/timeline/clear-loop-region.mdx) |
-| Select → Looping | Set loop region to selection | `set-loop-region-to-selection` | ✅ written | [timeline/set-loop-region-to-selection](../src/content/manual/timeline/set-loop-region-to-selection.mdx) |
-| Select → Looping | Set loop region in out | `set-loop-region-in-out` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| Select | Move cursor to closest zero crossing | `zero-cross` | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
-| View → Zoom | Zoom in | `zoom-in` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Zoom out | `zoom-out` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Zoom default | `zoom-default` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Zoom to selection | `zoom-to-selection` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Zoom toggle | `zoom-toggle` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Zoom to fit project | `zoom-to-fit-project` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Collapse all tracks | `collapse-all-tracks` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Zoom | Expand all tracks | `expand-all-tracks` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Skip to | Skip to selection start _(disabled)_ | `skip-to-selection-start` | ✅ written | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View → Skip to | Skip to selection end _(disabled)_ | `skip-to-selection-end` | ✅ written | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show effects panel | `toggle-effects` | ✅ written | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show label editor | `open-label-editor` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show metadata editor | `open-metadata-editor` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show history | `toggle-history` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Full screen | `fullscreen` | ✅ written | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show clipping in waveform | `toggle-clipping-in-waveform` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show RMS in waveform | `toggle-rms-in-waveform` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| View | Show vertical rulers | `toggle-vertical-rulers` | ✅ written | [timeline/show-vertical-rulers](../src/content/manual/timeline/show-vertical-rulers.mdx) |
-| View | Restore the default layout | `dock-restore-default-layout` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
-| Record | Record on current track | `record-on-current-track` | ✅ written (heading) | [menu-bar/record](../src/content/manual/menu-bar/record.mdx) |
-| Record | Record on new track | `record-on-new-track` | ✅ written (heading) | [menu-bar/record](../src/content/manual/menu-bar/record.mdx) |
-| Record | Lead-in Recording | `action://record/lead-in-recording` | ✅ written (heading) | [menu-bar/record](../src/content/manual/menu-bar/record.mdx) |
-| Tracks | New mono track | `new-mono-track` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks | New stereo track | `new-stereo-track` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks | New label track | `new-label-track` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks | Duplicate | `duplicate-track` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
-| Tracks | Remove tracks | `remove-tracks` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks | Mix-down to… | `mixdown-to` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align end to end _(disabled)_ | `align-end-to-end` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align together _(disabled)_ | `align-together` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align start to zero _(disabled)_ | `align-start-to-zero` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align start to playhead _(disabled)_ | `align-start-to-playhead` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align start to selection end _(disabled)_ | `align-start-to-selection-end` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align end to playhead _(disabled)_ | `align-end-to-playhead` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Align content | Align end to selection end _(disabled)_ | `align-end-to-selection-end` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Sort tracks | Sort by time _(disabled)_ | `sort-by-time` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Tracks → Sort tracks | Sort by name _(disabled)_ | `sort-by-name` | ✅ written | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
-| Generate | Plugin manager | `plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
-| Effect | Plugin manager | `plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
-| Effect | Add track effects | `add-realtime-effects` | ✅ written | [menu-bar/effect](../src/content/manual/menu-bar/effect.mdx) |
-| Effect | Repeat last effect | `repeat-last-effect` | ✅ written (heading) | [menu-bar/effect](../src/content/manual/menu-bar/effect.mdx) |
-| Analyze | Plugin manager | `plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
-| Analyze | Contrast analyzer | `contrast-analyzer` | ✅ written | [analyzers/contrast-analyzer](../src/content/manual/analyzers/contrast-analyzer.mdx) |
-| Analyze | Plot spectrum | `plot-spectrum` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
-| Tools | Plugin manager | `plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
-| Tools | Manage macros | `manage-macros` | ✅ written (heading) | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
-| Tools → Macros | Apply macros palette _(disabled)_ | `apply-macros-palette` | ✅ written | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
-| Tools → Macros | Macro fade ends _(disabled)_ | `macro-fade-ends` | ✅ written | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
-| Tools → Macros | Macro MP3 conversion _(disabled)_ | `macro-mp3-conversion` | ✅ written | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
-| Tools | Raw data import | `raw-data-import` | ✅ written (heading) | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
-| Tools | Reset configuration | `reset-configuration` | ✅ written (heading) | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
-| Help | check-update | `check-update` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help | Tutorials | `tutorials` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help | Online handbook | `online-handbook` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics | diagnostic-save-diagnostic-files _(disabled)_ | `diagnostic-save-diagnostic-files` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics → System | diagnostic-show-paths _(disabled)_ | `diagnostic-show-paths` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics → System | diagnostic-show-profiler _(disabled)_ | `diagnostic-show-profiler` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics → Accessibility | diagnostic-show-navigation-tree _(disabled)_ | `diagnostic-show-navigation-tree` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics → Accessibility | diagnostic-show-accessible-tree _(disabled)_ | `diagnostic-show-accessible-tree` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics → Accessibility | diagnostic-accessible-tree-dump _(disabled)_ | `diagnostic-accessible-tree-dump` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help → Diagnostics → Testflow | testflow-show-scripts _(disabled)_ | `testflow-show-scripts` | ➖ won't document — developer test tooling, dev-mode builds only | — |
-| Help → Diagnostics | multiwindows-dev-show-info _(disabled)_ | `multiwindows-dev-show-info` | ➖ won't document — developer diagnostic, dev-mode builds only | — |
-| Help | Link account | `link-account` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help | About Audacity… | `about-audacity` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
-| Help | About Qt… | `about-qt` | ➖ won't document — standard Qt framework dialog, no Audacity behaviour to describe | — |
-| Help | Revert to factory settings | `revert-factory` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
+| File | New… | `command://project/new` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Open… | `command://project/open` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Import… | `command://project/import` | ✅ written | [menu-bar/import](../src/content/manual/menu-bar/import.mdx) |
+| File | Save | `command://project/save` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Save to cloud… | `command://project/save-to-cloud` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Save as… | `command://project/save-as` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Update cloud audio preview | `command://project/update-cloud-audio-preview` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Export audio… | `command://project/export-audio` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Export labels | `command://project/export-labels` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Share audio | `command://project/share-audio` | ✅ written (heading) | [project-toolbar](../src/content/manual/project-toolbar.mdx) |
+| File | Close project | `command://project/close` | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| File | Exit | `command://app/quit` | ✅ written | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
+| Edit | Undo | `command://trackedit/undo` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Redo | `command://trackedit/redo` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Cut | `command://trackedit/cut` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Copy | `command://trackedit/copy` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Paste | `command://trackedit/paste-default` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Delete | `command://trackedit/delete` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Duplicate | `command://trackedit/duplicate` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Delete and close gap (per track) | `command://trackedit/delete-per-track-ripple` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Clip | Rename clip | `command://trackedit/rename-item` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Clip | Split | `command://trackedit/split` | ✅ written | [clips/split](../src/content/manual/clips/split.mdx) |
+| Edit → Clip | Split into new track | `command://trackedit/split-into-new-track` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Clip | Split clips at silences | `command://trackedit/disjoin` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Clip | Join selected clips | `command://trackedit/join` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Clip | Group | `command://trackedit/group-items` | ❌ missing | — |
+| Edit → Clip | Ungroup | `command://trackedit/ungroup-items` | ❌ missing | — |
+| Edit → Label | Add label | `command://trackedit/label-add` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Label | Rename label | `command://trackedit/rename-item` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit → Label | Manage labels | `command://projectscene/open-label-editor` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Silence audio | `command://trackedit/silence-audio-selection` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Metadata editor | `command://project/open-metadata-dialog` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Edit | Preferences | `command://app/preferences` | ✅ written | [preferences](../src/content/manual/preferences.mdx) |
+| Select | Select all | `command://trackedit/select-all` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select | Clear selection | `command://trackedit/clear-selection` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select | Select all tracks | `command://trackedit/select-all-tracks` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select → Region | Left of playback position | `command://trackedit/select-left-of-playback-position` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select → Region | Right of playback position | `command://trackedit/select-right-of-playback-position` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select → Region | Track start to cursor | `command://trackedit/select-track-start-to-cursor` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select → Region | Cursor to track end | `command://trackedit/select-cursor-to-track-end` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select → Region | Track start to end | `command://trackedit/select-track-start-to-end` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select → Looping | Loop playback | `command://playback/toggle-loop-region` | ❌ missing | — |
+| Select → Looping | Clear loop region | `command://playback/clear-loop-region` | ✅ written | [timeline/clear-loop-region](../src/content/manual/timeline/clear-loop-region.mdx) |
+| Select → Looping | Set loop region to selection | `command://playback/set-loop-region-to-selection` | ✅ written | [timeline/set-loop-region-to-selection](../src/content/manual/timeline/set-loop-region-to-selection.mdx) |
+| Select → Looping | Set loop region in out | `command://playback/set-loop-region-in-out` | ✅ written (heading) | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
+| Select | At zero crossings | `command://trackedit/zero-cross` | ❌ missing | — |
+| View → Zoom | Zoom in | `command://projectscene/zoom-in` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Zoom out | `command://projectscene/zoom-out` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Zoom default | `command://projectscene/zoom-default` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Zoom to selection | `command://projectscene/zoom-to-selection` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Zoom toggle | `command://projectscene/zoom-toggle` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Zoom to fit project | `command://projectscene/zoom-to-fit-project` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Fit all tracks to height | `command://projectscene/fit-all-tracks-to-height` | ❌ missing | — |
+| View → Zoom | Collapse all tracks | `command://projectscene/collapse-all-tracks` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View → Zoom | Expand collapsed tracks | `command://projectscene/expand-all-tracks` | ❌ missing | — |
+| View → Zoom | Reset all track heights | `command://projectscene/reset-all-track-heights` | ❌ missing | — |
+| View | Show effects panel | `command://projectscene/toggle-effects-panel` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Show label editor | `command://projectscene/open-label-editor` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Show metadata editor | `command://project/open-metadata-dialog` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Show history | `command://app/toggle-history-panel` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Full screen | `command://app/toggle-fullscreen` | ✅ written | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Show clipping in waveform | `command://projectscene/toggle-clipping-in-waveform` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Show RMS in waveform | `command://projectscene/toggle-rms-in-waveform` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| View | Show vertical rulers | `command://projectscene/toggle-vertical-rulers` | ✅ written | [timeline/show-vertical-rulers](../src/content/manual/timeline/show-vertical-rulers.mdx) |
+| View | Restore the default layout | `command://dock/restore-default-layout` | ✅ written (heading) | [menu-bar/view](../src/content/manual/menu-bar/view.mdx) |
+| Record | Record | `command://record/start` | ✅ written | [menu-bar/record](../src/content/manual/menu-bar/record.mdx) |
+| Record | Record on new track | `command://record/on-new-track` | ✅ written (heading) | [menu-bar/record](../src/content/manual/menu-bar/record.mdx) |
+| Record | Lead-in Recording | `command://record/lead-in-recording` | ✅ written (heading) | [menu-bar/record](../src/content/manual/menu-bar/record.mdx) |
+| Record | Timed recording | `command://record/timed-recording` | ❌ missing | — |
+| Record | Turn on sound activated recording | `command://record/toggle-sound-activated-recording` | ❌ missing | — |
+| Record | Set sound activation level… | `command://record/set-sound-activation-level` | ❌ missing | — |
+| Tracks | New mono track | `command://trackedit/new-mono-track` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
+| Tracks | New stereo track | `command://trackedit/new-stereo-track` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
+| Tracks | New label track | `command://trackedit/new-label-track` | ✅ written (heading) | [menu-bar/tracks](../src/content/manual/menu-bar/tracks.mdx) |
+| Tracks | Duplicate | `command://trackedit/track-duplicate` | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Tracks → Mix | Mix stereo down to mono | `command://trackedit/track-mix-stereo-down-to-mono` | ❌ missing | — |
+| Tracks → Mix | Mix and render | `command://trackedit/mix-and-render` | ❌ missing | — |
+| Tracks → Mix | Mix and render to new track | `command://trackedit/mix-and-render` | ❌ missing | — |
+| Generate | Plugin manager | `command://effects/plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
+| Effect | Plugin manager | `command://effects/plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
+| Effect | Add track effects | `command://projectscene/toggle-effects-panel` | ❌ missing | — |
+| Effect | Repeat last effect | `command://effects/repeat-last-effect` | ✅ written (heading) | [menu-bar/effect](../src/content/manual/menu-bar/effect.mdx) |
+| Analyze | Plugin manager | `command://effects/plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
+| Tools | Plugin manager | `command://effects/plugin-manager` | ✅ written (heading) | [menu-bar/analyze](../src/content/manual/menu-bar/analyze.mdx) |
+| Tools | Macro manager | `command://app/toggle-macro-manager-panel` | ❌ missing | — |
+| Tools | Project recovery… | `command://project/recovery` | ❌ missing | — |
+| Tools | raw-data-import | `raw-data-import` | ✅ written (heading) | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
+| Tools | reset-configuration | `reset-configuration` | ✅ written (heading) | [menu-bar/tools](../src/content/manual/menu-bar/tools.mdx) |
+| Help | Check for update | `command://update/check` | ✅ written | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
+| Help | Online handbook | `command://app/online-handbook` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
+| Help | About Audacity… | `command://app/about` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
+| Help | About Qt… | `command://app/about-qt` | ➖ won't document — standard Qt framework dialog, no Audacity behaviour to describe | — |
+| Help | Revert to factory settings | `command://app/revert-factory` | ✅ written (heading) | [menu-bar/help](../src/content/manual/menu-bar/help.mdx) |
 
 ### Commented-out upstream (do not document as present)
 
-- Edit → `action://trackedit/paste-overlap`
-- Edit → `action://trackedit/paste-insert`
-- Edit → `action://trackedit/paste-insert-all-tracks-ripple`
-- Record → `set-up-timed-recording`
-- Record → `toggle-sound-activated-recording`
-- Record → `set-sound-activation-level`
+- Edit → `command://trackedit/paste-overlap`
+- Edit → `command://trackedit/paste-insert`
+- Edit → `command://trackedit/paste-insert-all-tracks-ripple`
+- Edit → Clip → `trim-clip`
+- Edit → Label → `paste-new-label`
+- Tracks → `remove-tracks`
+- Analyze → `contrast-analyzer`
+- Analyze → `plot-spectrum`
+- Tools → `manage-macros`
+- Help → `tutorials`
+- Help → `link-account`
 
 ### Dynamic regions (populated at runtime)
 
@@ -165,24 +143,29 @@ has no real content yet.
 | Effect | Family | Kind | Status | Page |
 | --- | --- | --- | --- | --- |
 | Amplify | builtin | effect | ✅ written | [effects/volume-and-compression/amplify](../src/content/manual/effects/volume-and-compression/amplify.mdx) |
+| Auto duck | builtin | effect | ❌ missing | — |
 | Bass and Treble | builtin | effect | ✅ written | [effects/eq-and-filters/bass-and-treble](../src/content/manual/effects/eq-and-filters/bass-and-treble.mdx) |
 | Change pitch | builtin | effect | ✅ written | [effects/pitch-and-tempo/change-pitch](../src/content/manual/effects/pitch-and-tempo/change-pitch.mdx) |
 | Chirp | builtin | effect | ✅ written | [generators/chirp](../src/content/manual/generators/chirp.mdx) |
 | Click removal | builtin | effect | ✅ written | [effects/noise-removal-and-repair/click-removal](../src/content/manual/effects/noise-removal-and-repair/click-removal.mdx) |
 | Compressor | builtin | effect | ✅ written | [effects/realtime-effects/compressor](../src/content/manual/effects/realtime-effects/compressor.mdx) |
+| Distortion | builtin | effect | ❌ missing | — |
 | DTMF Tones | builtin | generator | ✅ written | [generators/dtmf-generator](../src/content/manual/generators/dtmf-generator.mdx) |
+| Echo | builtin | effect | ❌ missing | — |
 | Fade In | builtin | effect | ✅ written | [effects/fading/fade-in](../src/content/manual/effects/fading/fade-in.mdx) |
 | Fade Out | builtin | effect | ✅ written | [effects/fading/fade-out](../src/content/manual/effects/fading/fade-out.mdx) |
 | Filter Curve EQ | builtin | effect | ✅ written | [effects/eq-and-filters/filter-curve-eq](../src/content/manual/effects/eq-and-filters/filter-curve-eq.mdx) |
 | Graphic EQ | builtin | effect | ✅ written | [effects/eq-and-filters/graphic-eq](../src/content/manual/effects/eq-and-filters/graphic-eq.mdx) |
 | Invert | builtin | effect | ✅ written | [effects/special/invert](../src/content/manual/effects/special/invert.mdx) |
+| Legacy Compressor | builtin | effect | ❌ missing | — |
 | Limiter | builtin | effect | ✅ written | [effects/realtime-effects/limiter](../src/content/manual/effects/realtime-effects/limiter.mdx) |
 | Loudness Normalization | builtin | effect | ✅ written | [effects/volume-and-compression/loudness-normalisation](../src/content/manual/effects/volume-and-compression/loudness-normalisation.mdx) |
 | Noise | builtin | generator | ✅ written | [generators/noise](../src/content/manual/generators/noise.mdx) |
 | Noise reduction | builtin | effect | ✅ written | [effects/noise-removal-and-repair/noise-reduction](../src/content/manual/effects/noise-removal-and-repair/noise-reduction.mdx) |
 | Normalize | builtin | effect | ✅ written | [effects/volume-and-compression/normalize](../src/content/manual/effects/volume-and-compression/normalize.mdx) |
 | Paulstretch | builtin | effect | ✅ written | [effects/pitch-and-tempo/paulstretch](../src/content/manual/effects/pitch-and-tempo/paulstretch.mdx) |
-| Remove DC offset | builtin | effect | ✅ written | [effects/special/remove-dc-offset](../src/content/manual/effects/special/remove-dc-offset.mdx) |
+| Phaser | builtin | effect | ❌ missing | — |
+| Remove DC offset | builtin | effect | ✅ written | [effects/volume-and-compression/remove-dc-offset](../src/content/manual/effects/volume-and-compression/remove-dc-offset.mdx) |
 | Repair | builtin | effect | ✅ written | [effects/noise-removal-and-repair/repair](../src/content/manual/effects/noise-removal-and-repair/repair.mdx) |
 | Reverb | builtin | effect | ✅ written | [effects/delay-and-reverb/reverb](../src/content/manual/effects/delay-and-reverb/reverb.mdx) |
 | Reverse | builtin | effect | ✅ written | [effects/special/reverse](../src/content/manual/effects/special/reverse.mdx) |
@@ -190,6 +173,7 @@ has no real content yet.
 | Sliding stretch | builtin | effect | ✅ written | [effects/pitch-and-tempo/sliding-stretch](../src/content/manual/effects/pitch-and-tempo/sliding-stretch.mdx) |
 | Tone | builtin | effect | ✅ written | [generators/tone](../src/content/manual/generators/tone.mdx) |
 | Truncate silence | builtin | effect | ✅ written | [effects/special/truncate-silence](../src/content/manual/effects/special/truncate-silence.mdx) |
+| Wahwah | builtin | effect | ❌ missing | — |
 | Adjustable fade | nyquist | process | ✅ written | [effects/fading/adjustable-fade](../src/content/manual/effects/fading/adjustable-fade.mdx) |
 | Amplify selection | nyquist | process | ✅ written | [effects/spectral-tools/spectral-edit-shelves](../src/content/manual/effects/spectral-tools/spectral-edit-shelves.mdx) |
 | Amplify selection center frequency | nyquist | process | ✅ written | [effects/spectral-tools/spectral-edit-parametric-eq](../src/content/manual/effects/spectral-tools/spectral-edit-parametric-eq.mdx) |
@@ -230,13 +214,15 @@ has no real content yet.
 | Appearance | `appearance` | ✅ written | [preferences/appearance](../src/content/manual/preferences/appearance.mdx) |
 | Audio settings | `audio-settings` | ✅ written | [preferences/audio-settings](../src/content/manual/preferences/audio-settings.mdx) |
 | Audio editing | `editing` | ✅ written | [preferences/editing](../src/content/manual/preferences/editing.mdx) |
+| Tracks | `tracks` | ❌ missing | — |
 | Playback/Recording | `playback-recording` | ✅ written | [preferences/playback-recording](../src/content/manual/preferences/playback-recording.mdx) |
 | Spectral display | `spectral-display` | ✅ written | [preferences/spectral-display](../src/content/manual/preferences/spectral-display.mdx) |
 | Music | `music` | ✅ written | [preferences/music](../src/content/manual/preferences/music.mdx) |
-| Cloud | `cloud` | ✅ written | [preferences/cloud](../src/content/manual/preferences/cloud.mdx) |
+| Export | `export` | ✅ written | [preferences/export](../src/content/manual/preferences/export.mdx) |
+| Cloud | `cloud` | ❌ missing | — |
 | Shortcuts | `shortcuts` | ✅ written | [preferences/shortcuts](../src/content/manual/preferences/shortcuts.mdx) |
 | Plugins | `plugin` | ✅ written | [preferences/plugin](../src/content/manual/preferences/plugin.mdx) |
-| Advanced options | `advanced` | ✅ written | [preferences/advanced](../src/content/manual/preferences/advanced.mdx) |
+| Advanced options | `advanced` | ❌ missing | — |
 
 ## Shortcuts
 
@@ -246,85 +232,98 @@ prose, both directions.
 
 ### AU4 shortcuts never mentioned inline
 
-**(ungrouped)**
+**APP**
 
-- `Shift+Space` — Play/Pause from cursor
+- `Ctrl+P` — &Preferences
+
+**NAVIGATION**
+
+- `Down` — Down
+- `Esc` — Escape
+- `Home` — First control
+- `End` — Last control
+- `Left` — Left
+- `Tab` / `Ctrl+Tab` — Next panel
+- `PgDown` — Next row control
+- `Shift+Tab` / `Ctrl+Shift+Tab` — Previous panel
+- `Shift+F6` / `Shift+`` — Previous section
+- `PgUp` — Previous row control
+- `Right` — Right
+- `Up` — Up
+
+**PROJECT_PAGE**
+
+- `M` — &Macro manager
+- `-` — Decrease playback speed
+- `=` — Increase playback speed
+- `Ctrl+U` — Mute all tracks
+- `Ctrl+Alt+U` — Mute selected tracks
+- `Ctrl+Shift+Space` — Play from start
+- `Shift+Space` — Play selection
+- `Shift+U` — Mute/unmute focused track
+- `0` — Toggle normal playback speed
 - `P` — Play/Pause
-- `Ctrl+.` — add-label-playing
-- `Shift+H` — audio-host
-- `Ctrl+Shift+P` — Open pitch and speed dialog
-- `Shift+,` — cursor-long-jump-left
-- `Shift+.` — cursor-long-jump-right
-- `Ctrl+Shift+F` — fit-v
-- `Shift+N` — input-channels
-- `Shift+I` — input-device
-- `U` — keyboard-scrub-backwards
-- `Ctrl+Shift+M` — mix-and-render-to-new-track
-- `Alt+Right` — move-to-next-label
-- `Alt+Left` — move-to-prev-label
-- `Ctrl+U` — mute-all-tracks
-- `Ctrl+Alt+U` — mute-tracks
-- `D` — next-tool
-- `Alt+F6` — Next window
-- `Shift+Space` — once-play-stop
-- `Shift+O` — output-device
-- `Alt+Down` — pitch-down
-- `Alt+Up` — pitch-up
-- `Shift+F8` — play-after-selection-end
-- `Ctrl+Shift+F7` — play-before-and-after-selection-end
-- `Ctrl+Shift+F5` — play-before-and-after-selection-start
-- `Shift+F7` — play-before-selection-end
-- `Shift+F5` — play-before-selection-start
-- `C` — play-cut-preview
-- `1` — play-one-sec
-- `X` — play-stop-select
-- `B` — play-to-selection
-- `Ctrl+Shift+F6` — prev-frame
-- `A` — prev-tool
-- `Alt+Shift+F6` — Previous window
+- `X` — Play/Stop and set cursor
+- `Shift+S` — Solo/unsolo focused track
+- `Ctrl+Shift+U` — Unmute all tracks
+- `Ctrl+Alt+Shift+U` — Unmute selected tracks
+- `Ctrl+Alt+C` — Collapse tracks
+- `Ctrl+Alt+Shift+Up` — Decrease all track heights
+- `Ctrl+Alt+Up` — Decrease track height
+- `Ctrl+Alt+Shift+X` — Expand collapsed tracks
+- `Ctrl+Alt+X` — Expand tracks
+- `Ctrl+Alt+Shift+F` / `Ctrl+Shift+F` — Fit all tracks to height
+- `Ctrl+Alt+F` — Fit tracks to height
+- `Ctrl+Alt+Shift+Down` — Increase all track heights
+- `Ctrl+Alt+Down` — Increase track height
 - `Alt+Down` — Move realtime effect down
 - `Alt+Up` — Move realtime effect up
-- `Alt+.` — sel-next-clip
-- `Alt+,` — sel-prev-clip
-- `Ctrl+Shift+Y` — sel-sync-lock-tracks
-- `Ctrl+Shift+A` — select-none
-- `Ctrl+]` — skip-sel-end
-- `Ctrl+[` — skip-sel-start
-- `Ctrl+Alt+I` — split-new
-- `Shift+T` — timer-record
-- `Return` — toggle
-- `NUMPAD_ENTER` — toggle-alt
-- `Q` — Toggle spectral selection
-- `Shift+C` — track-close
-- `Shift+G` — track-gain
-- `Alt+Shift+Down` — track-gain-dec
-- `Alt+Shift+Up` — track-gain-inc
-- `Shift+M` — track-menu
-- `Shift+P` — track-pan
-- `Ctrl+Shift+U` — unmute-all-tracks
-- `Ctrl+Alt+Shift+U` — unmute-tracks
-- `Ctrl+2` — zoom-normal
-- `Ctrl+E` — zoom-sel
-
-**Keyboard navigation**
-
-- `Ctrl+Tab` — nav-next-tab
-- `PgDown` — nav-nextrow-control
-- `Ctrl+Shift+Tab` — nav-prev-tab
-- `PgUp` — nav-prevrow-control
-
-**Trackedit actions**
-
+- `Ctrl+Alt+0` — Reset track height
+- `Ctrl+Shift+Right` — Contract selection from left
+- `Ctrl+Shift+Left` — Contract selection from right
+- `Shift+Left` — Extend selection left
+- `Shift+Right` — Extend selection right
+- `Ctrl+2` — Zoom default
+- `Ctrl+E` — Zoom to selection
+- `Shift+R` — Record (second choice)
+- `Shift+T` — Timed recording
+- `Ctrl+Shift+A` — Clear selection
+- `Ctrl+Shift+P` — Open pitch and speed dialog
 - `Shift+V` — Paste (pushes clips on selected track)
 - `Ctrl+Alt+Shift+V` — Paste (preserves synchronization on all tracks)
 - `Ctrl+Alt+V` — Paste (overlaps other clips)
 
-**Tracks view navigation actions**
+**TIMELINE**
 
+- `End` — Rewind to end
+- `Home` — Rewind to start
+- `Left` — Move playhead left
+- `Right` — Move playhead right
+- `PgUp` — Scroll timeline left one page
+- `PgDown` — Scroll timeline right one page
+- `Esc` — Cancel
+
+**TRACK_NAVIGATION_SECTION**
+
+- `Up` — Above item
+- `Down` — Below item
+- `Shift+Down` — Multi track selection next
+- `Shift+Up` — Multi track selection previous
 - `Ctrl+Home` — First track
 - `Ctrl+End` — Last track
-- `Shift+Enter` / `Shift+Return` — Track range selection
+- `Tab` — Next panel
+- `Shift+Tab` — Previous panel
+- `Shift+Return` / `Shift+Enter` — Track range selection
+- `Return` / `Enter` — Select track/track item
 - `Ctrl+Enter` / `Ctrl+Return` — Add track or track item to selection
+- `Shift+Left` — Extend item left
+- `Shift+Right` — Extend item right
+- `Ctrl+Down` — Move item down
+- `Ctrl+Left` — Move item left
+- `Ctrl+Right` — Move item right
+- `Ctrl+Up` — Move item up
+- `Ctrl+Shift+Left` — Reduce item left
+- `Ctrl+Shift+Right` — Reduce item right
 
 ### Inline mentions matching no current AU4 binding (stale?)
 
@@ -332,13 +331,10 @@ Bare keys (arrows, tab, …) are ignored here — they appear in
 accessibility prose legitimately. Only modifier and F-key combos are
 checked.
 
-- `ctrl+delete` on `accessibility/track-view`
-- `ctrl+k` on `accessibility/toolbars-and-panels`
-- `ctrl+shift+l` on `accessibility/toolbars-and-panels`
-- `ctrl+shift+v` on `new-in-audacity-4/audacity-3-to-4-transition-guide`
-- `ctrl+y` on `accessibility/toolbars-and-panels`
-- `shift+[` on `accessibility/track-view`
-- `shift+]` on `accessibility/track-view`
+- `ctrl+shift+t` on `menu-bar/analyze`
+- `ctrl+shift+v` on `audacity-3-to-4-transition-guide`
+- `f1` on `audacity-3-to-4-transition-guide`
+- `f3` on `audacity-3-to-4-transition-guide`
 
 ## Target-state topics (from the AU3 manual)
 
@@ -349,7 +345,7 @@ not yet known whether AU4 has the feature at all.
 
 | Topic | Stream | AU4 status | Coverage | Page |
 | --- | --- | --- | --- | --- |
-| Audacity projects | getting-started | applies | ✅ written | [home-screen](../src/content/manual/home-screen.mdx) |
+| Audacity projects | getting-started | applies | ❌ missing | — |
 | How to use Audacity | getting-started | applies | ✅ written | [getting-started/install-audacity](../src/content/manual/getting-started/install-audacity.mdx) |
 | Preferences | reference | applies | ✅ written | [preferences](../src/content/manual/preferences.mdx) |
 | Toolbars overview | reference | changed | ❌ missing | — |
@@ -361,21 +357,21 @@ not yet known whether AU4 has the feature at all.
 | Nyquist | reference | applies | ✅ written | [tools/nyquist](../src/content/manual/tools/nyquist.mdx) |
 | Audio tracks | reference | applies | ✅ written | [track-control-panel](../src/content/manual/track-control-panel.mdx) |
 | Audacity waveform | reference | applies | ✅ written | [waveform](../src/content/manual/waveform.mdx) |
-| Spectrogram view | reference | applies | ✅ written (heading) | [glossary](../src/content/manual/glossary.mdx) |
-| Tracks and clips | reference | applies | ✅ written (heading) | [glossary](../src/content/manual/glossary.mdx) |
-| Label tracks | reference | applies | ✅ written (heading) | [glossary](../src/content/manual/glossary.mdx) |
+| Spectrogram view | reference | applies | ✅ written (heading) | [toolbar/tools](../src/content/manual/toolbar/tools.mdx) |
+| Tracks and clips | reference | applies | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
+| Label tracks | reference | applies | ❌ missing | — |
 | Note (MIDI) tracks | reference | dropped | ➖ won't document — Audacity 4 has no note/MIDI track type | — |
 | Time tracks | reference | dropped | ➖ won't document — Audacity 4 has no time-track type | — |
 | Mixer board | reference | dropped | ➖ won't document — Audacity 4 has no mixer board | — |
 | Timeline | reference | applies | ✅ written | [timeline](../src/content/manual/timeline.mdx) |
-| Volume envelopes | reference | applies | ✅ written (heading) | [glossary](../src/content/manual/glossary.mdx) |
-| Glossary | reference | applies | ✅ written | [glossary](../src/content/manual/glossary.mdx) |
+| Volume envelopes | reference | applies | ✅ written | [clips/clip-gain](../src/content/manual/clips/clip-gain.mdx) |
+| Glossary | reference | applies | ❌ missing | — |
 | Importing audio | getting-started | applies | ✅ written | [menu-bar/import](../src/content/manual/menu-bar/import.mdx) |
 | Exporting audio | getting-started | applies | ✅ written (heading) | [menu-bar/file](../src/content/manual/menu-bar/file.mdx) |
 | Recording | getting-started | applies | ✅ written (heading) | [getting-started/make-your-first-recording](../src/content/manual/getting-started/make-your-first-recording.mdx) |
 | Playing audio | getting-started | applies | ✅ written (heading) | [toolbar/transport](../src/content/manual/toolbar/transport.mdx) |
 | Basic audio editing | getting-started | applies | ✅ written | [getting-started/basic-audio-editing](../src/content/manual/getting-started/basic-audio-editing.mdx) |
-| Selecting audio | getting-started | applies | ✅ written | [toolbar/selection](../src/content/manual/toolbar/selection.mdx) |
+| Selecting audio | getting-started | applies | ✅ written | [menu-bar/select](../src/content/manual/menu-bar/select.mdx) |
 | Undo, redo and history | reference | applies | ✅ written (heading) | [menu-bar/edit](../src/content/manual/menu-bar/edit.mdx) |
 | Customising the layout (workspaces) | reference | changed | ✅ written | [workspaces](../src/content/manual/workspaces.mdx) |
 | Themes and appearance | reference | changed | ✅ written | [preferences/appearance](../src/content/manual/preferences/appearance.mdx) |
@@ -387,7 +383,7 @@ not yet known whether AU4 has the feature at all.
 | Making ringtones and IVR messages | how-to | applies | ✅ written | [how-to/making-ringtones](../src/content/manual/how-to/making-ringtones.mdx) |
 | Copying tapes and LPs to computer | how-to | applies | ✅ written | [how-to/digitising-tapes-and-lps](../src/content/manual/how-to/digitising-tapes-and-lps.mdx) |
 | Splitting a recording into separate tracks | how-to | applies | ✅ written | [how-to/splitting-a-recording](../src/content/manual/how-to/splitting-a-recording.mdx) |
-| Recording streaming audio playing on the computer | how-to | applies | ❌ missing | — |
+| Recording streaming audio playing on the computer | how-to | applies | ✅ written | [recording-desktop-audio](../src/content/manual/recording-desktop-audio.mdx) |
 | Click and pop removal | how-to | applies | ✅ written | [how-to/click-and-pop-removal](../src/content/manual/how-to/click-and-pop-removal.mdx) |
 | Noise reduction and removal | how-to | applies | ✅ written | [how-to/noise-reduction](../src/content/manual/how-to/noise-reduction.mdx) |
 | Vocal removal and isolation | how-to | applies | ✅ written | [how-to/vocal-removal](../src/content/manual/how-to/vocal-removal.mdx) |
@@ -409,7 +405,7 @@ None.
 ### Stub pages (0)
 
 
-### Pages with defaulted stream (168) — proposed assignment
+### Pages with defaulted stream (174) — proposed assignment
 
 Report output for human review; applying it re-homes pages across
 sidebars and belongs in its own reviewed change.
@@ -422,7 +418,6 @@ sidebars and belongs in its own reviewed change.
 | `accessibility/navigation-model` | reference |
 | `accessibility/toolbars-and-panels` | reference |
 | `accessibility/track-view` | reference |
-| `alex/alex-s-test-page` | review for removal |
 | `analyzers` | reference |
 | `analyzers/beat-finder` | reference |
 | `analyzers/contrast-analyzer` | reference |
@@ -430,6 +425,12 @@ sidebars and belongs in its own reviewed change.
 | `analyzers/label-sounds` | reference |
 | `analyzers/measure-rms` | reference |
 | `bottom-toolbar` | reference |
+| `clips` | reference |
+| `clips/clip-gain` | reference |
+| `clips/grouping` | reference |
+| `clips/selecting-and-moving` | reference |
+| `clips/split` | reference |
+| `clips/trim-and-stretch` | reference |
 | `cut-tool` | reference |
 | `demo/interactive-components` | review for removal |
 | `demo/project-window` | review for removal |
@@ -477,7 +478,6 @@ sidebars and belongs in its own reviewed change.
 | `effects/realtime-effects/reverb` | reference |
 | `effects/special` | reference |
 | `effects/special/invert` | reference |
-| `effects/special/remove-dc-offset` | reference |
 | `effects/special/repeat` | reference |
 | `effects/special/reverse` | reference |
 | `effects/special/truncate-silence` | reference |
@@ -494,7 +494,9 @@ sidebars and belongs in its own reviewed change.
 | `effects/volume-and-compression/limiter` | reference |
 | `effects/volume-and-compression/loudness-normalisation` | reference |
 | `effects/volume-and-compression/normalize` | reference |
+| `effects/volume-and-compression/remove-dc-offset` | reference |
 | `egat` | reference |
+| `expected-uses` | reference |
 | `generators` | reference |
 | `generators/chirp` | reference |
 | `generators/dtmf-generator` | reference |
@@ -506,11 +508,12 @@ sidebars and belongs in its own reviewed change.
 | `generators/tone` | reference |
 | `generators/tone-1` | reference |
 | `home-screen` | reference |
-| `home-screen/home` | reference |
-| `home-screen/home/cloud-projects-and-audio-files` | reference |
-| `home-screen/home/new-and-recent` | reference |
+| `home-screen/cloud-account` | reference |
 | `home-screen/project` | reference |
+| `home-screen/project/cloud-projects-and-audio-files` | reference |
+| `home-screen/project/new-and-recent` | reference |
 | `home-screen/publish` | reference |
+| `info-for-system-administrators` | reference |
 | `menu-bar` | reference |
 | `menu-bar/analyze` | reference |
 | `menu-bar/edit` | reference |
@@ -525,13 +528,13 @@ sidebars and belongs in its own reviewed change.
 | `menu-bar/tools` | reference |
 | `menu-bar/tracks` | reference |
 | `menu-bar/view` | reference |
-| `new-in-audacity-4/audacity-4-alpha-1-release-notes` | extract from manual (June note) |
 | `preferences` | reference |
 | `preferences/advanced` | reference |
 | `preferences/appearance` | reference |
 | `preferences/audio-settings` | reference |
 | `preferences/cloud` | reference |
 | `preferences/editing` | reference |
+| `preferences/export` | reference |
 | `preferences/general` | reference |
 | `preferences/music` | reference |
 | `preferences/playback-recording` | reference |
@@ -542,8 +545,6 @@ sidebars and belongs in its own reviewed change.
 | `project-toolbar/audio-setup` | reference |
 | `project-toolbar/get-effects` | reference |
 | `project-toolbar/share-audio` | reference |
-| `special-uses/expected-uses` | how-to |
-| `special-uses/info-for-system-administrators` | how-to |
 | `time-toolbar` | reference |
 | `timeline` | reference |
 | `timeline/beats-and-measures` | reference |
@@ -558,9 +559,10 @@ sidebars and belongs in its own reviewed change.
 | `timeline/toggle-loop-region` | reference |
 | `timeline/update-display-while-playing` | reference |
 | `toolbar` | reference |
-| `toolbar/metering` | reference |
+| `toolbar/microphone-level` | reference |
 | `toolbar/music` | reference |
-| `toolbar/selection` | reference |
+| `toolbar/playback-meter` | reference |
+| `toolbar/playhead-position` | reference |
 | `toolbar/snapping` | reference |
 | `toolbar/tools` | reference |
 | `toolbar/transport` | reference |
@@ -585,9 +587,25 @@ sidebars and belongs in its own reviewed change.
 | `workspaces/modern` | reference |
 | `workspaces/music` | reference |
 
-## Next pages to write (3 candidates)
+## Next pages to write (30 candidates)
 
-1. topic **Index of effects, generators and analyzers** (reference, target-state checklist)
-2. topic **Punch-in repair of recording fluffs** (how-to, target-state checklist)
-3. topic **Recording streaming audio playing on the computer** (how-to, target-state checklist)
+1. menu item **Group** (Edit → Clip, `command://trackedit/group-items`)
+2. menu item **Ungroup** (Edit → Clip, `command://trackedit/ungroup-items`)
+3. menu item **Loop playback** (Select → Looping, `command://playback/toggle-loop-region`)
+4. menu item **At zero crossings** (Select, `command://trackedit/zero-cross`)
+5. menu item **Fit all tracks to height** (View → Zoom, `command://projectscene/fit-all-tracks-to-height`)
+6. menu item **Expand collapsed tracks** (View → Zoom, `command://projectscene/expand-all-tracks`)
+7. menu item **Reset all track heights** (View → Zoom, `command://projectscene/reset-all-track-heights`)
+8. menu item **Timed recording** (Record, `command://record/timed-recording`)
+9. menu item **Turn on sound activated recording** (Record, `command://record/toggle-sound-activated-recording`)
+10. menu item **Set sound activation level…** (Record, `command://record/set-sound-activation-level`)
+11. menu item **Mix stereo down to mono** (Tracks → Mix, `command://trackedit/track-mix-stereo-down-to-mono`)
+12. menu item **Mix and render** (Tracks → Mix, `command://trackedit/mix-and-render`)
+13. menu item **Mix and render to new track** (Tracks → Mix, `command://trackedit/mix-and-render`)
+14. menu item **Add track effects** (Effect, `command://projectscene/toggle-effects-panel`)
+15. menu item **Macro manager** (Tools, `command://app/toggle-macro-manager-panel`)
+
+## Audit warnings
+
+- pref:tracks: mapped page "preferences/tracks" does not exist
 

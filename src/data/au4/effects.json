@@ -7,6 +7,13 @@
     "hasView": true
   },
   {
+    "name": "Auto duck",
+    "family": "builtin",
+    "kind": "effect",
+    "source": "autoduck/autoduckeffect.cpp",
+    "hasView": true
+  },
+  {
     "name": "Bass and Treble",
     "family": "builtin",
     "kind": "effect",
@@ -42,10 +49,24 @@
     "hasView": true
   },
   {
+    "name": "Distortion",
+    "family": "builtin",
+    "kind": "effect",
+    "source": "DistortionBase.cpp",
+    "hasView": true
+  },
+  {
     "name": "DTMF Tones",
     "family": "builtin",
     "kind": "generator",
     "source": "dtmfgen/dtmfgenerator.cpp",
+    "hasView": true
+  },
+  {
+    "name": "Echo",
+    "family": "builtin",
+    "kind": "effect",
+    "source": "EchoBase.cpp",
     "hasView": true
   },
   {
@@ -82,6 +103,13 @@
     "kind": "effect",
     "source": "invert/inverteffect.cpp",
     "hasView": false
+  },
+  {
+    "name": "Legacy Compressor",
+    "family": "builtin",
+    "kind": "effect",
+    "source": "LegacyCompressorBase.cpp",
+    "hasView": true
   },
   {
     "name": "Limiter",
@@ -123,6 +151,13 @@
     "family": "builtin",
     "kind": "effect",
     "source": "paulstretch/paulstretcheffect.cpp",
+    "hasView": true
+  },
+  {
+    "name": "Phaser",
+    "family": "builtin",
+    "kind": "effect",
+    "source": "PhaserBase.cpp",
     "hasView": true
   },
   {
@@ -179,6 +214,13 @@
     "family": "builtin",
     "kind": "effect",
     "source": "truncatesilence/truncatesilenceeffect.cpp",
+    "hasView": true
+  },
+  {
+    "name": "Wahwah",
+    "family": "builtin",
+    "kind": "effect",
+    "source": "WahWahBase.cpp",
     "hasView": true
   },
   {

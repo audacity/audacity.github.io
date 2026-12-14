@@ -27,9 +27,10 @@ type Row = {
 
 const actionsByCode = new Map(actions.map((a) => [a.code, a]));
 
-/* One display group per source module; nav-* shortcuts have no UiAction and
-   form their own group. Order is reading order, not alphabet: transport
-   first, editing next, housekeeping last. */
+/* One display group per source module (navigation commands come from the
+   shared framework and form their own group). Order is reading order, not
+   alphabet: transport first, editing next, housekeeping last. A module not
+   listed here lands in "Other" rather than vanishing. */
 const MODULE_GROUPS: Array<{ id: string; label: string }> = [
   { id: "playback", label: "Playback" },
   { id: "record", label: "Recording" },
@@ -38,15 +39,15 @@ const MODULE_GROUPS: Array<{ id: string; label: string }> = [
   { id: "spectrogram", label: "Spectrogram" },
   { id: "effects", label: "Effects" },
   { id: "project", label: "Project and files" },
-  { id: "cloud", label: "Cloud" },
+  { id: "au3cloud", label: "Cloud" },
   { id: "appshell", label: "Application" },
   { id: "navigation", label: "Keyboard navigation" },
   { id: "other", label: "Other" },
 ];
 
-/** "sel-next-clip" / "action://playback/pause" → "Sel next clip" / "Pause". */
+/** "command://playback/play-from-start" → "Play from start". */
 function humanize(code: string): string {
-  const tail = code.replace(/^action:\/\/[^/]+\//, "").replace(/^nav-/, "");
+  const tail = code.replace(/^\w+:\/\/[^/]+\//, "");
   const text = tail.replace(/-/g, " ").trim();
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -57,19 +58,29 @@ for (const shortcut of shortcuts) {
   if (shortcut.sourceGroup === "Dev") continue;
 
   const action = actionsByCode.get(shortcut.action);
-  const groupId = action
-    ? action.module
-    : shortcut.action.startsWith("nav-")
-      ? "navigation"
+  const groupId =
+    action && MODULE_GROUPS.some((g) => g.id === action.module)
+      ? action.module
       : "other";
+  /* shortcuts_mac.json overrides a handful of defaults on macOS, where Qt's
+     "Ctrl" is the Command key. */
+  const macNote =
+    "macSequences" in shortcut && shortcut.macSequences?.length
+      ? `On macOS: ${shortcut.macSequences.map((k) => k.replace(/Ctrl\+/g, "⌘")).join(", ")}`
+      : null;
 
   const rows = groups.get(groupId) ?? [];
   rows.push({
     title: (action?.title ?? humanize(shortcut.action)).replace(/&(?!&)/g, ""),
     description:
-      action?.description && action.description !== action.title
-        ? action.description
-        : null,
+      [
+        action?.description && action.description !== action.title
+          ? action.description
+          : null,
+        macNote,
+      ]
+        .filter(Boolean)
+        .join(". ") || null,
     sequences: shortcut.sequences,
   });
   groups.set(groupId, rows);

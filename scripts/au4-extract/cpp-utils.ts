@@ -106,6 +106,93 @@ export function collectActionConstants(source: string): Map<string, string> {
   return constants;
 }
 
+/**
+ * Collects Audacity 4.1's command constants, declared in each module's
+ * `*commands.h` as
+ *   inline static const muse::rcommand::Command NAME("command://…");
+ * into a name → URI map. Names are unique across modules in practice;
+ * menus refer to them namespace-qualified (`trackedit::NAME`), which
+ * callers strip before lookup.
+ */
+export function collectCommandConstants(source: string): Map<string, string> {
+  const constants = new Map<string, string>();
+  for (const m of source.matchAll(
+    /\bconst\s+(?:[\w:]+::)?Command\s+(\w+)\s*\(\s*"([^"]+)"\s*\)/g,
+  )) {
+    constants.set(m[1], m[2]);
+  }
+  return constants;
+}
+
+export type TypedCommand = {
+  code: string;
+  title: string;
+  description: string | null;
+  availability: string | null;
+};
+
+/**
+ * Collects Audacity 4.1's typed commands, structs whose `cprop_decl`
+ * members carry the command's URI and texts:
+ *
+ *   struct PlayFromStartCommand {
+ *       cprop_decl id = muse::rcommand::Command("command://playback/play-from-start");
+ *       cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Play from start"));
+ *       cprop_decl description = muse::TranslatableString("command_description", "…");
+ *       cprop_decl availabilities = muse::rcommand::Availability::Internal | …;
+ *   };
+ *
+ * Registers list them as `makeCommandInfo<PlayFromStartCommand>()`.
+ */
+export function collectTypedCommands(
+  source: string,
+): Map<string, TypedCommand> {
+  const commands = new Map<string, TypedCommand>();
+  const text = stripLineComments(source);
+  for (const m of text.matchAll(/\bstruct\s+(\w+)\s*\{/g)) {
+    const body = captureBraces(text, m.index + m[0].length - 1);
+    if (body === null) continue;
+    const id = body.match(/cprop_decl\s+id\s*=[^;]*?Command\s*\(\s*"([^"]+)"/);
+    if (!id) continue;
+    const prop = (name: string) =>
+      body.match(new RegExp(`cprop_decl\\s+${name}\\s*=([^;]*);`))?.[1] ?? null;
+    const title = translatableText(prop("title") ?? "");
+    if (title === null) continue;
+    const description = translatableText(prop("description") ?? "");
+    const availability =
+      (prop("availabilities") ?? "")
+        .match(/Availability::\w+/g)
+        ?.map((a) => a.split("::")[1])
+        .join("|") || null;
+    commands.set(m[1], {
+      code: id[1],
+      title,
+      description: description && description !== title ? description : null,
+      availability,
+    });
+  }
+  return commands;
+}
+
+/** Drops `//` line comments outside string literals. */
+export function stripLineComments(source: string): string {
+  return source
+    .split("\n")
+    .map((line) => {
+      let inString = false;
+      for (let i = 0; i < line.length - 1; i++) {
+        const c = line[i];
+        if (inString) {
+          if (c === "\\") i++;
+          else if (c === '"') inString = false;
+        } else if (c === '"') inString = true;
+        else if (c === "/" && line[i + 1] === "/") return line.slice(0, i);
+      }
+      return line;
+    })
+    .join("\n");
+}
+
 export function unescapeCpp(s: string): string {
   return s.replace(/\\(["\\'])/g, "$1");
 }

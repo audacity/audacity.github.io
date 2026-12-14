@@ -7,139 +7,174 @@ import {
 } from "./au4-extract/parse-effects";
 import { parsePreferences } from "./au4-extract/parse-preferences";
 import { parseShortcuts } from "./au4-extract/parse-shortcuts";
-import { parseUiActions } from "./au4-extract/parse-uiactions";
+import { parseCommandsRegister } from "./au4-extract/parse-commands";
+import {
+  collectCommandConstants,
+  collectTypedCommands,
+} from "./au4-extract/cpp-utils";
 
 /*
-  Fixtures are verbatim excerpts of the Audacity 4 sources the extractor
+  Fixtures are excerpts of the Audacity 4.1 sources the extractor
   reads, pinning each idiom the parsers must understand. When upstream
   changes shape, these tests keep passing (they pin the parser, not the
   repo) — the live extraction's warnings are what surface the drift.
 */
 
 describe("parseShortcuts", () => {
-  const XML = `<?xml version='1.0' encoding='UTF-8'?>
-<Shortcuts>
-<!-- Dev -->
-    <SC>
-        <key>nav-dev-show-controls</key>
-        <seq>Ctrl+F1</seq>
-        <autorepeat>0</autorepeat>
-    </SC>
-<!-- Keyboard navigation -->
-<!-- NOTE special context for navigation shortcuts because the notation has its own navigation system -->
-    <SC>
-        <key>nav-next-section</key>
-        <seq>F6</seq>
-        <seq>\`</seq>
-    </SC>
-<!-- end Trackedit actions -->
-    <SC>
-        <key>about</key>
-    </SC>
-</Shortcuts>
-`;
+  const JSON_DEFAULTS = `[
+    {
+        "scope": "NAVIGATION",
+        "shortcuts": [
+            { "command": "command://navigation/next-section", "sequences": ["F6", "\`"] }
+        ]
+    },
+    {
+        "scope": "APP",
+        "shortcuts": [
+            { "command": "command://app/preferences", "sequences": ["Ctrl+P"] },
+            { "command": "command://app/about" }
+        ]
+    }
+]`;
+  const JSON_MAC = `[
+    { "scope": "APP", "shortcuts": [
+        { "command": "command://app/preferences", "sequences": ["Ctrl+,"] },
+        { "command": "command://app/nowhere", "sequences": ["Ctrl+N"] }
+    ] }
+]`;
 
-  test("parses blocks with groups, multiple sequences and autorepeat", () => {
-    const { shortcuts, warnings } = parseShortcuts(XML);
-    expect(warnings).toEqual([]);
+  test("reads scopes, sequences and macOS overrides", () => {
+    const { shortcuts, warnings } = parseShortcuts(JSON_DEFAULTS, JSON_MAC);
     expect(shortcuts).toEqual([
       {
-        action: "nav-dev-show-controls",
-        sequences: ["Ctrl+F1"],
-        sourceGroup: "Dev",
-        autorepeat: false,
+        action: "command://navigation/next-section",
+        sequences: ["F6", "`"],
+        sourceGroup: "NAVIGATION",
       },
       {
-        action: "nav-next-section",
-        sequences: ["F6", "`"],
-        sourceGroup: "Keyboard navigation",
+        action: "command://app/preferences",
+        sequences: ["Ctrl+P"],
+        sourceGroup: "APP",
+        macSequences: ["Ctrl+,"],
       },
-      { action: "about", sequences: [], sourceGroup: null },
+      { action: "command://app/about", sequences: [], sourceGroup: "APP" },
     ]);
+    expect(warnings).toEqual([
+      "shortcuts_mac.json: command://app/nowhere has no default entry",
+    ]);
+  });
+
+  test("warns on a command listed in two scopes, keeping the first", () => {
+    const twice = `[
+      { "scope": "A", "shortcuts": [{ "command": "x", "sequences": ["1"] }] },
+      { "scope": "B", "shortcuts": [{ "command": "x", "sequences": ["2"] }] }
+    ]`;
+    const { shortcuts, warnings } = parseShortcuts(twice);
+    expect(shortcuts).toHaveLength(1);
+    expect(shortcuts[0].sourceGroup).toBe("A");
+    expect(warnings).toEqual(["shortcuts.json: x appears in both A and B"]);
   });
 });
 
-describe("parseUiActions", () => {
-  const CPP = `
-static const ActionQuery PLAYBACK_PLAY_SELECTION_QUERY("action://playback/play-selection");
-static const TranslatableString REPEAT_LAST_EFFECT_DEF_TITLE("action", "Repeat last effect");
+describe("parseCommandsRegister", () => {
+  const HEADER = `
+namespace au::playback {
+inline static const muse::rcommand::Command PLAYBACK_PLAY_SELECTION_COMMAND("command://playback/play-selection");
+inline static const muse::rcommand::Command PLAYBACK_LOOP_COMMAND("command://playback/toggle-loop");
 
-const UiActionList PlaybackUiActions::m_mainActions = {
-    UiAction(PLAYBACK_PLAY_SELECTION_QUERY.toString(),
-             au::context::UiCtxProjectOpened,
-             au::context::CTX_PROJECT_OPENED,
-             TranslatableString("action", "Play selection"),
-             TranslatableString("action", "Play the selected time range"),
-             IconCode::Code::PLAY_FILL
-             ),
-    UiAction("toggle-loop-region",
-             au::context::UiCtxProjectOpened,
-             au::context::CTX_PROJECT_FOCUSED,
-             TranslatableString("action", "Loop playback"),
-             TranslatableString("action", "Toggle ‘Loop playback’"),
-             IconCode::Code::LOOP,
-             Checkable::Yes
-             ),
-    UiAction("audio-settings",
-             au::context::UiCtxProjectOpened,
-             au::context::CTX_PROJECT_FOCUSED,
-             TranslatableString("action", "Audio settings"),
-             TranslatableString("action", "Open audio setup dialog")
-             ),
-    UiAction("action://copy",
-             { "action://trackedit/copy" },
-             au::context::UiCtxAny,
-             au::context::CTX_ANY,
-             TranslatableString("action", "Copy"),
-             TranslatableString("action", "Copy"),
-             IconCode::Code::COPY
-             ),
-    UiAction("repeat-last-effect",
-             au::context::UiCtxAny,
-             au::context::CTX_ANY,
-             REPEAT_LAST_EFFECT_DEF_TITLE,
-             TranslatableString("action", "Repeat last effect")
-             ),
-    UiAction(EXTERNAL_CONSTANT,
-             au::context::UiCtxAny,
-             au::context::CTX_ANY,
-             TranslatableString("action", "External"))
+struct PlayFromStartCommand {
+    cprop_decl id = muse::rcommand::Command("command://playback/play-from-start");
+    //: Command title: shown as a menu item or a button label; keep it short
+    cprop_decl title = muse::MnemonicString(muse::TranslatableString("command", "Play from start"));
+    //: Command description: shown as a tooltip; can be a full sentence
+    cprop_decl description = muse::TranslatableString("command_description",
+                                                      "Play the project from the start");
+    cprop_decl availabilities = muse::rcommand::Availability::Internal | muse::rcommand::Availability::API;
 };
+}
+`;
+  const REGISTER = `
+namespace {
+const std::vector<CommandInfo> s_commandInfos = {
+    CommandInfo{
+        PLAYBACK_PLAY_SELECTION_COMMAND,
+        //: Command title: shown as a menu item or a button label; keep it short
+        TranslatableString("command", "Play selection"),
+        //: Command description: shown as a tooltip; can be a full sentence
+        TranslatableString("command_description", "Play the selected time range"),
+        InputSchema(),
+        Decoration(IconCode::Code::PLAY_FILL),
+        Availability::All
+    },
+    CommandInfo{
+        playback::PLAYBACK_LOOP_COMMAND,
+        muse::TranslatableString("command", "Loop playback"),
+        muse::TranslatableString("command_description", "Loop playback"),
+        InputSchema(),
+        Decoration(),
+        Availability::UI
+    },
+    makeCommandInfo<PlayFromStartCommand>(),
+};
+}
+
+CommandInfo macroCommandInfo(const Macro& macro)
+{
+    return CommandInfo {
+        makeMacroRunCommand(macro.name),
+        TranslatableString::untranslatable(macro.name),
+    };
+}
 `;
 
-  test("handles query constants, literals, alias lists, TS constants and Checkable", () => {
-    const { actions, warnings } = parseUiActions(CPP, "playback", [
-      'static const muse::actions::ActionCode EXTERNAL_CONSTANT("from-header");',
-    ]);
+  test("reads constant-named blocks and typed commands, skipping runtime ones", () => {
+    const constants = collectCommandConstants(HEADER);
+    const typed = collectTypedCommands(HEADER);
+    const { actions, warnings } = parseCommandsRegister(
+      REGISTER,
+      "playback",
+      constants,
+      typed,
+    );
     expect(warnings).toEqual([]);
-    expect(actions.map((a) => a.code)).toEqual([
-      "action://playback/play-selection",
-      "toggle-loop-region",
-      "audio-settings",
-      "action://copy",
-      "repeat-last-effect",
-      "from-header",
+    expect(actions).toEqual([
+      {
+        code: "command://playback/play-from-start",
+        module: "playback",
+        title: "Play from start",
+        description: "Play the project from the start",
+        availability: "Internal|API",
+      },
+      {
+        code: "command://playback/play-selection",
+        module: "playback",
+        title: "Play selection",
+        description: "Play the selected time range",
+        availability: "All",
+      },
+      {
+        // Identical title and description collapse to the title only.
+        code: "command://playback/toggle-loop",
+        module: "playback",
+        title: "Loop playback",
+        description: null,
+        availability: "UI",
+      },
     ]);
-    expect(actions[0]).toMatchObject({
-      title: "Play selection",
-      description: "Play the selected time range",
-      uiContext: "UiCtxProjectOpened",
-      shortcutContext: "CTX_PROJECT_OPENED",
-    });
-    expect(actions[1].checkable).toBe(true);
-    // Identical title/description collapses to title only.
-    expect(actions[3]).toMatchObject({ title: "Copy", description: null });
-    // Title via a file-level TranslatableString constant.
-    expect(actions[4].title).toBe("Repeat last effect");
   });
 
-  test("warns instead of silently dropping unresolvable blocks", () => {
-    const { actions, warnings } = parseUiActions(
-      `UiAction(mystery(), a, b, TranslatableString("action", "X"))`,
+  test("warns instead of silently dropping unknown constants", () => {
+    const { actions, warnings } = parseCommandsRegister(
+      `CommandInfo{ MYSTERY_COMMAND, TranslatableString("command", "X") },
+       makeCommandInfo<MysteryCommand>(),`,
       "m",
+      new Map(),
     );
     expect(actions).toEqual([]);
-    expect(warnings).toEqual(["m: unresolved action code: mystery()"]);
+    expect(warnings).toEqual([
+      "m: unresolved typed command: MysteryCommand",
+      "m: unresolved command constant: MYSTERY_COMMAND",
+    ]);
   });
 });
 
@@ -310,6 +345,85 @@ MenuItemList AppMenuModel::makeRecentProjectsItems()
     ]);
 
     expect(menus[2].devOnly).toBe(true);
+  });
+});
+
+describe("parseAppMenu (4.1 idioms)", () => {
+  const CPP = `
+void AppMenuModel::load()
+{
+    MenuItemList items {
+        makeTracksMenu(),
+    };
+}
+
+MenuItem* AppMenuModel::makeTracksMenu()
+{
+    MenuItemList tracksItems {
+        makeMenuItem(trackedit::TRACKEDIT_NEW_MONO_TRACK_COMMAND),
+        // makeMenuItem("remove-tracks"),
+        makeSeparator(),
+        makeMenu(TranslatableString("appshell-menu-mix", "Mix"), makeMixItems(), "menu-mix"),
+    };
+
+    return makeMenu(TranslatableString("appshell-menu-tracks", "&Tracks"), tracksItems, "menu-tracks");
+}
+
+MenuItemList AppMenuModel::makeMixItems()
+{
+    auto makeMixItem = [this](bool toNewTrack, const TranslatableString& title) {
+        const CommandQuery query = make_query(trackedit::TRACKEDIT_MIX_AND_RENDER_COMMAND, {
+            { trackedit::TRACKEDIT_MIX_AND_RENDER_TO_NEW_TRACK_PARAM, Val(toNewTrack) }
+        });
+        MenuItem* item = makeMenuItem(query, title);
+        return item;
+    };
+
+    return MenuItemList {
+        makeMenuItem(trackedit::TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND),
+        makeMixItem(false, {}),
+        makeMixItem(true, TranslatableString("appshell-menu-mix", "Mix and render to new track")),
+    };
+}
+`;
+  const constants = collectCommandConstants(`
+inline static const muse::rcommand::Command TRACKEDIT_NEW_MONO_TRACK_COMMAND("command://trackedit/new-mono-track");
+inline static const muse::rcommand::Command TRACKEDIT_TRACK_MIX_STEREO_DOWN_TO_MONO_COMMAND("command://trackedit/track-mix-stereo-down-to-mono");
+inline static const muse::rcommand::Command TRACKEDIT_MIX_AND_RENDER_COMMAND("command://trackedit/mix-and-render");
+`);
+
+  test("resolves namespaced Command constants, item lambdas and returned lists", () => {
+    const { menus, warnings } = parseAppMenu(CPP, constants);
+    expect(warnings).toEqual([]);
+    expect(menus).toEqual([
+      {
+        type: "menu",
+        title: "Tracks",
+        id: "menu-tracks",
+        children: [
+          { type: "item", code: "command://trackedit/new-mono-track" },
+          { type: "item", code: "remove-tracks", commentedOut: true },
+          { type: "separator" },
+          {
+            type: "menu",
+            title: "Mix",
+            id: "menu-mix",
+            children: [
+              {
+                type: "item",
+                code: "command://trackedit/track-mix-stereo-down-to-mono",
+              },
+              { type: "item", code: "command://trackedit/mix-and-render" },
+              {
+                type: "item",
+                code: "command://trackedit/mix-and-render",
+                titleOverride: "Mix and render to new track",
+              },
+            ],
+          },
+        ],
+      },
+    ]);
   });
 });
 

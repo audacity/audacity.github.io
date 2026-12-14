@@ -20,6 +20,11 @@
     "qmlPage": "Preferences/EditPreferencesPage.qml"
   },
   {
+    "id": "tracks",
+    "title": "Tracks",
+    "qmlPage": "Preferences/TracksPreferencesPage.qml"
+  },
+  {
     "id": "playback-recording",
     "title": "Playback/Recording",
     "qmlPage": "Preferences/PlaybackPreferencesPage.qml"
@@ -33,6 +38,11 @@
     "id": "music",
     "title": "Music",
     "qmlPage": "Preferences/MusicPreferencesPage.qml"
+  },
+  {
+    "id": "export",
+    "title": "Export",
+    "qmlPage": "Preferences/ExportPreferencesPage.qml"
   },
   {
     "id": "cloud",
