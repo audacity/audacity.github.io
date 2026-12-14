@@ -8,9 +8,28 @@ import ManualOnThisPage from "../../components/manual/ManualOnThisPage.astro";
 import ManualPagination from "../../components/manual/ManualPagination.astro";
 import BackToTop from "../../components/manual/BackToTop.astro";
 import { getLastUpdated } from "../../utils/lastUpdated";
+import { assertManualLinks } from "../../utils/manualLinks";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("manual", ({ data }) => !data.draft);
+  const all = await getCollection("manual");
+
+  /* The stream index pages beside this route (getting-started, how-to,
+     reference, shortcuts) are real link targets too. "" is the bare
+     /manual, which astro.config redirects to getting-started. */
+  const siblingRoutes = Object.keys(import.meta.glob("./*.astro"))
+    .map((p) => p.slice(2, -".astro".length))
+    .filter((name) => !name.startsWith("["));
+  assertManualLinks(
+    all.map((e) => ({
+      id: e.id,
+      filePath: e.filePath,
+      draft: e.data.draft,
+      body: e.body ?? "",
+    })),
+    ["", ...siblingRoutes],
+  );
+
+  const entries = all.filter(({ data }) => !data.draft);
   return entries.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
