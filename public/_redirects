@@ -120,3 +120,6 @@
 # the manual pages that lived under new-in-audacity-4 moved up a level (24 Nov 2026)
 /manual/new-in-audacity-4/audacity-3-to-4-transition-guide/	/manual/audacity-3-to-4-transition-guide/	301
 /manual/basics/installing-ffmpeg/	/manual/installing-ffmpeg/	301
+
+# Remove DC offset filed under Volume and compression, as in the Effect menu (#153)
+/manual/effects/special/remove-dc-offset/	/manual/effects/volume-and-compression/remove-dc-offset/	301
