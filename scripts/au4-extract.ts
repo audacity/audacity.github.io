@@ -4,6 +4,12 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { parseAppMenu } from "./au4-extract/parse-appmenu";
+import { parseCommandsRegister } from "./au4-extract/parse-commands";
+import {
+  collectCommandConstants,
+  collectTypedCommands,
+  type TypedCommand,
+} from "./au4-extract/cpp-utils";
 import {
   parseBuiltinEffectSymbols,
   parseBuiltinLoader,
@@ -11,8 +17,7 @@ import {
 } from "./au4-extract/parse-effects";
 import { parsePreferences } from "./au4-extract/parse-preferences";
 import { parseShortcuts } from "./au4-extract/parse-shortcuts";
-import { parseUiActions } from "./au4-extract/parse-uiactions";
-import type { Au4Action, Au4Effect } from "./au4-extract/types";
+import type { Au4Action, Au4Effect, Au4MenuNode } from "./au4-extract/types";
 
 /**
  * Extracts the user-facing surface of Audacity 4 — shortcuts, actions, the
@@ -28,6 +33,12 @@ import type { Au4Action, Au4Effect } from "./au4-extract/types";
  *   bun run extract:au4:check      exit 1 if regeneration would change it
  *
  * The Audacity repo is found via $AU4_REPO, defaulting to ../audacity.
+ *
+ * This version reads the Audacity 4.1 layout (master from December 2026):
+ * commands are `CommandInfo` blocks in each module's `*commandsregister.cpp`,
+ * named by `Command` constants in its `*commands.h`, and default shortcuts
+ * are shortcuts.json. The 4.0 layout (UiAction files, shortcuts.xml) is read
+ * by the extractor on main, which still feeds the live 4.0 manual.
  */
 
 const execFileAsync = promisify(execFile);
@@ -39,30 +50,9 @@ const AU4_REPO = resolve(
 );
 const OUTPUT_DIR = resolve(import.meta.dir, "../src/data/au4");
 
-/**
- * The nine files holding UiAction registrations, keyed by module name.
- * `constants` lists extra files whose ActionQuery/ActionCode constants the
- * registrations reference (e.g. spectrogramtypes.h).
- */
-const UIACTION_SOURCES: Record<string, { path: string; constants?: string[] }> =
-  {
-    appshell: { path: "src/appshell/internal/applicationuiactions.cpp" },
-    cloud: { path: "src/au3cloud/internal/clouduiactions.cpp" },
-    effects: { path: "src/effects/effects_base/internal/effectsuiactions.cpp" },
-    playback: { path: "src/playback/internal/playbackuiactions.cpp" },
-    project: { path: "src/project/internal/projectuiactions.cpp" },
-    projectscene: {
-      path: "src/projectscene/internal/projectsceneuiactions.cpp",
-    },
-    record: { path: "src/record/internal/recorduiactions.cpp" },
-    spectrogram: {
-      path: "src/spectrogram/internal/spectrogramuiactions.cpp",
-      constants: ["src/spectrogram/spectrogramtypes.h"],
-    },
-    trackedit: { path: "src/trackedit/internal/trackedituiactions.cpp" },
-  };
-
-const SHORTCUTS_XML = "src/app/configs/data/shortcuts.xml";
+const SHORTCUTS_JSON = "src/app/configs/data/shortcuts.json";
+const SHORTCUTS_MAC_JSON = "src/app/configs/data/shortcuts_mac.json";
+const MUSE_FRAMEWORK = "muse/framework";
 const APPMENU_CPP = "src/appshell/qml/Audacity/AppShell/appmenumodel.cpp";
 const BUILTIN_DIR = "src/effects/builtin_collection";
 const BUILTIN_LOADER = `${BUILTIN_DIR}/internal/builtincollectionloader.cpp`;
@@ -94,36 +84,113 @@ async function extract() {
   const counts: Record<string, number> = {};
 
   // Shortcuts
-  const shortcutsResult = parseShortcuts(await au4File(SHORTCUTS_XML));
+  const shortcutsResult = parseShortcuts(
+    await au4File(SHORTCUTS_JSON),
+    existsSync(join(AU4_REPO, SHORTCUTS_MAC_JSON))
+      ? await au4File(SHORTCUTS_MAC_JSON)
+      : null,
+  );
   warnings.push(...shortcutsResult.warnings);
   counts.shortcuts = shortcutsResult.shortcuts.length;
 
-  // Actions
-  const actions: Au4Action[] = [];
-  for (const [module, spec] of Object.entries(UIACTION_SOURCES)) {
-    const source = await au4File(spec.path);
-    const extraSources = await Promise.all(
-      (spec.constants ?? []).map((p) => au4File(p)),
+  // Command constants, from every module's *commands.h (and any other
+  // header that declares one). The shared MuseScore framework, a git
+  // submodule at muse/, defines the commands behind keyboard navigation,
+  // the dock layout, updates and diagnostics.
+  const listFiles = async (dir: string) =>
+    (
+      await readdir(join(AU4_REPO, dir), {
+        recursive: true,
+        withFileTypes: true,
+      })
+    )
+      .filter((e) => e.isFile())
+      .map((e) => join(e.parentPath, e.name))
+      .sort();
+  const srcFiles = await listFiles("src");
+  if (!existsSync(join(AU4_REPO, MUSE_FRAMEWORK, "rcommand"))) {
+    throw new Error(
+      `The muse framework submodule is missing at ${join(AU4_REPO, MUSE_FRAMEWORK)}.\n` +
+        `Run \`git submodule update --init --depth 1 muse\` in the Audacity checkout.`,
     );
-    const result = parseUiActions(source, module, extraSources);
-    warnings.push(...result.warnings);
-    // Every UiAction( in the file must be accounted for — parsed, or
-    // explained by one of this module's warnings.
-    const rawCount = (source.match(/\bUiAction\s*\(/g) ?? []).length;
-    const explained = result.actions.length + result.warnings.length;
-    if (explained < rawCount) {
-      warnings.push(
-        `${module}: only ${explained} of ${rawCount} UiAction( occurrences accounted for`,
-      );
+  }
+  const museFiles = await listFiles(MUSE_FRAMEWORK);
+  const commandConstants = new Map<string, string>();
+  const typedCommands = new Map<string, TypedCommand>();
+  for (const abs of [...srcFiles, ...museFiles].filter((f) =>
+    f.endsWith(".h"),
+  )) {
+    const header = await readFile(abs, "utf8");
+    for (const [name, uri] of collectCommandConstants(header)) {
+      commandConstants.set(name, uri);
     }
+    for (const [name, typed] of collectTypedCommands(header)) {
+      typedCommands.set(name, typed);
+    }
+  }
+  counts.commandConstants = commandConstants.size;
+
+  // Actions: the CommandInfo blocks in every *commandsregister.cpp. The
+  // module is the register's top-level directory under src/.
+  const registers = srcFiles.filter((f) => f.endsWith("commandsregister.cpp"));
+  if (registers.length === 0) {
+    throw new Error(
+      `No *commandsregister.cpp under ${join(AU4_REPO, "src")}: is this an ` +
+        `Audacity 4.1 checkout? The 4.0 layout is read by the extractor on main.`,
+    );
+  }
+  const actions: Au4Action[] = [];
+  for (const abs of registers) {
+    const module = abs.slice(join(AU4_REPO, "src").length + 1).split("/")[0];
+    const result = parseCommandsRegister(
+      await readFile(abs, "utf8"),
+      module,
+      commandConstants,
+      typedCommands,
+    );
+    warnings.push(...result.warnings);
     actions.push(...result.actions);
   }
-  counts.actions = actions.length;
 
   // Menus
-  const menusResult = parseAppMenu(await au4File(APPMENU_CPP));
+  const menusResult = parseAppMenu(
+    await au4File(APPMENU_CPP),
+    commandConstants,
+  );
   warnings.push(...menusResult.warnings);
   counts.menus = menusResult.menus.length;
+
+  // Framework commands join actions.json only when Audacity uses them: in
+  // its menu bar or its default shortcuts. The framework also registers
+  // commands for MuseScore-only modules (MIDI, MuseSampler, …).
+  const used = new Set(shortcutsResult.shortcuts.map((s) => s.action));
+  const collectCodes = (nodes: Au4MenuNode[]) => {
+    for (const n of nodes) {
+      if (n.type === "item") used.add(n.code);
+      else if (n.type === "menu") collectCodes(n.children);
+    }
+  };
+  collectCodes(menusResult.menus);
+  const known = new Set(actions.map((a) => a.code));
+  for (const abs of museFiles.filter((f) =>
+    f.endsWith("commandsregister.cpp"),
+  )) {
+    const result = parseCommandsRegister(
+      await readFile(abs, "utf8"),
+      "muse",
+      commandConstants,
+      typedCommands,
+    );
+    for (const action of result.actions) {
+      if (!used.has(action.code) || known.has(action.code)) continue;
+      // Framework commands are grouped by their URI's host: "navigation",
+      // "dock", "update", …
+      action.module = action.code.match(/^command:\/\/([^/]+)/)?.[1] ?? "muse";
+      actions.push(action);
+      known.add(action.code);
+    }
+  }
+  counts.actions = actions.length;
 
   // Effects: built-ins (Symbol declarations joined to the loader registry).
   // Some effects declare their Symbol on the au3 base class instead

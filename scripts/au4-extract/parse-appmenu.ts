@@ -3,6 +3,7 @@ import {
   captureBraces,
   captureParens,
   collectActionConstants,
+  collectCommandConstants,
   splitArgs,
   translatableText,
   unescapeCpp,
@@ -17,13 +18,24 @@ import {
  * Regions populated at runtime (recent files, workspaces, the effect lists
  * from the plugin registry, extensions) become `{ type: "dynamic" }` nodes.
  * Anything the scanner cannot resolve is emitted into `warnings`.
+ *
+ * In 4.1 menu items name `Command` constants declared in each module's
+ * `*commands.h` (e.g. `trackedit::TRACKEDIT_UNDO_COMMAND`), so the caller
+ * passes those in as `commandConstants`.
  */
-export function parseAppMenu(source: string): {
+export function parseAppMenu(
+  source: string,
+  commandConstants: Map<string, string> = new Map(),
+): {
   menus: Au4MenuNode[];
   warnings: string[];
 } {
   const warnings: string[] = [];
-  const constants = collectActionConstants(source);
+  const constants = new Map([
+    ...commandConstants,
+    ...collectCommandConstants(source),
+    ...collectActionConstants(source),
+  ]);
   const functions = extractFunctions(source);
   const resolving = new Set<string>();
 
@@ -63,10 +75,26 @@ export function parseAppMenu(source: string): {
     }
   }
 
-  type Var = { nodes: Au4MenuNode[] };
+  /**
+   * A list variable, or (with `lambdaCode`) a local item-making lambda such
+   * as 4.1's `auto makeMixItem = [this](bool toNewTrack, title) { … }`,
+   * whose calls become items for that command.
+   */
+  type Var = { nodes: Au4MenuNode[]; lambdaCode?: string };
 
   function scanBody(body: string): Au4MenuNode[] {
     const vars = new Map<string, Var>();
+
+    // 0. Item-making lambdas: `auto name = [..](..) { … make_query(CMD …`
+    for (const m of body.matchAll(/auto\s+(\w+)\s*=\s*\[[^\]]*\]\s*\(/g)) {
+      const open = body.indexOf("{", m.index + m[0].length);
+      const lambdaBody = open >= 0 ? captureBraces(body, open) : null;
+      const cmd = lambdaBody?.match(
+        /(?:make_query|makeMenuItem)\s*\(\s*([\w:]+)/,
+      );
+      const code = cmd ? resolveConstant(cmd[1]) : null;
+      if (code) vars.set(m[1], { nodes: [], lambdaCode: code });
+    }
 
     // Single-node and helper-call variables are collected before the
     // `MenuItemList { … }` initializers that reference them.
@@ -141,6 +169,14 @@ export function parseAppMenu(source: string): {
         returnMenu.index! + returnMenu[0].length - 1,
       );
       if (argText !== null) return [parseMenuArgs(argText, vars)];
+    }
+    const returnList = body.match(/return\s+MenuItemList\s*\{/);
+    if (returnList) {
+      const init = captureBraces(
+        body,
+        returnList.index! + returnList[0].length - 1,
+      );
+      if (init !== null) return scanSequence(init, vars);
     }
     const returnVar = body.match(/return\s+(\w+)\s*;/);
     if (returnVar) {
@@ -237,6 +273,20 @@ export function parseAppMenu(source: string): {
         nodes.push(...resolveFunction(fnCall[1]));
         continue;
       }
+      const lambdaCall = expr.match(/^(\w+)\s*\(/);
+      if (lambdaCall && vars.get(lambdaCall[1])?.lambdaCode) {
+        const argText = captureParens(expr, lambdaCall[0].length - 1) ?? "";
+        const node: Au4MenuNode = {
+          type: "item",
+          code: vars.get(lambdaCall[1])!.lambdaCode!,
+        };
+        for (const arg of splitArgs(argText)) {
+          const title = translatableText(arg);
+          if (title !== null) node.titleOverride = title;
+        }
+        nodes.push(node);
+        continue;
+      }
       const bare = expr.match(/^(\w+)$/);
       if (bare) {
         const v = vars.get(bare[1]);
@@ -264,8 +314,8 @@ export function parseAppMenu(source: string): {
     const literal = args[0].match(/^"((?:[^"\\]|\\.)*)"$/);
     if (literal) code = unescapeCpp(literal[1]);
     else {
-      const viaConstant = args[0].match(/^(\w+)(?:\.toString\(\))?$/);
-      if (viaConstant) code = constants.get(viaConstant[1]) ?? null;
+      const viaConstant = args[0].match(/^([\w:]+)(?:\.toString\(\))?$/);
+      if (viaConstant) code = resolveConstant(viaConstant[1]);
     }
     if (code === null) return null;
 
@@ -275,6 +325,11 @@ export function parseAppMenu(source: string): {
       if (title !== null) node.titleOverride = title;
     }
     return node;
+  }
+
+  /** `trackedit::TRACKEDIT_UNDO_COMMAND` → its URI (namespace ignored). */
+  function resolveConstant(name: string): string | null {
+    return constants.get(name.split("::").pop()!) ?? null;
   }
 
   function parseMenuArgs(argText: string, vars: Map<string, Var>): Au4MenuNode {

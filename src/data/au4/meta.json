@@ -1,12 +1,13 @@
 {
-  "au4Commit": "2f42f1c968ad15b5ab871f3bdf56249bd311a84e",
+  "au4Commit": "ab5e9a663bc55980aa7f8d4011b4033360bdea84",
   "counts": {
-    "shortcuts": 326,
-    "actions": 279,
+    "shortcuts": 204,
+    "commandConstants": 305,
     "menus": 12,
-    "builtinEffects": 26,
+    "actions": 295,
+    "builtinEffects": 32,
     "nyquistEffects": 28,
-    "preferencePages": 11
+    "preferencePages": 13
   },
   "warnings": []
 }

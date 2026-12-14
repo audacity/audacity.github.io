@@ -7,113 +7,22 @@
     "status": "external",
     "note": "`/FAQ` (site page, indexed in help search)"
   },
-  "menu:quit": {
+  "menu:command://app/quit": {
     "page": "menu-bar/file"
   },
-  "menu:fullscreen": {
+  "menu:command://app/toggle-fullscreen": {
     "page": "menu-bar/view"
   },
-  "menu:zero-cross": {
-    "page": "menu-bar/select"
-  },
-  "menu:check-update": {
+  "menu:command://update/check": {
     "page": "menu-bar/help"
   },
-  "menu:toggle-effects": {
-    "page": "menu-bar/view"
-  },
-  "menu:add-realtime-effects": {
-    "page": "menu-bar/effect"
-  },
-  "menu:set-loop-region-in-out": {
-    "page": "menu-bar/select"
-  },
-  "menu:about-qt": {
+  "menu:command://app/about-qt": {
     "status": "wont-document",
     "reason": "standard Qt framework dialog, no Audacity behaviour to describe"
   },
-  "menu:select-previous-clip-boundary-to-cursor": {
-    "page": "menu-bar/select"
-  },
-  "menu:select-cursor-to-next-clip-boundary": {
-    "page": "menu-bar/select"
-  },
-  "menu:select-previous-clip": {
-    "page": "menu-bar/select"
-  },
-  "menu:select-next-clip": {
-    "page": "menu-bar/select"
-  },
-  "menu:toggle-spectral-selection": {
-    "page": "menu-bar/select"
-  },
-  "menu:skip-to-selection-start": {
-    "page": "menu-bar/view"
-  },
-  "menu:skip-to-selection-end": {
-    "page": "menu-bar/view"
-  },
-  "menu:align-end-to-end": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:align-together": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:align-start-to-zero": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:align-start-to-playhead": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:align-start-to-selection-end": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:align-end-to-playhead": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:align-end-to-selection-end": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:sort-by-time": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:sort-by-name": {
-    "page": "menu-bar/tracks"
-  },
-  "menu:apply-macros-palette": {
-    "page": "menu-bar/tools"
-  },
-  "menu:macro-fade-ends": {
-    "page": "menu-bar/tools"
-  },
-  "menu:macro-mp3-conversion": {
-    "page": "menu-bar/tools"
-  },
-  "menu:diagnostic-save-diagnostic-files": {
-    "page": "menu-bar/help"
-  },
-  "menu:diagnostic-show-paths": {
-    "page": "menu-bar/help"
-  },
-  "menu:diagnostic-show-profiler": {
-    "page": "menu-bar/help"
-  },
-  "menu:diagnostic-show-navigation-tree": {
-    "page": "menu-bar/help"
-  },
-  "menu:diagnostic-show-accessible-tree": {
-    "page": "menu-bar/help"
-  },
-  "menu:diagnostic-accessible-tree-dump": {
-    "page": "menu-bar/help"
-  },
-  "menu:testflow-show-scripts": {
+  "menu:command://testflow/open-scripts": {
     "status": "wont-document",
     "reason": "developer test tooling, dev-mode builds only"
-  },
-  "menu:multiwindows-dev-show-info": {
-    "status": "wont-document",
-    "reason": "developer diagnostic, dev-mode builds only"
   },
   "topic:note-tracks": {
     "status": "wont-document",
@@ -168,5 +77,8 @@
   },
   "topic:tut-voice-music": {
     "page": "how-to/mixing-voice-with-music"
+  },
+  "pref:tracks": {
+    "page": "preferences/tracks"
   }
 }

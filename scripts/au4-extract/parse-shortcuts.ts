@@ -1,73 +1,77 @@
 import type { Au4Shortcut } from "./types";
 
+type ShortcutFile = Array<{
+  scope: string;
+  shortcuts: Array<{ command: string; sequences?: string[] }>;
+}>;
+
 /**
- * Parses src/app/configs/data/shortcuts.xml from the Audacity 4 repo.
+ * Parses Audacity 4.1's default shortcuts: src/app/configs/data/shortcuts.json,
+ * plus the macOS overrides in shortcuts_mac.json.
  *
- * The file is regular enough that a real XML parser would only add a
- * dependency: a flat list of <SC> blocks, each with one <key>, 1..n <seq>
- * and an optional <autorepeat>, under XML comment headings that act as the
- * file's only grouping ("<!-- Edit -->", "<!-- Playback -->", …).
+ * The file is a list of scopes ("APP", "PROJECT_PAGE", …), each with
+ * `{ command, sequences }` entries. A mac entry replaces the default for the
+ * same command on macOS. It becomes `macSequences` rather than a second row,
+ * so the data keeps one entry per command.
  */
-export function parseShortcuts(xml: string): {
-  shortcuts: Au4Shortcut[];
-  warnings: string[];
-} {
-  const shortcuts: Au4Shortcut[] = [];
+export function parseShortcuts(
+  json: string,
+  macJson: string | null = null,
+): { shortcuts: Au4Shortcut[]; warnings: string[] } {
   const warnings: string[] = [];
+  const shortcuts: Au4Shortcut[] = [];
+  const byCommand = new Map<string, Au4Shortcut>();
 
-  let currentGroup: string | null = null;
-
-  // Walk comments and <SC> blocks in document order so each block picks up
-  // the heading above it. NOTE-style comments are annotations, not headings.
-  const tokens = xml.matchAll(/<!--([\s\S]*?)-->|<SC>([\s\S]*?)<\/SC>/g);
-
-  for (const token of tokens) {
-    if (token[1] !== undefined) {
-      const comment = token[1].trim();
-      // "NOTE …" comments are annotations; "end …" comments close a group.
-      if (/^end\b/i.test(comment)) currentGroup = null;
-      else if (!/^NOTE\b/i.test(comment)) currentGroup = comment;
-      continue;
+  const read = (text: string, file: string): ShortcutFile => {
+    try {
+      const data = JSON.parse(text) as ShortcutFile;
+      if (!Array.isArray(data)) throw new Error("not a list of scopes");
+      return data;
+    } catch (error) {
+      warnings.push(`${file}: ${(error as Error).message}`);
+      return [];
     }
+  };
 
-    const block = token[2];
-    const key = block.match(/<key>([\s\S]*?)<\/key>/);
-    if (!key) {
-      warnings.push(
-        `shortcuts.xml: <SC> block without <key>: ${block.trim().slice(0, 80)}`,
-      );
-      continue;
+  for (const group of read(json, "shortcuts.json")) {
+    for (const entry of group.shortcuts ?? []) {
+      if (!entry.command) {
+        warnings.push(
+          `shortcuts.json: entry without command in ${group.scope}`,
+        );
+        continue;
+      }
+      const existing = byCommand.get(entry.command);
+      if (existing) {
+        warnings.push(
+          `shortcuts.json: ${entry.command} appears in both ${existing.sourceGroup} and ${group.scope}`,
+        );
+        continue;
+      }
+      const shortcut: Au4Shortcut = {
+        action: entry.command,
+        sequences: entry.sequences ?? [],
+        sourceGroup: group.scope,
+      };
+      byCommand.set(entry.command, shortcut);
+      shortcuts.push(shortcut);
     }
-    const sequences = [...block.matchAll(/<seq>([\s\S]*?)<\/seq>/g)].map((m) =>
-      decodeXmlEntities(m[1]),
-    );
-    const autorepeat = block.match(/<autorepeat>(\d)<\/autorepeat>/);
-
-    const shortcut: Au4Shortcut = {
-      action: key[1].trim(),
-      sequences,
-      sourceGroup: currentGroup,
-    };
-    if (autorepeat) shortcut.autorepeat = autorepeat[1] === "1";
-    shortcuts.push(shortcut);
   }
 
-  const scCount = (xml.match(/<SC>/g) ?? []).length;
-  if (scCount !== shortcuts.length) {
-    warnings.push(
-      `shortcuts.xml: parsed ${shortcuts.length} of ${scCount} <SC> blocks`,
-    );
+  if (macJson !== null) {
+    for (const group of read(macJson, "shortcuts_mac.json")) {
+      for (const entry of group.shortcuts ?? []) {
+        const shortcut = byCommand.get(entry.command);
+        if (!shortcut) {
+          warnings.push(
+            `shortcuts_mac.json: ${entry.command} has no default entry`,
+          );
+          continue;
+        }
+        shortcut.macSequences = entry.sequences ?? [];
+      }
+    }
   }
 
   return { shortcuts, warnings };
-}
-
-function decodeXmlEntities(s: string): string {
-  return s
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&amp;/g, "&")
-    .trim();
 }

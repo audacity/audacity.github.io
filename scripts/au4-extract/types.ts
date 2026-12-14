@@ -5,28 +5,25 @@
  */
 
 export type Au4Shortcut = {
-  /** Action code, joining key to actions.json (e.g. "duplicate"). */
+  /** Command URI, joining key to actions.json (e.g. "command://trackedit/undo"). */
   action: string;
-  /** Key sequences in Qt notation, e.g. "Ctrl+Shift+A". */
+  /** Default key sequences in Qt notation, e.g. "Ctrl+Shift+A". */
   sequences: string[];
-  autorepeat?: boolean;
-  /**
-   * The XML comment heading the entry sits under ("Edit", "Playback", …) —
-   * the only grouping structure shortcuts.xml has.
-   */
+  /** macOS override from shortcuts_mac.json, when it differs. */
+  macSequences?: string[];
+  /** The shortcut scope from shortcuts.json ("APP", "PROJECT_PAGE", …). */
   sourceGroup: string | null;
 };
 
 export type Au4Action = {
-  /** Action code as registered (e.g. "action://trackedit/undo" or "split"). */
+  /** Command URI as registered (e.g. "command://trackedit/undo"). */
   code: string;
-  /** Source module, derived from the defining file (e.g. "trackedit"). */
+  /** Source module: the src/ directory of the defining register (e.g. "trackedit"). */
   module: string;
   title: string;
   description: string | null;
-  uiContext: string | null;
-  shortcutContext: string | null;
-  checkable?: boolean;
+  /** CommandInfo availability: "All", "UI", … */
+  availability: string | null;
 };
 
 export type Au4MenuNode =
