@@ -1,0 +1,73 @@
+---
+/*
+  MUSH-2501: MuseHub banner at the top of /download, from Khaled's mockup,
+  in Audacity's own palette (Yaroslav's review): dark blue icon and text,
+  the site red for the primary CTA. Same outline and hover as the
+  platform cards below it.
+  Hidden for Linux visitors by the page (MuseHub isn't available there).
+
+  One link: the CTA. Its ::after stretches over the card so the whole banner
+  is clickable without a second anchor to track. Matomo's link tracking logs
+  the click as an outlink; MuseHub counts it by utm_content=download-banner.
+*/
+import { useTranslations } from "../../i18n";
+import {
+  museHubURL,
+  MUSEHUB_DOWNLOAD_BANNER_LAUNCH_DAY,
+} from "../../assets/data/museHubLinks";
+
+const t = useTranslations(Astro.currentLocale);
+const href = museHubURL(
+  "/app/audacity",
+  "download-banner",
+  MUSEHUB_DOWNLOAD_BANNER_LAUNCH_DAY,
+);
+---
+
+<section
+  data-musehub-banner
+  class="musehub-banner group relative flex flex-col gap-5 rounded-xl border border-text-primary/15 bg-white p-5 transition-colors hover:border-accent hover:bg-accent/5 sm:flex-row sm:items-center sm:p-6"
+>
+  <div class="flex items-center gap-4 sm:gap-5">
+    <span
+      class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-text-primary/5 text-text-primary"
+      aria-hidden="true"
+    >
+      <svg
+        class="h-6 w-auto"
+        viewBox="0 0 24.7852 27.3916"
+        fill="currentColor"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M7.82617 27.3916H0V0H7.82617V27.3916ZM24.7852 27.3916H22.1758V0H24.7852V27.3916ZM14.999 7.01172C18.5559 7.01172 21.4395 9.89522 21.4395 13.4521C21.4394 17.009 18.5558 19.8926 14.999 19.8926C11.4422 19.8926 8.55863 17.009 8.55859 13.4521C8.55859 9.89522 11.4422 7.01173 14.999 7.01172Z"
+        ></path>
+      </svg>
+    </span>
+    <div class="flex flex-col gap-1">
+      <h2
+        class="text-18 font-semibold leading-snug text-text-primary transition-colors group-hover:text-accent md:text-20"
+      >
+        {t("download.museHubTitle")}
+      </h2>
+      <p class="text-16 text-text-primary/60">
+        {t("download.museHubSubline")}
+      </p>
+    </div>
+  </div>
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener"
+    class="flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-6 text-16 font-semibold text-white transition-opacity group-hover:opacity-90 after:absolute after:inset-0 after:rounded-xl after:content-[''] sm:ml-auto sm:w-fit"
+  >
+    {t("download.museHubCta")}<span aria-hidden="true">&rarr;</span>
+  </a>
+</section>
+
+<style>
+  /* MuseHub isn't available on Linux (set by /download's OS script). */
+  :global(html[data-download-os="linux"]) .musehub-banner {
+    display: none;
+  }
+</style>
