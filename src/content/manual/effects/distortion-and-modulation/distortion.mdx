@@ -9,11 +9,10 @@ draft: false
 
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Reshapes the waveform by passing every sample through a curve, which adds
-harmonics that weren't in the original. Gentle curves give the warmth of an
-overdriven amplifier; hard ones give fuzz, clipping and walkie-talkie
-crunch. A few types are less about distortion than level control, kept from
-older Audacity effects.
+Passes every sample through a shaping curve, which adds harmonics that
+weren't in the original. Gentle curves give a mild overdrive; steep ones
+give fuzz and hard clipping. Leveller and Hard Limiter 1413 control level
+instead, and come from older Audacity effects.
 
 <UIShot name="effects/Distortion" alt="The Distortion dialog" />
 
@@ -21,14 +20,13 @@ older Audacity effects.
 
 **Effect → Distortion and modulation → Distortion**, with audio selected.
 Distortion also works as a track effect: add it from a track's effects
-panel to hear it live during playback without altering the audio — see
+panel to hear it live during playback without altering the audio. See
 [Realtime Effects](/manual/effects/realtime-effects).
 
 ## Controls
 
-Pick a **Distortion type** first. The knobs below it change with the type,
-so each type is listed with its own controls. Whatever the type, anything
-above 0 dB is clipped at 0 dB as well.
+The controls depend on the **Distortion type**. Every type clips anything
+above 0 dB.
 
 Ranges are the same wherever a control appears: levels in dB run from −100
 to 0 (default −6), **Noise floor** from −80 to −20 dB (default −70), amounts
@@ -57,8 +55,7 @@ from 0 to 100 (default 50), and repeat counts from 0 to 5 (default 1).
 ### Harmonics
 
 - **Cubic Curve (odd harmonics)** — adds a harmonic at three times each
-  frequency, the shaping used in many guitar distortion pedals. It is mild
-  on its own; **Repeat processing** runs it again up to five more times for
+  frequency. It is mild on its own; **Repeat processing** runs it again up to five more times for
   a stronger effect and more odd harmonics. Also has **Distortion amount**
   and **Output level**.
 - **Even Harmonics** — adds harmonics at two, four, six times each
@@ -88,14 +85,13 @@ from 0 to 100 (default 50), and repeat counts from 0 to 5 (default 1).
 
 ### DC blocking filter
 
-Available for Even Harmonics and Rectifier Distortion, the two types that
-distort the waveform unevenly and so shift it off the centre line. Tick it
-to filter that shift (DC offset) out of the result.
+Available for Even Harmonics and Rectifier Distortion. These two types can
+shift the waveform off the centre line (DC offset). Tick the box to remove
+the offset.
 
 ## Presets
 
-The effect comes with factory presets you can load from the presets bar in
-the dialog:
+Factory presets, available from the presets bar in the dialog:
 
 - Hard clip −12dB, 80% make-up gain
 - Soft clip −12dB, 80% make-up gain

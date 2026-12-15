@@ -9,11 +9,10 @@ draft: false
 
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Mixes repeats of the selected audio back into itself, at a fixed spacing,
-each one quieter than the one before by the same factor. It has two
-settings and no more. Use [Delay](/manual/effects/delay-and-reverb/delay)
-when you need a set number of repeats, a tail past the end of the
-selection, changing spacing or pitch-shifted repeats.
+Mixes repeats of the selected audio back into itself at a fixed spacing,
+each repeat quieter than the last by the same factor. For a set number of
+repeats, a tail past the end of the selection, changing spacing or
+pitch-shifted repeats, use [Delay](/manual/effects/delay-and-reverb/delay).
 
 <UIShot name="effects/Echo" alt="The Echo dialog" />
 
@@ -39,7 +38,7 @@ silence to the end of the track first with
 together, then apply Echo. If the Delay time is longer than the selection,
 no repeats are heard at all.
 
-The repeats add to the original, so the result often peaks higher than it
-did. If it clips, undo, lower the level with
+The repeats add to the original, so the result often peaks higher than the
+original. If it clips, undo, lower the level with
 [Amplify](/manual/effects/volume-and-compression/amplify), and apply Echo
 again.

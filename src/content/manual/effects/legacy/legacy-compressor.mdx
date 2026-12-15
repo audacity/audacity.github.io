@@ -11,11 +11,11 @@ import UIShot from "../../../../components/manual/UIShot.astro";
 
 Reduces the distance between the loud and quiet parts of the selection,
 then by default raises the whole result so its peak sits at 0 dB. This is
-the compressor Audacity shipped up to version 3.5. Use the current
-[Compressor](/manual/effects/volume-and-compression/compressor) for new
-work — it has a knee, lookahead and make-up gain you set yourself, and runs
-as a track effect — and Legacy Compressor when you need to match a result
-made with the old one.
+the compressor Audacity shipped up to version 3.5. For new work, use the
+current [Compressor](/manual/effects/volume-and-compression/compressor),
+which has knee, lookahead and make-up gain controls and also works as a
+track effect. Use Legacy Compressor to match a result made with the old
+one.
 
 <UIShot name="effects/Legacy_compressor" alt="The Legacy Compressor dialog" />
 
@@ -45,8 +45,8 @@ selected.
   track.
 - **Compress based on peaks** — off by default. When off, the compressor
   measures the average (RMS) level and turns down what is above the
-  threshold. When on, it measures peaks and works upwards instead: it
-  raises the audio, raising the quieter parts more than the louder ones.
+  threshold. When on, it measures peaks and raises the quieter parts more
+  than the louder ones.
 
 ## Notes
 

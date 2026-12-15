@@ -9,12 +9,10 @@ draft: false
 
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Turns the selected track down whenever another track — the control track —
-rises above a threshold, and brings it back up when the control track falls
-quiet again. The usual case is a music bed under a voice-over: the music
-drops while someone speaks and returns in the pauses. It works equally for
-a translation laid over an original-language voice, or a DJ talking over a
-set.
+Turns the selected track down whenever another track, the control track,
+rises above a threshold, and brings it back up when the control track goes
+quiet. The usual case is music under a voice-over: the music drops while
+someone speaks and comes back up in the pauses.
 
 <UIShot name="effects/Auto_duck" alt="The Auto Duck dialog" />
 
@@ -29,22 +27,20 @@ decides when.
 
 1. Line the two tracks up so the control track plays at the right time
    against the track to be ducked.
-2. Select the track you want to turn down — the music — and leave the
-   control track unselected. Select more than one track to duck them all
-   by the same amount.
+2. Select the track you want to turn down, such as the music, and leave
+   the control track unselected. To duck several tracks by the same
+   amount, select them all.
 3. Open Auto Duck and check that **Control track** names the track you want
    to listen to.
 
-Any unselected audio track can serve as the control track. Audacity picks
-the unselected track directly below the selection first, so placing the
-voice-over just under the music saves a step. With only one audio track in
-the project there is nothing to listen to, and the dialog says so.
+Any unselected audio track can be the control track. By default, Auto Duck
+uses the unselected track directly below the selection. Auto Duck needs at
+least one unselected audio track to use as the control track.
 
 ## Controls
 
-The graph in the middle of the dialog shows one duck: the level of the
-ducked track falling as the control track starts, holding, and rising again
-after it stops. The four smaller knobs set the corners of that shape.
+The graph in the dialog shows the level of the ducked track falling as the
+control track starts and rising again after it stops.
 
 - **Control track** — the track Auto Duck listens to.
 - **Threshold** — −100 to 0 dB, default −30 dB. The level the control track
@@ -58,8 +54,8 @@ after it stops. The four smaller knobs set the corners of that shape.
 - **Gain reduction** — −24 to 0 dB, default −12 dB. How far the ducked
   track is turned down.
 - **Duck start** — 0 to 3 seconds before the control track starts, default
-  0.5. When the fade down begins. A lead-in lets the music dip before the
-  first word rather than over it.
+  0.5. When the fade down begins. Set a lead-in so the music has dipped by
+  the first word.
 - **Duck end** — 0 to 3 seconds after the control track starts, default 0.
   When the fade down reaches full depth.
 - **Recovery start** — 0 to 3 seconds before the control track stops,
@@ -76,4 +72,4 @@ the level come back up, whatever Hold is set to.
 
 Auto Duck changes the audio of the ducked track. To shape individual ducks
 by hand instead, or to adjust one that came out wrong, draw them on the
-clip's volume envelope — see [Tools](/manual/toolbar/tools#clip-gain).
+clip's volume envelope. See [Tools](/manual/toolbar/tools#clip-gain).
