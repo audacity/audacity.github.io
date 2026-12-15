@@ -11,7 +11,7 @@ import UIShot from "../../../../components/manual/UIShot.astro";
 
 Turns the selected track down whenever another track, the control track,
 rises above a threshold, and brings it back up when the control track goes
-quiet. The usual case is music under a voice-over: the music drops while
+quiet. The usual case is music under a voice-over. The music drops while
 someone speaks and comes back up in the pauses.
 
 <UIShot name="effects/Auto_duck" alt="The Auto Duck dialog" />
@@ -22,8 +22,8 @@ someone speaks and comes back up in the pauses.
 
 ## Setting up the tracks
 
-Auto Duck needs two audio tracks: the one to turn down, and the one that
-decides when.
+Auto Duck needs two audio tracks, one to turn down and one that decides
+when.
 
 1. Line the two tracks up so the control track plays at the right time
    against the track to be ducked.
