@@ -14,6 +14,10 @@ rises above a threshold, and brings it back up when the control track goes
 quiet. The usual case is music under a voice-over. The music drops while
 someone speaks and comes back up in the pauses.
 
+Auto Duck changes the audio of the ducked track. To shape ducks by hand
+instead, draw them on the clip's volume envelope. See
+[Tools](/manual/toolbar/tools#clip-gain).
+
 <UIShot name="effects/Auto_duck" alt="The Auto Duck dialog" />
 
 ## Where to find it
@@ -45,7 +49,8 @@ control track starts and rising again after it stops.
   missed.
 - **Hold** — 0 to 10 seconds, default 1 second. How long the control track
   has to stay below the threshold before the level comes back up. Pauses
-  shorter than this don't bring the level back up.
+  shorter than this don't bring the level back up. A pause also has to be
+  longer than the fade down and the fade up together.
 - **Gain reduction** — −24 to 0 dB, default −12 dB. How far the ducked
   track is turned down.
 - **Duck start** — 0 to 3 seconds before the control track starts, default
@@ -57,13 +62,3 @@ control track starts and rising again after it stops.
   default 0. When the fade back up begins.
 - **Recovery end** — 0 to 3 seconds after the control track stops, default
   0.5. When the level is fully back.
-
-## Notes
-
-The time from Duck start to Duck end is the length of the fade down; the
-time from Recovery start to Recovery end is the length of the fade up. A
-pause in the control track shorter than the two fades together never lets
-the level come back up, whatever Hold is set to.
-
-Auto Duck changes the audio of the ducked track. To shape ducks by hand
-instead, draw them on the clip's volume envelope. See [Tools](/manual/toolbar/tools#clip-gain).

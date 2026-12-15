@@ -20,25 +20,20 @@ pitch-shifted repeats, use [Delay](/manual/effects/delay-and-reverb/delay).
 
 **Effect → Delay and reverb → Echo**, with audio selected.
 
+Echo works only within the selection. The repeats stop where the selection
+ends. To let them continue, add silence to the end of the track with
+[Silence](/manual/generators/silence), then select the audio and the
+silence together before applying Echo.
+
 ## Controls
 
 - **Delay time** — in seconds, from 0.001, default 1. The gap between the
-  original and the first repeat, and between each repeat after that.
+  original and the first repeat, and between each repeat after that. If it
+  is longer than the selection, there are no repeats.
 - **Decay factor** — from 0, default 0.5. How loud each repeat is compared
   with the one before. At 0.5 each repeat is half as loud as the last; at 0
   there are no repeats; at 1 the repeats never get quieter. Above 1 they
-  grow louder each time.
-
-## Notes
-
-Echo works only within the selection. It doesn't add audio after the end,
-so the repeats stop where the selection stops. To let them ring out, add
-silence to the end of the track first with
-[Silence](/manual/generators/silence), select the audio and the silence
-together, then apply Echo. If the Delay time is longer than the selection,
-no repeats are heard at all.
-
-The repeats add to the original, so the result often peaks higher than the
-original. If it clips, undo, lower the level with
-[Amplify](/manual/effects/volume-and-compression/amplify), and apply Echo
-again.
+  grow louder each time. The repeats add to the original, so the result can
+  clip. If it does, undo, lower the level with
+  [Amplify](/manual/effects/volume-and-compression/amplify), and apply Echo
+  again.

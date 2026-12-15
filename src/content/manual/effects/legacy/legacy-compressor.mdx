@@ -26,6 +26,8 @@ selected.
 
 ## Controls
 
+The curve in the dialog shows only Threshold and Ratio.
+
 - **Threshold** — −60 to −1 dB, default −12 dB. The level above which the
   audio is compressed.
 - **Noise floor** — −80 to −20 dB, default −40 dB. Audio below this level
@@ -35,7 +37,9 @@ selected.
   threshold is pulled down.
 - **Attack time** — 0.1 to 5 seconds, default 0.2. How quickly compression
   takes hold once the level crosses the threshold. Short times catch sudden
-  peaks but make the gain changes easier to hear.
+  peaks but make the gain changes easier to hear. The compressor also looks
+  ahead in the audio, so it starts reducing the level before a peak
+  arrives. The look-ahead can't be adjusted.
 - **Release time** — 1 to 30 seconds, default 1. How quickly the level
   returns once the audio drops below the threshold. Long times can swallow
   quiet sounds that follow loud ones; short times can pump the level up in
@@ -47,11 +51,3 @@ selected.
   measures the average (RMS) level and turns down what is above the
   threshold. When on, it measures peaks and raises the quieter parts more
   than the louder ones.
-
-## Notes
-
-The compressor looks ahead in the audio so it can start reducing the level
-before a peak arrives. There is no setting for this.
-
-The curve in the dialog shows only Threshold and Ratio. The other controls
-change the result without changing the curve.
