@@ -22,9 +22,6 @@ someone speaks and comes back up in the pauses.
 
 ## Setting up the tracks
 
-Auto Duck needs two audio tracks, one to turn down and one that decides
-when.
-
 1. Line the two tracks up so the control track plays at the right time
    against the track to be ducked.
 2. Select the track you want to turn down, such as the music, and leave
@@ -34,8 +31,7 @@ when.
    to listen to.
 
 Any unselected audio track can be the control track. By default, Auto Duck
-uses the unselected track directly below the selection. Auto Duck needs at
-least one unselected audio track to use as the control track.
+uses the unselected track directly below the selection.
 
 ## Controls
 
@@ -49,8 +45,7 @@ control track starts and rising again after it stops.
   missed.
 - **Hold** — 0 to 10 seconds, default 1 second. How long the control track
   has to stay below the threshold before the level comes back up. Pauses
-  shorter than this keep the duck in place, so the music doesn't pump
-  between every phrase.
+  shorter than this don't bring the level back up.
 - **Gain reduction** — −24 to 0 dB, default −12 dB. How far the ducked
   track is turned down.
 - **Duck start** — 0 to 3 seconds before the control track starts, default
@@ -70,6 +65,5 @@ time from Recovery start to Recovery end is the length of the fade up. A
 pause in the control track shorter than the two fades together never lets
 the level come back up, whatever Hold is set to.
 
-Auto Duck changes the audio of the ducked track. To shape individual ducks
-by hand instead, or to adjust one that came out wrong, draw them on the
-clip's volume envelope. See [Tools](/manual/toolbar/tools#clip-gain).
+Auto Duck changes the audio of the ducked track. To shape ducks by hand
+instead, draw them on the clip's volume envelope. See [Tools](/manual/toolbar/tools#clip-gain).
