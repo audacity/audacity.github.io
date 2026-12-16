@@ -1,0 +1,91 @@
+---
+title: "Timed recording"
+section: "Menu Bar"
+sectionOrder: 10
+order: 51.5
+description: Schedule a recording to start and stop on its own, then save, export or quit when it is done.
+draft: false
+---
+
+import Shortcut from "../../../../components/manual/Shortcut.jsx";
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+Timed recording schedules a recording to start and stop on its own. When the
+recording ends, Audacity can also save the project, export the audio and quit.
+In Audacity 3 this was called Timer Record.
+
+For step-by-step instructions, see
+[Scheduling a timed recording](/manual/scheduling-a-timed-recording).
+
+<UIShot name="app/TimedRecordingDialog" alt="The Timed recording dialog" />
+
+## Where to find it
+
+**Record → Timed recording**, or <Shortcut client:load keys="shift+t" />.
+
+## Start recording
+
+- **Now**: recording starts as soon as you click **Start timed recording**.
+- **At a time**: recording starts at the date and time you enter. The date
+  uses your system's short date format. The time is in hours, minutes and
+  seconds (hh:mm:ss).
+
+## End recording
+
+- **For a duration**: recording stops after the length of time set in
+  **Duration**. The first time you open the dialog this is 1 hour. After that,
+  Audacity remembers the last duration you used.
+- **At a time**: recording stops at the date and time you enter, in the same
+  formats as the start.
+
+Below the two panels, a line shows when the recording will start and how long
+it will last. If the start or end time has already passed, or the end is
+before the start, the line shows the problem in red and **Start timed
+recording** is unavailable until you fix it.
+
+## When recording is done
+
+These actions only run if the recording reaches its end time. If you stop it
+early, the audio recorded so far stays in the project and none of them run.
+
+- **Save project**: saves the project to the file shown. If the project has
+  been saved before, its file is filled in. Otherwise, click **Browse** to
+  choose where to save it.
+- **Export audio**: exports the audio of the whole project to the file shown,
+  in your current export format. The file is named after the project and goes
+  in the folder you last exported to. To change the format, file name or
+  folder, click **Settings**.
+- **Quit Audacity**: quits Audacity once the project is saved or the audio
+  exported. It is only available when **Save project** or **Export audio** is
+  ticked. Audacity counts down for 60 seconds before quitting, so you can
+  cancel. Any unsaved changes are discarded when Audacity quits, so tick
+  **Save project** as well to keep the project.
+
+If a file you chose already exists, Audacity asks whether to overwrite it when
+you click **Start timed recording**. Audacity remembers which actions you
+ticked and ticks them again the next time you open the dialog.
+
+## While it is running
+
+After you click **Start timed recording**, the Timed recording window shows
+the start and end times and counts down to the start, then to the end.
+
+- **Stop** before the recording starts cancels the timed recording.
+- **Stop** during the recording asks you to confirm, then stops it. The audio
+  recorded so far stays in the project.
+
+Opening or closing a project stops the timed recording. If Audacity is
+already recording when the start time comes, the timed recording does not
+start.
+
+When the recording reaches its end time, a notification says the timed
+recording is complete, followed by one for each save or export. If **Quit
+Audacity** is ticked, the window then counts down 60 seconds. Click **Cancel**
+to stay in Audacity.
+
+## Changes from Audacity 3
+
+- Timer Record is now called Timed recording.
+- **Restart system** and **Shutdown** have gone. **Quit Audacity** is the only
+  action left after saving or exporting.
+- Stopping a recording early no longer saves or exports the project.

@@ -1,0 +1,59 @@
+---
+stream: "how-to"
+title: "Scheduling a timed recording"
+description: Set Audacity to start and stop a recording on its own, then save or export it.
+section: "Everyday tasks"
+sectionOrder: 10
+order: 8
+---
+
+import Shortcut from "../../components/manual/Shortcut.jsx";
+
+Timed recording starts and stops a recording on its own, at the times you set.
+In Audacity 3 this was called Timer Record. For every option in the dialog,
+see [Timed recording](/manual/menu-bar/record/timed-recording).
+
+## 1. Get ready to record
+
+1. Choose the recording device in
+   [Audio setup](/manual/project-toolbar#audio-setup), and make a short test
+   recording to check the level.
+2. Place the playhead where the recording should go. A timed recording
+   records the same way as the **Record** button, from the playhead.
+3. Make sure the computer won't go to sleep or restart during the recording.
+   Audacity can't record while the computer is asleep.
+4. Check there is enough free disk space for the whole recording. Audacity
+   doesn't check this before it starts.
+
+## 2. Set the start and end
+
+1. Choose **Record → Timed recording**, or press
+   <Shortcut client:load keys="shift+t" />.
+2. Under **Start recording**, choose **Now**, or choose **At a time** and
+   enter the date and time.
+3. Under **End recording**, choose **For a duration** and set how long to
+   record, or choose **At a time** and enter when to stop.
+4. Check the line below the two panels. It shows when the recording will
+   start and how long it will last.
+
+## 3. Choose what happens afterwards
+
+Under **When recording is done**, tick what Audacity should do when the
+recording ends:
+
+- **Save project** saves the project. If it has not been saved before, click
+  **Browse** to choose where.
+- **Export audio** exports the recording as an audio file. Click **Settings**
+  to choose the format and file.
+- **Quit Audacity** closes Audacity afterwards. It is only available with
+  **Save project** or **Export audio** ticked. Without **Save project**, the
+  project's unsaved changes are lost.
+
+## 4. Start it
+
+Click **Start timed recording**. The Timed recording window counts down to the
+start, then to the end. Leave Audacity open until the recording is done.
+
+To cancel, click **Stop**. If you stop during the recording, the audio
+recorded so far stays in the project, but Audacity does not save, export or
+quit.
