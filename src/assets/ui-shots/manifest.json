@@ -281,6 +281,8 @@
     {"id": "effects/Echo", "width": 452, "height": 230, "dark": true},
     {"id": "effects/Legacy_Compressor", "width": 725, "height": 447, "dark": true},
     {"id": "effects/Phaser", "width": 410, "height": 475, "dark": true},
-    {"id": "effects/Wahwah", "width": 462, "height": 475, "dark": true}
+    {"id": "effects/Wahwah", "width": 462, "height": 475, "dark": true},
+    {"id": "app/SceneSpeedOptions", "width": 700, "height": 430, "dark": true},
+    {"id": "app/SceneSpeedArrows", "width": 296, "height": 166, "dark": true}
   ]
 }

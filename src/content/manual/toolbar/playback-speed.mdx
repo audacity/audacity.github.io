@@ -1,0 +1,87 @@
+---
+title: "Playback speed"
+section: "Toolbars"
+sectionOrder: 20
+order: 4.5
+description: "Play audio slower or faster than normal, with or without changing its pitch."
+draft: false
+---
+
+import Shortcut from "../../../components/manual/Shortcut.jsx";
+import UIShot from "../../../components/manual/UIShot.astro";
+
+The **Speed** control plays audio slower or faster than normal. Slower speeds
+can make it easier to transcribe speech or song lyrics, or to learn a
+difficult passage. In Audacity 3 this was the Play-at-Speed toolbar.
+
+Only playback changes. The audio itself, and anything you export, stays at
+normal speed.
+
+For step-by-step instructions, see
+[Playing back slower or faster](/manual/playing-back-slower-or-faster).
+
+## Where to find it
+
+The **Speed** control is in the toolbar, after the
+[playhead position](/manual/toolbar/playhead-position). It is unavailable
+while Audacity is recording.
+
+## Setting the speed
+
+The speed is a percentage of normal speed, from 10% to 300%. 100% is normal
+speed.
+
+- Click the up or down arrow to step to the next speed in this list: 10%, 25%,
+  50%, 75%, 100%, 125%, 150%, 175%, 200% and 300%.
+- Click a digit and type to change it.
+- Double-click the value to type a whole new speed. A speed outside the range
+  is set to the nearest limit.
+
+The speed applies to all playback, including looped playback, and you can
+change it while audio is playing. Audacity remembers the speed between
+sessions.
+
+## Preserve pitch
+
+Click **Speed** to open its options.
+
+<UIShot
+  name="app/SceneSpeedOptions"
+  alt="The Speed options open below the Speed control, with Preserve pitch when playing at speed ticked"
+/>
+
+**Preserve pitch when playing at speed** keeps voices and instruments at their
+normal pitch at any speed. When it is off, slower playback also sounds lower
+and faster playback sounds higher. It is on by default.
+
+The same setting is in
+**Preferences → [Playback/Recording](/manual/preferences/playback-recording)**,
+in the **Play-at-speed** section.
+
+## Shortcuts
+
+| Action                                               | Shortcut                                |
+| ---------------------------------------------------- | --------------------------------------- |
+| Next slower speed                                    | <Shortcut client:load keys="-" />       |
+| Next faster speed                                    | <Shortcut client:load keys="=" />       |
+| Switch between normal speed and the last speed set   | <Shortcut client:load keys="0" />       |
+
+## Changing the audio itself
+
+To export audio at a different speed, change the speed of the clip itself by
+stretching it. See [Stretch](/manual/clips/trim-and-stretch#stretch).
+
+## Recording
+
+Recording always runs at normal speed, including any audio Audacity plays back
+while you record.
+
+## Changes from Audacity 3
+
+- The Play-at-Speed toolbar, with its own play button and slider, has been
+  replaced by the **Speed** control. The speed now applies to all playback.
+- Loop Play-at-Speed and Play Cut Preview-at-Speed have gone. Looped playback
+  uses the speed that is set.
+- The range is now 10% to 300%.
+- Pitch is preserved by default.
+- Changing speed now has default shortcuts.

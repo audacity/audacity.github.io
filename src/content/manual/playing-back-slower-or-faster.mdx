@@ -1,0 +1,61 @@
+---
+stream: "how-to"
+title: "Playing back slower or faster"
+description: Slow down or speed up playback without changing the pitch, to transcribe speech or learn a passage.
+section: "Everyday tasks"
+sectionOrder: 10
+order: 11
+---
+
+import Shortcut from "../../components/manual/Shortcut.jsx";
+import UIShot from "../../components/manual/UIShot.astro";
+
+The **Speed** control in the toolbar plays audio slower or faster without
+changing the audio itself. Playing slower can make it easier to transcribe
+speech or song lyrics, or to learn a difficult passage. For every option, see
+[Playback speed](/manual/toolbar/playback-speed).
+
+## 1. Choose whether to keep the pitch
+
+Click **Speed** in the toolbar to open its options.
+
+<UIShot
+  name="app/SceneSpeedOptions"
+  alt="The Speed options open below the Speed control, with Preserve pitch when playing at speed ticked"
+/>
+
+**Preserve pitch when playing at speed** is on by default, so voices and
+instruments keep their normal pitch at any speed. Turn it off if you want
+slower playback to sound lower and faster playback to sound higher.
+
+## 2. Set the speed
+
+Click the down arrow next to the speed to slow down, or the up arrow to speed
+up.
+
+<UIShot
+  name="app/SceneSpeedArrows"
+  alt="The speed arrows next to the speed value in the toolbar, the pointer on the down arrow"
+/>
+
+Each click steps to the next speed, such as 75% or 50%. You can also press
+<Shortcut client:load keys="-" /> for slower and
+<Shortcut client:load keys="=" /> for faster.
+
+To set an exact speed, double-click the value and type a percentage from 10 to
+300.
+
+## 3. Play
+
+Play the audio as usual. To hear a passage over and over, turn on
+[looping](/manual/toolbar/transport#toggle-loop-region) and set the loop
+around it. You can change the speed while the audio is playing.
+
+## 4. Go back to normal speed
+
+Press <Shortcut client:load keys="0" /> to return to 100%. Press it again to
+go back to the speed you were using.
+
+The speed only affects playback. Exports stay at normal speed. To change the
+speed of the audio itself, stretch the clip. See
+[Stretch](/manual/clips/trim-and-stretch#stretch).
