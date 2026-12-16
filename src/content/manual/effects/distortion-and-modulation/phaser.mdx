@@ -1,0 +1,47 @@
+---
+title: "Phaser"
+section: "Effects"
+sectionOrder: 60
+order: 53.7
+description: Combine phase-shifted copies of the audio with the original for a sweeping notch filter effect.
+draft: false
+---
+
+import Callout from "../../../../components/manual/Callout.astro";
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+The name "Phaser" comes from "Phase Shifter", because it works by combining
+phase-shifted signals with the original signal. The movement of the
+phase-shifted signals is controlled using a low-frequency oscillator (LFO).
+
+The interaction of the phase-shifted signal with the original signal creates a
+sweeping notch filter effect that sounds similar to, but more subtle than, a
+flanger effect.
+
+<UIShot name="effects/Phaser" alt="The Phaser dialog" />
+
+## Where to find it
+
+**Effect → Distortion and modulation → Phaser**, with audio selected.
+
+## Controls
+
+<Callout type="info" title="How the notches form">
+  The effect is a series of filters, each of which delays the signal by an
+  amount that depends on frequency. Mixing the delayed signal with the
+  original cancels out some frequencies, which creates notches, and boosts
+  others, which creates peaks. The LFO sweeps these notches and peaks up and
+  down.
+</Callout>
+
+The result can be louder than the original audio. If it goes above 0 dB
+(full track height), lower **Output gain** or turn the result down with
+[Amplify](/manual/effects/volume-and-compression/amplify).
+
+- **LFO frequency**: 0.001 to 4 Hz. How fast the effect sweeps up and down the frequency range.
+- **LFO start phase**: 0 to 360 degrees, default 0. Where the LFO starts. At 0 the filters start high and sweep down. At 180 they start low and sweep up.
+- **Stages**: 2 to 24 in steps of 2. Each stage adds more notches and peaks, giving a more complex sound.
+- **Depth**: 0 to 255. How high the filter frequencies sweep. At low settings the phaser mostly affects the bass. At higher settings it sweeps up into the treble.
+- **Feedback**: −100 to 100%. Passes the processed signal back through the effect, for a more pronounced result. High settings make the effect strongly resonant, similar to [Wahwah](/manual/effects/distortion-and-modulation/wahwah). Negative settings feed back an inverted signal, for a different variant of the effect. At the maximum or minimum, the effect becomes unstable and distorts heavily.
+- **Dry/wet**: 0 to 255, default 128. At 0 you hear only the original (dry) signal. At 255 you hear only the delayed signals. The effect comes from the two interacting, so it is strongest at 128, halfway between.
+- **Output gain**: −30 to 30 dB. The gain applied to the result, up or down.
