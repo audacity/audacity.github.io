@@ -1,0 +1,78 @@
+---
+title: "Mix and render"
+section: "Menu Bar"
+sectionOrder: 10
+order: 53.5
+description: Mix the selected tracks into one mono or stereo track, with their volume, pan and effects applied.
+draft: false
+---
+
+Mix and render combines the selected tracks into a single mono or stereo
+track. Each track's volume, pan, clip envelopes and effects are applied to the
+audio as it is mixed.
+
+For step-by-step instructions, see
+[Mixing down tracks](/manual/mixing-down-tracks).
+
+## Where to find it
+
+In the **Tracks → Mix** menu:
+
+- **Mix and render** mixes the tracks and replaces them with the mix.
+- **Mix and render to new track** mixes the tracks into a new track and keeps
+  the originals.
+
+Both are unavailable when there is nothing to mix. Neither has a default
+shortcut, but you can assign one in
+[Shortcuts](/manual/preferences/shortcuts) preferences.
+
+## Which tracks are mixed
+
+- The selected tracks. If no track is selected, all tracks are mixed.
+- Muted tracks are left out. If any track is soloed, only the soloed tracks
+  are mixed. See [Mute](/manual/track-control-panel/audio-track-item#mute) and
+  [Solo](/manual/track-control-panel/audio-track-item#solo).
+- Empty tracks and label tracks are left out.
+
+Whole tracks are mixed, even if only part of a track is selected.
+
+## What the mix includes
+
+- Each track's [volume](/manual/track-control-panel/audio-track-item#volume)
+  and [pan](/manual/track-control-panel/audio-track-item#panning).
+- Clip envelopes.
+- The effects on each track. Effects that are switched off are left out.
+
+Master effects are not applied. The new track has its volume and pan at their
+defaults and no effects, and it uses the project sample rate.
+
+The mix is mono if every track in it is mono and panned to the centre.
+Otherwise it is stereo, and mono tracks are mixed into both channels.
+
+If you mix two very loud tracks together, the mix can go over 0 dB and clip
+when it is played or exported. To avoid this, turn down the tracks' volume
+before mixing.
+
+## Where the mix goes
+
+- **Mix and render**: the new track goes where the last of the mixed tracks
+  was. The original tracks are removed.
+- **Mix and render to new track**: the new track goes below the last of the
+  mixed tracks. The original tracks stay as they are.
+
+The new track is called "Mix 1", or "Mix 2" and so on if that name is taken.
+If you render a single track, the new track keeps that track's name.
+
+A progress window shows while Audacity mixes. Clicking **Cancel** stops it
+without adding or removing any tracks.
+
+The mixed audio can't be separated back into its parts. After **Mix and
+render**, use [Undo](/manual/menu-bar/edit#undo) to get the original tracks
+back.
+
+## Changes from Audacity 3
+
+- Muted tracks are no longer mixed. If any track is soloed, only the soloed
+  tracks are mixed.
+- If no track is selected, all tracks are mixed.
+- **Mix and render to new track** no longer has a default shortcut.
