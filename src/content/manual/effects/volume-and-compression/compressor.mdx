@@ -17,6 +17,8 @@ The Compressor turns down whatever crosses a threshold, by an amount set by the 
 
 **Effect → Volume and compression → Compressor**, with audio selected. The Compressor also works as a track effect: add it from a track's effects stack to hear it live without altering the audio on disk.
 
+Used as a track effect, the Compressor adds a metering panel above the knobs with **Show** toggles for **Input**, **Output** and **Compression**, so you can watch how much gain reduction is being applied while the project plays. Applied destructively from the Effect menu there is nothing to meter, and the panel is not shown.
+
 ## Controls
 
 Each setting is a knob with a numeric readout, and a compression curve alongside them shows the input-to-output transfer you have built.
@@ -28,11 +30,5 @@ Each setting is a knob with a numeric readout, and a compression curve alongside
 - **Attack** — how quickly compression takes hold once the signal crosses the threshold, in ms. Range 0 to 200 ms, default 3 ms.
 - **Release** — how quickly it lets go again, in ms. Range 0 to 1000 ms, default 100 ms.
 - **Lookahead** — how far ahead the compressor reads so it can start acting before a transient arrives, in ms. Range 0 to 100 ms, default 3 ms.
-
-## Notes
-
-The default make-up gain of 9 dB is not arbitrary: with the default threshold and ratio it is exactly the amount that leaves a full-scale input at full scale, so switching the effect in and out does not change the peak level.
-
-Used as a track effect, the Compressor adds a metering panel above the knobs with **Show** toggles for **Input**, **Output** and **Compression**, so you can watch how much gain reduction is being applied while the project plays. Applied destructively from the Effect menu there is nothing to meter, and the panel is not shown.
 
 A set of factory presets ships with the effect and can be loaded from the presets bar in the effect dialog.

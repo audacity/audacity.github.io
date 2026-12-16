@@ -17,6 +17,8 @@ Noise Reduction works in two passes. First you show it a stretch of the recordin
 
 **Effect → Noise removal and repair → Noise reduction**, with audio selected.
 
+Because the effect expects you to profile a small isolated stretch first, it does not fall back to operating on the whole project when nothing is selected.
+
 ## Controls
 
 The dialog is laid out as two steps.
@@ -29,13 +31,3 @@ The dialog is laid out as two steps.
 - **Sensitivity** — how readily a sound is judged to be noise rather than signal. Range 0.01 to 24, default 6.
 - **Frequency smoothing** — how far the reduction is spread across neighbouring frequency bands. Range 0 to 12 bands, default 6.
 - **Output** — choose between **Audio with noise removed** and **Noise only**.
-
-## Notes
-
-The profile has to come from noise alone. If the selection you profile contains any of the wanted audio, that content is treated as noise too and the filter will eat into it.
-
-**Noise only** is a checking tool rather than a result: apply it, listen to what is about to be removed, and if you can hear the signal in there the settings are too aggressive. Undo, back the sliders off and try again.
-
-Push **Noise reduction** too far and you get the metallic, watery artefacts that noise reduction is notorious for. A modest reduction that leaves some noise behind usually sounds better than a total kill.
-
-Because the effect expects you to profile a small isolated stretch first, it does not fall back to operating on the whole project when nothing is selected.

@@ -28,12 +28,10 @@ waveform generated elsewhere — in a spreadsheet, a script or a maths package
   default, so the import stops at the first value it cannot parse. Read as
   Zero substitutes silence for bad values and carries on.
 
-## Notes
-
 The file must contain only plain ASCII text; the plug-in checks this and
 refuses anything else. Values are read as sample amplitudes, so they should
 normally fall between −1 and 1.
 
 The audio is created at the sample rate of the track it goes into, and that
-is what decides how long a given number of values turns out to be — the file
+is what decides how long a given number of values turns out to be. The file
 itself carries no timing information.

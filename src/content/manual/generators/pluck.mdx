@@ -11,7 +11,8 @@ import UIShot from "../../../components/manual/UIShot.astro";
 
 Generates a synthesised plucked-string note. It is useful for a quick tuning
 reference, a marker tone, or simple melodic parts built up one note at a
-time.
+time. Like the other generators, it writes into the selected track at the cursor,
+or creates a new track if none is selected.
 
 <UIShot name="effects/Pluck" alt="The Pluck dialog" />
 
@@ -27,10 +28,4 @@ The **Generate** menu.
   the note ring on longer before dying away.
 - **Duration (60s max)** — 0 to 60 seconds, default 1.
 
-## Notes
-
-The generated note is normalised to a peak of about 0.8, so it will not clip
-however you set the pitch.
-
-Like the other generators, it writes into the selected track at the cursor,
-or creates a new track if none is selected.
+The generated note is normalised to a peak of about 0.8.

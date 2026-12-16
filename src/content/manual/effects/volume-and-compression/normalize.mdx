@@ -23,14 +23,6 @@ Normalize applies one gain change so that the loudest peak in the selection land
 - **Normalize peak amplitude to** — set the highest peak in the selection to this level, in dB. The value cannot be above 0 dB; the default is −1 dB.
 - **Normalize stereo channels independently** — normalise the left and right channels separately rather than applying one gain to the pair. Off by default, and available only when peak normalisation is switched on.
 
-## Notes
-
-At least one of the two checkboxes has to be ticked before the effect can be applied — with both off there is nothing for it to do.
-
-DC offset shows up as a waveform whose centre line is visibly above or below zero. It wastes headroom and can cause clicks at clip boundaries, which is why removing it is on by default.
-
-A target of −1 dB rather than 0 dB leaves a little headroom, which is safer for material that will later be encoded to a lossy format.
-
-Normalising the channels independently changes the stereo balance, so leave it off for ordinary stereo material.
+At least one of the two checkboxes has to be ticked before the effect can be applied.
 
 If you only want the DC correction and nothing else, the separate **Remove DC offset** effect does that on its own.

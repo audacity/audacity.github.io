@@ -13,6 +13,7 @@ Repairs audio that was recorded too loud and had its peaks flattened off.
 Clip Fix finds each clipped region, measures the slope of the waveform on
 either side of it, and interpolates a curve across the gap, so the peak is
 restored to something like the shape it would have had.
+Badly clipped recordings will still sound distorted afterwards.
 
 <UIShot name="effects/Clip_fix" alt="The Clip Fix dialog" />
 
@@ -29,13 +30,3 @@ restored to something like the shape it would have had.
 - **Reduce amplitude to allow for restored peaks (dB)** — −30 to 0, default
   −9. The restored peaks are taller than the flat tops they replace, so the
   whole selection is turned down by this amount to leave room for them.
-
-## Notes
-
-Clip Fix reconstructs a plausible peak; it cannot recover audio that was
-never recorded. It works best on lightly clipped material where the flattened
-sections are short. Badly clipped recordings will still sound distorted
-afterwards.
-
-Apply it before any other processing, and expect the result to be quieter
-than the original because of the amplitude reduction.

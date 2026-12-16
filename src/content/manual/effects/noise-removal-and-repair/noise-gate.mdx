@@ -39,16 +39,7 @@ noise level in the selection, to help you choose the threshold.
 - **Decay (ms)** — 10 to 4000, default 100. How quickly the gate closes once
   the hold time has passed.
 
-## Notes
-
-Run **Analyze Noise Level** on a stretch of pure background noise first: it
-reports the level, which gives you a starting point for the threshold. Set
-the threshold above the noise but below the quietest wanted sound.
-
 Level reduction of −96 dB or lower silences the gated audio completely.
-Milder settings usually sound more natural, because the noise ducking under
-the speech is less noticeable than noise switching on and off.
 
 The gate looks ahead by the attack time, so it is already fully open by the
-time the signal crosses the threshold. That stops it clipping the front of
-words and other transients.
+time the signal crosses the threshold.

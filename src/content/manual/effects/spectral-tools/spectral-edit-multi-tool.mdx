@@ -13,6 +13,8 @@ than two, the effect filters everything above or below it instead, so a
 single command covers notching, high-pass and low-pass work on a spectral
 selection.
 
+A 10 ms fade at each end of the selection keeps the transition smooth.
+
 ## Where to find it
 
 **Effect → Spectral tools → Delete selection center frequency**.
@@ -27,14 +29,8 @@ selection — see
 Drag in the spectrogram to mark a time range and a frequency range, then
 apply the effect.
 
-## Notes
-
-Which filter is used depends on the bounds you set. With both an upper and a
-lower bound, a notch is applied at the centre frequency, its width taken from
-the selection. With only an upper bound the audio is high-passed; with only a
+With only an upper bound the audio is high-passed; with only a
 lower bound it is low-passed.
-
-A 10 ms fade at each end of the selection keeps the transition smooth.
 
 A very low lower bound combined with a very wide selection cannot be turned
 into workable notch settings; the effect then reports an error and suggests
