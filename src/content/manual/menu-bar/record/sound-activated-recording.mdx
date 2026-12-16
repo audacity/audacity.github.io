@@ -1,0 +1,64 @@
+---
+title: "Sound activated recording"
+section: "Menu Bar"
+sectionOrder: 10
+order: 51.6
+description: Record only while the input is above a level you set, and skip the quiet stretches.
+draft: false
+---
+
+import UIShot from "../../../../components/manual/UIShot.astro";
+
+With sound activated recording on, Audacity only records while the input is
+above the activation level. When the input drops below the level, recording
+stops capturing until the sound comes back. This saves disk space when the
+input is intermittent, such as a call recording system.
+
+For step-by-step instructions, see
+[Setting up sound activated recording](/manual/setting-up-sound-activated-recording).
+
+## Where to find it
+
+In the **Record** menu:
+
+- **Turn on sound activated recording** switches it on and off. A tick shows
+  when it is on.
+- **Set sound activation level…** opens a dialog for the activation level.
+
+Both are unavailable while Audacity is recording. Neither has a default
+shortcut, but you can assign one in
+[Shortcuts](/manual/preferences/shortcuts) preferences.
+
+The same settings are in
+**Preferences → [Playback/Recording](/manual/preferences/playback-recording)**,
+in the **Sound activated recording** section. Changes made there take effect
+straight away.
+
+## Set sound activation level
+
+<UIShot name="app/SceneSoundActivationLevel" alt="The Set sound activation level dialog" />
+
+- **Activation level**: the level the input has to pass before Audacity
+  records, in dB. The default is −50 dB. A live meter of the input sits above
+  the slider, so you can see where your sound and your background noise fall.
+  The lowest level you can set is the bottom of the meter's
+  [dB range](/manual/toolbar/playback-meter#db-range), and the highest is
+  0 dB.
+
+Click **Apply** to keep the new level, or **Cancel** to leave it as it was.
+
+## How it records
+
+- Start recording in the usual way, with **Record** or the
+  [Record button](/manual/toolbar/transport#record).
+- Audacity checks the loudest peak in each short block of input. Blocks below
+  the activation level are not recorded, so the quiet stretches are left out
+  of the clip and the sounds either side of them join up.
+- Recording stays running until you stop it. A stretch of silence does not
+  end the recording.
+- With [lead-in recording](/manual/menu-bar/record#lead-in-recording), the
+  level is not checked until the lead-in has finished.
+- Sound activated recording also applies to a
+  [timed recording](/manual/menu-bar/record/timed-recording). The timed
+  recording sets when recording starts and stops, and only the sound above
+  the level is kept.
