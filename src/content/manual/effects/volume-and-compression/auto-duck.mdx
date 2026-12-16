@@ -3,18 +3,18 @@ title: "Auto Duck"
 section: "Effects"
 sectionOrder: 60
 order: 20
-description: Lower a track automatically whenever a second track, such as a voice-over, is sounding.
+description: Lower the volume of the selected tracks whenever a control track reaches a threshold level.
 draft: false
 ---
 
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Turns the selected track down whenever another track, the control track,
-rises above a threshold, and brings it back up when the control track goes
-quiet. The usual case is music under a voice-over. The music drops while
-someone speaks and comes back up in the pauses.
+Reduces (ducks) the volume of one or more selected tracks whenever the
+volume of an unselected control track reaches a threshold level. Use it for
+voice-overs, for example to bring background music down while someone
+speaks.
 
-Auto Duck changes the audio of the ducked track. To shape ducks by hand
+Auto Duck changes the audio of the ducked tracks. To shape ducks by hand
 instead, draw them on the clip's volume envelope. See
 [Tools](/manual/toolbar/tools#clip-gain).
 
@@ -24,41 +24,32 @@ instead, draw them on the clip's volume envelope. See
 
 **Effect → Volume and compression → Auto Duck**, with audio selected.
 
-## Setting up the tracks
+## Preparation
 
-1. Line the two tracks up so the control track plays at the right time
-   against the track to be ducked.
-2. Select the track you want to turn down, such as the music, and leave
-   the control track unselected. To duck several tracks by the same
-   amount, select them all.
-3. Open Auto Duck and check that **Control track** names the track you want
-   to listen to.
+1. Select the tracks or regions whose volume you want to lower, such as a
+   background music track.
+2. Leave the control track unselected, such as a spoken commentary. By
+   default, Auto Duck uses the first unselected track below the selection.
+3. Make sure the control track is lined up in time with the tracks to be
+   ducked.
+4. Open Auto Duck and check that **Control track** names the track you want.
+   Any unselected audio track can be chosen.
 
-Any unselected audio track can be the control track. By default, Auto Duck
-uses the unselected track directly below the selection.
+## Graph and controls
 
-## Controls
+The graph shows how the volume of the ducked tracks changes when Auto Duck
+takes effect. You can set each value in its box, or drag the points on the
+graph.
 
-The graph in the dialog shows the level of the ducked track falling as the
-control track starts and rising again after it stops.
+- **Control track**: the track Auto Duck listens to.
+- **Threshold**: −100 to 0 dB, default −30 dB. The level used to detect a signal in the control track.
+- **Gain reduction**: −24 to 0 dB, default −12 dB. How much the selected tracks are turned down when the control track is above the threshold.
+- **Duck start**: 0 to 3 seconds before the control track starts, default 0.5. When the fade down begins.
+- **Duck end**: 0 to 3 seconds after the control track starts, default 0. When the fade down reaches the full gain reduction.
+- **Recovery start**: 0 to 3 seconds before the control track stops, default 0. When the fade back up begins.
+- **Recovery end**: 0 to 3 seconds after the control track stops, default 0.5. When the volume is fully back.
+- **Hold**: 0 to 10 seconds, default 1 second. Avoids rapid volume changes. After the fade down, the control track has to stay below the threshold for longer than this before the volume comes back up. Whatever the setting, the pause also has to be longer than the fade down and the fade up together.
 
-- **Control track** — the track Auto Duck listens to.
-- **Threshold** — −100 to 0 dB, default −30 dB. The level the control track
-  has to reach before ducking starts. Raise it if breaths or room noise on
-  the voice track are setting off ducks; lower it if quiet speech is being
-  missed.
-- **Hold** — 0 to 10 seconds, default 1 second. How long the control track
-  has to stay below the threshold before the level comes back up. Pauses
-  shorter than this don't bring the level back up. A pause also has to be
-  longer than the fade down and the fade up together.
-- **Gain reduction** — −24 to 0 dB, default −12 dB. How far the ducked
-  track is turned down.
-- **Duck start** — 0 to 3 seconds before the control track starts, default
-  0.5. When the fade down begins. Set a lead-in so the music has dipped by
-  the first word.
-- **Duck end** — 0 to 3 seconds after the control track starts, default 0.
-  When the fade down reaches full depth.
-- **Recovery start** — 0 to 3 seconds before the control track stops,
-  default 0. When the fade back up begins.
-- **Recovery end** — 0 to 3 seconds after the control track stops, default
-  0.5. When the level is fully back.
+Duck start and Recovery end set the outer edges of the fades. Duck end and
+Recovery start set the inner edges, and so how long the tracks are turned
+down by the full gain reduction. The graph shows the effect of each change.

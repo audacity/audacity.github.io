@@ -3,16 +3,14 @@ title: "Echo"
 section: "Effects"
 sectionOrder: 60
 order: 54
-description: Repeat the selection at a fixed spacing, each repeat quieter than the last.
+description: Repeat the selected audio again and again, usually quieter each time.
 draft: false
 ---
 
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Mixes repeats of the selected audio back into itself at a fixed spacing,
-each repeat quieter than the last by the same factor. For a set number of
-repeats, a tail past the end of the selection, changing spacing or
-pitch-shifted repeats, use [Delay](/manual/effects/delay-and-reverb/delay).
+Repeats the selected audio again and again, usually quieter each time. The
+delay between repeats is fixed, with no pause between them.
 
 <UIShot name="effects/Echo" alt="The Echo dialog" />
 
@@ -20,20 +18,29 @@ pitch-shifted repeats, use [Delay](/manual/effects/delay-and-reverb/delay).
 
 **Effect → Delay and reverb → Echo**, with audio selected.
 
-Echo works only within the selection. The repeats stop where the selection
-ends. To let them continue, add silence to the end of the track with
-[Silence](/manual/generators/silence), then select the audio and the
-silence together before applying Echo.
+## Making room for the echoes
+
+Echo doesn't add audio beyond the selection. If the delay time is longer
+than the selection, there are no echoes. To let the echoes continue past the
+end of the audio, add silence to the end of the track first.
+
+1. Place the cursor at the end of the track.
+2. Choose [Silence](/manual/generators/silence) from the Generate menu, set
+   the length you need, and click **OK**.
+3. Select the original audio and the silence together, then apply Echo.
 
 ## Controls
 
-- **Delay time** — in seconds, from 0.001, default 1. The gap between the
-  original and the first repeat, and between each repeat after that. If it
-  is longer than the selection, there are no repeats.
-- **Decay factor** — from 0, default 0.5. How loud each repeat is compared
-  with the one before. At 0.5 each repeat is half as loud as the last; at 0
-  there are no repeats; at 1 the repeats never get quieter. Above 1 they
-  grow louder each time. The repeats add to the original, so the result can
-  clip. If it does, undo, lower the level with
-  [Amplify](/manual/effects/volume-and-compression/amplify), and apply Echo
-  again.
+- **Delay time**: in seconds, from 0.001. The time between the echoes, which is also the length of each echo.
+- **Decay factor**: from 0. How loud each echo is compared with the one before. At 0 there is no echo. At 1 each echo is as loud as the original, so the selection repeats unchanged. At 0.5 each echo is half as loud as the one before, so the sound dies out slowly. Smaller values make it die out more quickly. Values above 1 make each echo louder than the last.
+
+The echoes are added to the original audio, so the result often has a higher
+peak level than the original. If it clips, undo Echo, lower the level with
+[Amplify](/manual/effects/volume-and-compression/amplify), and apply Echo
+again.
+
+## Using Echo for loops
+
+Echo can make a simple loop that changes in volume, with no gaps between the
+repeats. To create echoes that add the extra audio they need, use
+[Delay](/manual/effects/delay-and-reverb/delay).

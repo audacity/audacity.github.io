@@ -3,39 +3,32 @@ title: "Wahwah"
 section: "Effects"
 sectionOrder: 60
 order: 55.5
-description: Sweep a resonant filter back and forth for the wah-pedal sound.
+description: Rapid changes in tone quality, from a band-pass filter swept back and forth.
 draft: false
 ---
 
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Sweeps a band-pass filter back and forth across the spectrum, so the tone
-opens and closes in a steady rhythm, like a guitar wah pedal.
+Makes rapid changes in tone quality. Wahwah uses a band-pass filter, which a
+low-frequency oscillator (LFO) moves back and forth across the frequency
+spectrum. Resonance boosts the frequencies near the centre of the band, so
+as the centre moves, the boosted frequencies move with it.
 
 <UIShot name="effects/Wahwah" alt="The Wahwah dialog" />
 
 ## Where to find it
 
 **Effect → Distortion and modulation → Wahwah**, with audio selected.
-Wahwah also works as a track effect. Add it from a track's effects panel to
-hear it live during playback without altering the audio. See
-[Realtime Effects](/manual/effects/realtime-effects).
 
 ## Controls
 
-The sweep is driven by a low-frequency oscillator (LFO).
+The result can be louder than the original audio. If it goes above 0 dB
+(full track height), lower **Output gain** or turn the result down with
+[Amplify](/manual/effects/volume-and-compression/amplify).
 
-- **LFO frequency** — 0.1 to 4 Hz, default 1.5 Hz. How fast the filter
-  sweeps back and forth.
-- **LFO start phase** — 0 to 360 degrees, default 0. Where in the sweep the
-  effect begins, which decides whether the tone starts out rising or
-  falling.
-- **Depth** — 0 to 100%, default 70%. How wide a range of frequencies the
-  filter sweeps through. High values give more movement; low values a
-  steadier tone.
-- **Resonance** — 0.1 to 10, default 2.5. How sharply the filter peaks.
-  Higher values give a more pronounced wah.
-- **Wah frequency offset** — 0 to 100%, default 30%. Moves the whole sweep
-  up or down the spectrum. Set it low for a wah in the bass.
-- **Output gain** — −30 to 30 dB, default −6 dB. The level of the result.
-  Lower it if the result clips.
+- **LFO frequency**: 0.1 to 4 Hz. How fast the filter sweeps back and forth.
+- **LFO start phase**: 0 to 360 degrees. Where the LFO cycle starts. It decides whether the filter starts at its lowest, middle or highest frequencies, and so whether the pitch is rising or falling at the start.
+- **Depth**: 0 to 100%. The range of frequencies the filter sweeps through. Higher values sweep it to higher frequencies, for more variation in tone over each LFO cycle. Lower values give a more constant sound.
+- **Resonance**: 0.1 to 10. How resonant the filter is. Higher values give a more peaky effect.
+- **Wah frequency offset**: 0 to 100%. The base frequency of the filter. Higher values shift the whole sweep up. For a wah in the low frequencies, set it low.
+- **Output gain**: −30 to 30 dB. The gain applied to the result, up or down.

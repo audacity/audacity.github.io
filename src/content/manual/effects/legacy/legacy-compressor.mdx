@@ -3,19 +3,28 @@ title: "Legacy Compressor"
 section: "Effects"
 sectionOrder: 60
 order: 67.5
-description: The Audacity 3.5 compressor, kept so earlier work can be reproduced.
+description: Audacity's original destructive compressor.
 draft: false
 ---
 
+import Callout from "../../../../components/manual/Callout.astro";
 import UIShot from "../../../../components/manual/UIShot.astro";
 
-Reduces the distance between the loud and quiet parts of the selection,
-then by default raises the whole result so its peak sits at 0 dB. This is
-the compressor Audacity shipped up to version 3.5. For new work, use the
-current [Compressor](/manual/effects/volume-and-compression/compressor),
-which has knee, lookahead and make-up gain controls and also works as a
-track effect. Use Legacy Compressor to match a result made with the old
-one.
+Reduces the dynamic range of the audio.
+
+Legacy Compressor replicates Audacity's original destructive compressor.
+It changes the audio directly and can't be used as a track effect. The
+current
+[Compressor](/manual/effects/volume-and-compression/compressor) works in
+realtime as a track effect, and has knee, lookahead and make-up gain
+controls.
+
+One of the main reasons to reduce the dynamic range is so the audio can be
+amplified further without clipping. By default, Legacy Compressor amplifies
+the audio as much as possible after compressing it. The higher average
+level helps audio played in a noisy place, such as a car. Because the gain
+changes fairly slowly, a compressor doesn't distort the signal the way a
+limiter or clipping does.
 
 <UIShot name="effects/Legacy_compressor" alt="The Legacy Compressor dialog" />
 
@@ -24,30 +33,34 @@ one.
 **Effect → Volume and compression → Legacy Compressor**, with audio
 selected.
 
+## Graph
+
+The graph shows the input level along the bottom and the output level on the
+left. It changes as you adjust **Threshold** and **Ratio**. The other
+controls don't change the graph, but they all affect the result.
+
 ## Controls
 
-The curve in the dialog shows only Threshold and Ratio.
+<Callout type="info" title="Look-ahead">
+  As it processes the audio, the compressor looks ahead for high peaks, so the
+  attack starts before the level rises. Sudden peaks don't get through before
+  the gain has had time to change. Look-ahead is always on and can't be
+  adjusted.
+</Callout>
 
-- **Threshold** — −60 to −1 dB, default −12 dB. The level above which the
-  audio is compressed.
-- **Noise floor** — −80 to −20 dB, default −40 dB. Audio below this level
-  is treated as background and isn't raised, which keeps pauses in speech
-  from filling up with room noise.
-- **Ratio** — 1.1 to 10, default 2, meaning 2:1. How hard audio above the
-  threshold is pulled down.
-- **Attack time** — 0.1 to 5 seconds, default 0.2. How quickly compression
-  takes hold once the level crosses the threshold. Short times catch sudden
-  peaks but make the gain changes easier to hear. The compressor also looks
-  ahead in the audio, so it starts reducing the level before a peak
-  arrives. The look-ahead can't be adjusted.
-- **Release time** — 1 to 30 seconds, default 1. How quickly the level
-  returns once the audio drops below the threshold. Long times can swallow
-  quiet sounds that follow loud ones; short times can pump the level up in
-  short pauses.
-- **Make-up gain for 0 dB after compressing** — on by default. Raises the
-  result so its peak reaches 0 dB, by the same amount across every selected
-  track.
-- **Compress based on peaks** — off by default. When off, the compressor
-  measures the average (RMS) level and turns down what is above the
-  threshold. When on, it measures peaks and raises the quieter parts more
-  than the louder ones.
+- **Threshold**: −60 to −1 dB. The level above which the audio is compressed.
+- **Noise floor**: −80 to −20 dB. Audio below this level isn't raised, so background noise isn't over-amplified. This is mainly useful for speech, to keep the gain from rising in pauses.
+- **Ratio**: 1.1 to 10. How much audio above the threshold is compressed. Higher ratios compress the loud parts more. Ratio sets the slope of the line on the graph above the threshold.
+- **Attack time**: 0.1 to 5 seconds. How soon compression starts after the level passes the threshold. If the volume changes slowly, you can set it high. Short attack times respond quickly to sudden loud sounds, but make the volume changes much more obvious.
+- **Release time**: 1 to 30 seconds. How soon the level returns to normal after the audio drops below the threshold. Long times tend to lose quiet sounds that follow loud ones, but stop the volume rising too much in short pauses, such as gaps in speech.
+- **Make-up gain for 0 dB after compressing**: on by default. After compressing, amplifies the audio in all selected tracks to a peak of 0 dB. All tracks are raised by the same amount, as with [Amplify](/manual/effects/volume-and-compression/amplify).
+- **Compress based on peaks**: off by default. When on, the threshold and gain are based on peak levels instead of the average (RMS) level.
+
+<Callout type="info" title="RMS or peaks">
+  With Compress based on peaks off, the compressor uses the average (RMS)
+  level and compresses downwards. Sounds above the threshold get quieter, and
+  sounds below it are left alone. With it on, the compressor uses peak levels
+  and compresses upwards. The audio gets louder, but sounds above the
+  threshold are raised progressively less than those below it. Audio already
+  at 0 dB isn't raised.
+</Callout>
