@@ -1,0 +1,44 @@
+---
+title: "Tracks"
+section: "Preferences"
+sectionOrder: 80
+order: 5.5
+description: Defaults for new audio tracks, including their visualization, ruler format and name.
+draft: false
+---
+
+import UIShot from "../../../components/manual/UIShot.astro";
+
+The **Tracks** page sets how new audio tracks are displayed, the format of
+their vertical ruler, and the name they are given.
+
+<UIShot name="app/ScenePrefsTracks" alt="The Tracks preferences page" />
+
+## Display
+
+- **Default track visualization**: how new tracks draw their audio. Choose
+  **Waveform**, **Spectrogram** or **Multi-view**, which shows both in the one
+  track. The default is Waveform.
+- **Default ruler format**: the scale of the
+  [vertical ruler](/manual/vertical-rulers) on new tracks. Choose
+  **Linear (amp)**, **Logarithmic (dB)** or **Linear (dB)**. The default is
+  Linear (amp).
+- **Default audio track name**: the name given to every new audio track,
+  whether you add it, record into it, or an effect creates it. Audacity adds a
+  number to keep each name unique, such as "Audio 1". Leave the field empty to
+  go back to "Audio".
+
+## Existing tracks
+
+These settings only apply to tracks created after you change them. Tracks you
+already have, including those in saved projects, keep their own settings. To
+change an existing track:
+
+- **Visualization**: choose
+  [Track visualization](/manual/track-control-panel/audio-track-item#track-visualization)
+  in the track menu.
+- **Ruler format**: click the track's
+  [vertical ruler](/manual/vertical-rulers#changing-a-ruler).
+- **Name**: double-click the track name, or choose
+  [Rename](/manual/track-control-panel/audio-track-item#rename-duplicate-and-delete)
+  in the track menu.
