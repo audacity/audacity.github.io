@@ -3,7 +3,7 @@ title: "Mix and render"
 section: "Menu Bar"
 sectionOrder: 10
 order: 53.5
-description: Mix the selected tracks into one mono or stereo track, with their volume, pan and effects applied.
+description: Mix the selected tracks into one mono or stereo track, or mix a stereo track down to mono.
 draft: false
 ---
 
@@ -23,8 +23,10 @@ In the **Tracks → Mix** menu:
   the originals.
 
 Both are unavailable when there is nothing to mix. Neither has a default
-shortcut, but you can assign one in
-[Shortcuts](/manual/preferences/shortcuts) preferences.
+shortcut. You can assign one to **Mix and render** in
+[Shortcuts](/manual/preferences/shortcuts) preferences, where it is listed as
+"Mix the selected tracks into one track". **Mix and render to new track** can't
+be given a shortcut.
 
 ## Which tracks are mixed
 
@@ -70,9 +72,50 @@ The mixed audio can't be separated back into its parts. After **Mix and
 render**, use [Undo](/manual/menu-bar/edit#undo) to get the original tracks
 back.
 
+## Mix stereo down to mono
+
+**Tracks → Mix → Mix stereo down to mono** turns each selected stereo track
+into a mono track by combining its left and right channels. Mono tracks in the
+selection are left as they are. The command is unavailable unless a selected
+track is stereo.
+
+An important reason to convert stereo to mono is that it gives higher quality
+for the same bit rate, and so the same file size, in lossy compressed formats
+such as MP3 or AAC.
+
+- With the track's pan in the centre, the two channels are averaged.
+- If the track is panned, the pan sets how much each channel counts. A track
+  panned fully left becomes its left channel alone.
+- The track's volume is not applied to the audio. The track keeps its volume
+  and pan settings, its effects, its name and its place.
+- Clip envelopes stay on their clips.
+
+A progress window shows while Audacity mixes. Clicking **Cancel** stops it
+and leaves the tracks as they were. To go back afterwards, use
+[Undo](/manual/menu-bar/edit#undo).
+
+It has no default shortcut. You can assign one in
+[Shortcuts](/manual/preferences/shortcuts) preferences, where it is listed as
+"Mix the two channels of the selected stereo tracks into one".
+
+### Compared with splitting the track
+
+The track menu's split commands give a different result:
+
+- [Split stereo to center mono](/manual/track-control-panel/audio-track-item#split-stereo-to-center-mono)
+  gives two mono tracks, one for each channel. Played together they add the
+  channels instead of averaging them, so the result is louder, and you still
+  have two tracks.
+- [Split stereo to L/R mono](/manual/track-control-panel/audio-track-item#split-stereo-to-lr-mono)
+  followed by deleting one of the tracks keeps only one channel. Anything that
+  was only in the other channel is lost.
+
 ## Changes from Audacity 3
 
 - Muted tracks are no longer mixed. If any track is soloed, only the soloed
   tracks are mixed.
 - If no track is selected, all tracks are mixed.
-- **Mix and render to new track** no longer has a default shortcut.
+- **Mix and render to new track** no longer has a default shortcut, and
+  can't be given one.
+- **Mix stereo down to mono** no longer applies the track's volume to the
+  audio. Pan still sets the balance between the two channels.
