@@ -1,0 +1,47 @@
+---
+stream: "how-to"
+title: "Fading a clip in and out"
+description: Fade the start or end of a clip with its fade handles, and choose the shape of the fade.
+section: "Everyday tasks"
+sectionOrder: 10
+order: 12
+---
+
+import UIShot from "../../components/manual/UIShot.astro";
+
+Every clip has a fade handle at each of its top corners. Dragging a handle
+fades the clip in or out without changing the audio, so you can change or
+remove the fade at any time. For every option, see
+[Fades](/manual/clips/fades).
+
+## 1. Select the clip
+
+Click the clip's header. The fade-in handle appears inside the top-left corner
+of the clip, and the fade-out handle inside the top-right corner.
+
+## 2. Drag a handle into the clip
+
+Drag the fade-in handle to the right to fade in, or the fade-out handle to the
+left to fade out. A curve drawn over the clip shows the fade, and the handle
+stays where the fade ends.
+
+<UIShot
+  name="app/SceneClipFades"
+  alt="A selected clip with a short fade-in and a longer fade-out, each curve ending at its handle"
+/>
+
+To fade several clips the same way, select them all and drag a handle on one
+of them.
+
+## 3. Choose the shape
+
+Right-click the handle and choose a shape. **S-curve** is the default.
+**Linear** changes the level at an even rate.
+
+## 4. Listen
+
+Play the clip to hear the fade. To change it, drag the handle again. To remove
+it, double-click the handle, or drag it back to the edge of the clip.
+
+To set a fade to an exact length, choose **Edit fades** from the clip menu and
+type the length in seconds.

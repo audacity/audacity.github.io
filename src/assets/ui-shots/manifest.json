@@ -38,6 +38,7 @@
     {"id": "app/SceneClipGain-curve", "width": 700, "height": 430, "dark": true},
     {"id": "app/SceneClipMenu", "width": 1440, "height": 900, "dark": true},
     {"id": "app/SceneClipSelected", "width": 640, "height": 344, "dark": true},
+    {"id": "app/SceneClipFades", "width": 900, "height": 430, "dark": true},
     {"id": "app/SceneClipSelection", "width": 1200, "height": 430, "dark": true},
     {"id": "app/SceneClipSpectrogram", "width": 1200, "height": 430, "dark": true},
     {"id": "app/SceneClipSplit-tool", "width": 1200, "height": 430, "dark": true},

@@ -1,0 +1,93 @@
+---
+title: "Fades"
+section: "Clips"
+sectionOrder: 45
+order: 2.5
+description: The fade handles on a selected clip, the fade shapes, and the Edit fades dialog.
+draft: false
+---
+
+import Shortcut from "../../../components/manual/Shortcut.jsx";
+import UIShot from "../../../components/manual/UIShot.astro";
+
+A clip can fade in at its start and fade out at its end. Fades are made with
+the handles at the top corners of a selected clip. They change the level of
+the clip as it plays, and leave the audio itself unchanged.
+
+<UIShot
+  name="app/SceneClipFades"
+  alt="A selected clip with a short fade-in and a longer fade-out, each curve ending at its handle"
+/>
+
+## Fade handles
+
+Selecting a clip shows a fade-in handle inside its top-left corner and a
+fade-out handle inside its top-right corner, level with the trim handles.
+
+- Drag a handle into the clip to make a fade. The handle moves to where the
+  fade ends, and a curve drawn over the clip shows the fade's shape.
+- Drag the handle back to the edge of the clip, or double-click it, to remove
+  the fade.
+- A fade can last up to the whole length of the clip. The fade-in and the
+  fade-out never overlap: dragging one into the other pushes it back.
+- With **Snap** on, the end of the fade snaps to the grid.
+
+On a clip that is not selected, a handle appears when the pointer is over the
+clip, if that fade exists.
+
+With several clips selected, dragging a handle on one of them sets the same
+fade on all of them. Hold <Shortcut client:load keys="cmd" /> while dragging
+to change only the clip under the pointer.
+
+## Fade shapes
+
+Right-click a handle to choose the shape of its fade:
+
+- **S-curve**, the default
+- **Linear**
+- **Exponential**
+- **Logarithmic**
+- **Square root**
+- **Equal power**
+
+The same menu holds **Edit fade-in length…** and **Remove fade-in**, or the
+fade-out versions on the fade-out handle. The menu only opens on a handle
+that has a fade.
+
+## Edit fades
+
+**Edit fades** in the clip menu opens a dialog for setting fades by number. It
+has a **Fade-in** section and a **Fade-out** section, each with a **Length** in
+seconds and a **Shape**. Click **Apply** to set them.
+
+With several clips selected, the dialog sets the fades of all of them. Where
+the clips have different values, the field shows **Mixed**.
+
+**Edit fades** has no default shortcut. You can give it one on the
+[Shortcuts](/manual/preferences/shortcuts) preferences page, and then set
+fades without the mouse.
+
+## Fades and other edits
+
+- Moving, copying or duplicating a clip keeps its fades.
+- Splitting a clip keeps the fade-in on the first piece and the fade-out on
+  the last.
+- Trimming a clip to shorter than its fade shortens the fade. Dragging the
+  edge back out restores it.
+- Stretching a clip stretches its fades with it.
+- Joining clips writes the fades between them into the audio.
+
+Fades are heard in playback, and are included when you export or
+[mix and render](/manual/menu-bar/tracks/mix-and-render). They are saved with
+the project.
+
+## Fade effects
+
+The [Fading](/manual/effects/fading) effects in the **Effect** menu fade a
+selection rather than a clip, and change the audio itself.
+
+## Changes from Audacity 3
+
+Clip fades are new in Audacity 4. In Audacity 3, fades were made with the
+**Fade In**, **Fade Out** and **Adjustable fade** effects, which are still in the
+**Effect** menu.
