@@ -22,7 +22,7 @@ about how the project is displayed.
 The **Zoom** submenu controls how much of the timeline you see at once:
 zooming in and out, returning to the default zoom, fitting the selection or
 the whole project to the window, toggling between two zoom levels, and
-collapsing or expanding all tracks.
+changing the height of all tracks at once.
 
 When zooming, Audacity keeps the view anchored sensibly: with an active
 selection it zooms around the selection's centre, otherwise around the
@@ -73,19 +73,31 @@ the end of the last clip. Shortcut: <Shortcut client:load keys="cmd+f" />.
 The same command is a toolbar button, labelled **Fit project** there — see
 [Zoom to Fit Project](/manual/toolbar/zoom-tools#zoom-to-fit-project).
 
+### Fit all tracks to height
+
+Changes the height of every track so that all of them fit in the tracks area.
+Shortcut: <Shortcut client:load keys="cmd+shift+f" />.
+
 ### Collapse all tracks
 
 Reduces every track in the project to its collapsed height, so more tracks
-fit on screen at once. Shortcut:
+fit on screen at once. Shortcut: <Shortcut client:load keys="cmd+shift+c" />.
 
-<Shortcut client:load keys="cmd+shift+c" />. Use [Expand all
-tracks](/manual/menu-bar/view#expand-all-tracks) to bring them back
-to full height.
+### Expand collapsed tracks
 
-### Expand all tracks
+Returns every collapsed track to the height it had before it was collapsed.
+Shortcut: <Shortcut client:load keys="cmd+alt+shift+x" />.
 
-Returns every track in the project to full height — the counterpart to
-[Collapse all tracks](/manual/menu-bar/view#collapse-all-tracks).
+In Audacity 3 this command used <Shortcut client:load keys="cmd+shift+x" />,
+which is now **Cut and close gap (per track)**. See
+[Cutting the other way round](/manual/menu-bar/edit#cutting-the-other-way-round).
+
+### Reset all track heights
+
+Returns every track to its default height.
+
+To change the height of one track, use **Track height** in the track's menu.
+See [Audio Track Item](/manual/track-control-panel/audio-track-item#track-height).
 
 ## Skip to
 

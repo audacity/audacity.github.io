@@ -27,7 +27,8 @@ Reduce the track's height far enough and the panel collapses. The pan knob,
 volume slider and Effects button are hidden, and the mute and solo buttons
 move up to sit beside the track name so they stay reachable. To get the
 controls back, drag the track's lower edge down until it is tall enough
-again.
+again, or use **Expand** in the [Track height](#track-height) submenu.
+Double-click the lower edge to return the track to its default height.
 
 <UIShot
   name="app/SceneSpotlightWaveTrackItem-collapsed"
@@ -157,7 +158,7 @@ a fuller walkthrough.
 
 <UIShot
   name="app/SceneTrackMenu"
-  alt="The track menu open over the track area: rename, duplicate and delete, then the move, visualization, colour, meter and stereo commands, and the format and rate settings"
+  alt="The track menu open over the track area: rename, duplicate and delete, then the move, visualization, colour, height, meter and stereo commands, and the format and rate settings"
 />
 
 Every audio track has a menu holding the options that do not fit on the
@@ -230,6 +231,38 @@ seeing which colour a track has been given.
 
 Colour is a display property — it changes nothing about the audio. It is
 stored per track and saved with the project, and the change is undoable.
+
+### Track height
+
+**Track height** is a submenu of the track menu:
+
+- **Collapse**: reduce the track to its collapsed height.
+- **Expand**: return a collapsed track to the height it had before it was
+  collapsed.
+- **Fit to height**: make the track fill the tracks area, and collapse the
+  other tracks.
+- **Reset height**: return the track to its default height.
+
+If the track is one of several selected tracks, the command acts on all of
+them.
+
+These commands also have keyboard shortcuts, which act on the focused track or
+the selected tracks:
+
+- **Increase track height**: <Shortcut client:load keys="cmd+alt+down" />
+- **Decrease track height**: <Shortcut client:load keys="cmd+alt+up" />
+- **Collapse tracks**: <Shortcut client:load keys="cmd+alt+c" />
+- **Expand tracks**: <Shortcut client:load keys="cmd+alt+x" />
+- **Fit tracks to height**: <Shortcut client:load keys="cmd+alt+f" />
+- **Reset track height**: <Shortcut client:load keys="cmd+alt+0" />
+
+Add <Shortcut client:load keys="shift" /> to increase, decrease, collapse,
+expand or fit all tracks. The commands for all tracks are also in
+**View → Zoom**. See [View](/manual/menu-bar/view#fit-all-tracks-to-height).
+
+Track heights are saved with the project. A collapsed track expands to the
+height it had before it was collapsed, unless the project has been closed and
+reopened since, in which case it expands to its default height.
 
 ### Show vertical rulers
 

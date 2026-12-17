@@ -103,7 +103,7 @@
     {"id": "app/SceneSpotlightWaveTrackItem-collapsed", "width": 560, "height": 315, "dark": true},
     {"id": "app/SceneSpotlightWaveTrackItem", "width": 560, "height": 320, "dark": true},
     {"id": "app/SceneTimelineMenu", "width": 1130, "height": 447, "dark": true},
-    {"id": "app/SceneTrackMenu", "width": 700, "height": 643, "dark": true},
+    {"id": "app/SceneTrackMenu", "width": 700, "height": 563, "dark": true},
     {"id": "app/SceneValidatePlugins", "width": 352, "height": 152, "dark": true},
     {"id": "app/SceneValidatePrompt", "width": 452, "height": 145, "dark": true},
     {"id": "app/SceneWorkspaceSelector", "width": 700, "height": 430, "dark": true},
