@@ -5,6 +5,14 @@ title: Accessibility Statement | Audacity
 
 # Accessibility Statement – Audacity
 
+## Using a screen reader? Please use Audacity 3 for now
+
+Audacity 4 is not ready for screen readers yet. We are working on it, and we will update this page as it gets better.
+
+In the meantime, we recommend Audacity 3.7.9, which you can [download from our older versions page](/download/older-versions).
+
+## Our Commitment
+
 **Audacity** is committed to ensuring digital accessibility for people with disabilities. We are continually improving the user experience for everyone and applying the relevant accessibility standards.
 
 ## Compliance Status
@@ -49,11 +57,13 @@ In addition, the following WCAG 2.1 success criteria are not fully met in Audaci
 
 ## Audacity 4
 
-Audacity 4 rebuilds the application on a new interface framework, which changes how it presents itself to assistive technology. The items listed above are improved to varying degrees:
+Audacity 4 is built on a new interface, and its accessibility is not yet at the level of Audacity 3.
 
-- **Keyboard access is substantially improved.** Tracks, clips and toolbars are navigable.
-- **Screen reader support has been rebuilt.** It improves in some respects, and further work is expected.
-- **Text resizing is substantially improved.** The body text size setting adjusts virtually all text in the application.
+- **Screen readers:** Audacity 4 is not ready for screen readers. Many controls are missing their name or value, and some dialogs are hard or impossible to use.
+- **Keyboard:** tracks, clips and toolbars can be reached with the keyboard, but some menus, dialogs and controls do not work as expected yet.
+- **Text size:** the body text size setting adjusts virtually all text in the application.
+
+You can follow our progress in the [open accessibility issues](https://github.com/audacity/audacity/issues?q=is%3Aissue%20state%3Aopen%20label%3Aaccessibility).
 
 Audacity 4 has not yet been assessed against EN 301 549.
 
@@ -63,7 +73,7 @@ This statement was prepared on **09 December 2025**. The method used to prepare 
 
 Last reviewed on **20 November 2025** against **Audacity version 3.7.6**, based on an [accessibility conformance report](/legal/vpat) for Audacity 3.7.3 whose findings are considered broadly applicable across Audacity 3.x.
 
-This statement was last revised on **27 August 2026** to correct the compliance status and scope, remove expired remediation dates, and describe Audacity 4.
+This statement was last revised on **22 December 2026** to say that Audacity 4 is not ready for screen readers and to recommend Audacity 3 in the meantime.
 
 ## Feedback and Contact Information
 
