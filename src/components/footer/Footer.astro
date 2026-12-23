@@ -29,13 +29,6 @@ const links = [
      key here would leave every other locale falling back to a missing string. */
   { href: "/contact", label: "Contact" },
   { href: "/blog", label: t("footer.link.blog") },
-  /*
-    Restored: this branch lost it in the footer redesign. It's the only route
-    to the privacy notice, cookie policy, accessibility statement and VPAT —
-    the sole other link to any of them is inside the cookie banner, which is
-    gone once a visitor accepts, leaving all five pages built but unreachable.
-  */
-  { href: "/legal", label: t("footer.link.legal") },
   { href: "/cloud-saving", label: t("footer.link.cloudSaving") },
   {
     href: "https://forum.audacityteam.org/",
@@ -83,6 +76,20 @@ const downloads = [
   },
 ];
 
+/*
+  /legal goes last: the footer is the only lasting route to it, and to the
+  pages not listed here (VPAT, vulnerability policy). The cookie banner also
+  links to the cookie policy, but it is gone once a visitor answers it.
+*/
+const legal = [
+  { href: "/legal/cookie-policy", label: t("footer.link.cookiePolicy") },
+  { href: "/legal/privacy-notice", label: t("footer.link.privacyPolicy") },
+  { href: "/legal/dmca", label: t("footer.link.dmca") },
+  { href: "/legal/accessibility", label: t("footer.link.accessibility") },
+  { href: "/legal", label: t("footer.link.allLegal") },
+];
+
+/* Shown as icon buttons below the columns. */
 const social = [
   {
     href: "https://www.facebook.com/Audacity/",
@@ -205,29 +212,6 @@ const plugins = getTopPlugins()
           </ul>
         </div>
 
-        <!-- Social Column -->
-        <div>
-          <p class="font-harmony text-32 text-text-contrast">
-            {t("footer.nav.social")}
-          </p>
-          <ul class="mt-2 space-y-2 md:space-y-0">
-            {
-              social.map((link) => (
-                <li class="w-fit">
-                  <a
-                    href={link.href}
-                    aria-label={`External link to ${link.label}`}
-                    target="_blank"
-                    class="text-text-contrast/75 hover:text-accent hover:underline transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
         <!-- Plugins Column -->
         {
           plugins.length > 0 && (
@@ -260,6 +244,28 @@ const plugins = getTopPlugins()
             </div>
           )
         }
+
+        <!-- Legal Column -->
+        <div>
+          <p class="font-harmony text-32 text-text-contrast">
+            {t("footer.nav.legal")}
+          </p>
+          <ul class="mt-2 space-y-2 md:space-y-0">
+            {
+              legal.map((link) => (
+                <li class="w-fit">
+                  <a
+                    href={`${localePrefix}${link.href}`}
+                    aria-label={`Link to ${link.label}`}
+                    class="text-text-contrast/75 hover:text-accent hover:underline transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
       </div>
     </div>
 
