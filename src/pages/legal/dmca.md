@@ -23,7 +23,7 @@ MuseCY SM Ltd<br>
 24, Ellados<br>
 Limassol, 3036<br>
 Cyprus<br>
-Phone: 415.599.4620, ext 2<br>
+Phone: +357 25 422410<br>
 Email: [copyright@audacityteam.org](mailto:copyright@audacityteam.org)
 
 For clarity, only DMCA notices should go to the Copyright Agent; any other feedback, comments, requests for technical support, and other communications should be directed to Audacity through the [contact page](/contact). You acknowledge that if you fail to comply with all of the requirements above, your DMCA notice may not be valid.
