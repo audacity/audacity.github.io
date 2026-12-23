@@ -82,7 +82,7 @@ We welcome your feedback on the accessibility of **Audacity**.
 If you encounter any accessibility barriers, or if you are an educational institution requiring more clarification, please let us know.
 
 - Email: [accessibility@audacityteam.org](mailto:accessibility@audacityteam.org)
-- Postal address: **Spyrou Kyprianou, 84, 4004, Limassol, Cyprus**
+- Postal address: **24, Ellados, Limassol, 3036, Cyprus**
 
 We aim to respond to accessibility feedback within **10 business days**.
 
