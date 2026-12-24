@@ -14,12 +14,16 @@ function detectMac() {
   return /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 }
 
-export default function Shortcut({ keys }) {
-  const [isMac, setIsMac] = useState(false);
+/*
+  Shows the keys for the reader's own system. Pass `platform` ("windows" or
+  "mac") to always show that system's keys, for pages that list both.
+*/
+export default function Shortcut({ keys, platform }) {
+  const [isMac, setIsMac] = useState(platform === "mac");
 
   useEffect(() => {
-    setIsMac(detectMac());
-  }, []);
+    if (!platform) setIsMac(detectMac());
+  }, [platform]);
 
   const parts = keys.split("+").map((k) => k.trim().toLowerCase());
 
