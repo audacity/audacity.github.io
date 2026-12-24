@@ -10,7 +10,6 @@ order: 1
 import Callout from "../../components/manual/Callout.astro";
 import ManualDownloadButton from "../../components/manual/ManualDownloadButton.jsx";
 import Pitfalls from "../../components/manual/Pitfalls.astro";
-import Shortcut from "../../components/manual/Shortcut.jsx";
 
 From January 22, 2027, BandLab's free plan no longer includes BandLab Studio. The change is already live in some regions. Your projects stay in your BandLab Library, and you can still download their mixdowns and stems. See [BandLab's announcement](https://help.bandlab.com/hc/en-us/articles/63415042774553-An-update-to-BandLab-s-Free-Plan) for details.
 
@@ -65,9 +64,9 @@ Two things are only available in BandLab Studio, so get them while you can still
 1. [Install Audacity](/manual/getting-started/install-audacity) and create a new project.
 2. In the **Workspace** dropdown in the top right corner, choose [Music](/manual/workspaces/music). The timeline now shows bars and beats, and the toolbar shows the tempo.
 3. Set the [Tempo](/manual/toolbar/music#tempo) to the BPM of your BandLab song. Do this before you import, so the grid matches your stems. If you don't know the BPM, skip this step: your stems still play in time with each other.
-4. Open **File → Import…**, or press <Shortcut client:load keys="cmd+shift+i" />, and select all your stems at once. Each one gets its own track, named after the file.
+4. Open **File → Import…**, or press `Ctrl+Shift+I` (`Cmd+Shift+I` on Mac), and select all your stems at once. Each one gets its own track, named after the file.
 5. Check that every stem starts at the beginning of the timeline. Importing from the menu puts them there for you. If you drag files in instead, they start where you drop them.
-6. Press <Shortcut client:load keys="space" /> to play, and compare the result with your mixdown.
+6. Press `Space` to play, and compare the result with your mixdown.
 
 BandLab keeps the silence before a part that comes in late, so your stems line up without moving anything. Some stems can be longer than others, because the tail of an effect or a drum sound is included.
 
@@ -90,7 +89,7 @@ In the Music workspace, Audacity looks for a tempo in files of a minute or less.
 
 ## 3. Save your project
 
-Press <Shortcut client:load keys="cmd+s" /> and choose where to keep it:
+Press `Ctrl+S` (`Cmd+S` on Mac) and choose where to keep it:
 
 - **Save to computer** creates an `.aup4` file on your drive. You don't need an account.
 - **Save to cloud** stores the project on audio.com. This needs an account and an internet connection.
@@ -105,7 +104,7 @@ See [Save your project](/manual/getting-started/save-your-project) for more.
 
 ## 5. Export your finished song
 
-1. Open **File → Export audio**, or press <Shortcut client:load keys="cmd+shift+e" />.
+1. Open **File → Export audio**, or press `Ctrl+Shift+E` (`Cmd+Shift+E` on Mac).
 2. Under **Type**, choose **Export full project audio**.
 3. Pick a format. WAV keeps full quality, and MP3 makes a smaller file for sharing.
 4. Click **Export**.
