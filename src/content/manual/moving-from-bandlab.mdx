@@ -1,0 +1,123 @@
+---
+stream: "how-to"
+title: How to move your BandLab projects to Audacity
+description: Download your BandLab stems, import them into Audacity, and keep recording and editing for free on Windows, macOS and Linux.
+section: "Switching to Audacity"
+sectionOrder: 50
+order: 1
+---
+
+import Callout from "../../components/manual/Callout.astro";
+import ManualDownloadButton from "../../components/manual/ManualDownloadButton.jsx";
+import Pitfalls from "../../components/manual/Pitfalls.astro";
+import Shortcut from "../../components/manual/Shortcut.jsx";
+
+From January 22, 2027, BandLab's free plan no longer includes BandLab Studio. The change is already live in some regions. Your projects stay in your BandLab Library, and you can still download their mixdowns and stems. See [BandLab's announcement](https://help.bandlab.com/hc/en-us/articles/63415042774553-An-update-to-BandLab-s-Free-Plan) for details.
+
+Audacity is free and open source, and you don't need an account to use it.
+
+<ManualDownloadButton client:load />
+
+## Is Audacity right for you?
+
+**Audacity works well if you want to:**
+
+- Record vocals, instruments or speech on a computer
+- Edit, clean up and add effects to your stems
+- Export a finished song or episode
+
+**Audacity isn't the right tool yet if you want to:**
+
+- Make beats with MIDI or virtual instruments
+
+**Audacity isn't made for:**
+
+- Working on a phone, a tablet or in a browser
+- Editing a project live with other people
+
+<Callout type="info">
+  Audacity can't open a BandLab project directly. You move the audio, not the
+  BandLab session, so you can't change its notes, instruments or effect settings
+  in Audacity.
+</Callout>
+
+## 1. Download your stems from BandLab
+
+A stem is the audio of one track, such as your vocals or drums. Drum machine and instrument tracks are exported as audio too. On a computer:
+
+1. Sign in to BandLab and open your **Library**.
+2. Click your song.
+3. Click the **three-dot icon**, then **Download Stems**.
+4. Choose **WAV**, then check that you have one file for each track in your song.
+5. To get the full mix (the mixdown) too, click the **Download** button on the same song and choose a format. It's a useful reference for how the song should sound.
+
+<Callout type="tip" title="Before you lose access to Studio">
+
+Two things are only available in BandLab Studio, so get them while you can still open it:
+
+- **Your song's BPM.** Write it down. You need it to set the tempo in Audacity.
+- **Your MIDI notes.** Audacity 4 can't edit MIDI, but you can use the notes in another app. Click the **three-dot icon** on the track, then **Export as Audio/MIDI**.
+
+</Callout>
+
+## 2. Import your stems into Audacity
+
+1. [Install Audacity](/manual/getting-started/install-audacity) and create a new project.
+2. In the **Workspace** dropdown in the top right corner, choose [Music](/manual/workspaces/music). The timeline now shows bars and beats, and the toolbar shows the tempo.
+3. Set the [Tempo](/manual/toolbar/music#tempo) to the BPM of your BandLab song. Do this before you import, so the grid matches your stems. If you don't know the BPM, skip this step: your stems still play in time with each other.
+4. Open **File → Import…**, or press <Shortcut client:load keys="cmd+shift+i" />, and select all your stems at once. Each one gets its own track, named after the file.
+5. Check that every stem starts at the beginning of the timeline. Importing from the menu puts them there for you. If you drag files in instead, they start where you drop them.
+6. Press <Shortcut client:load keys="space" /> to play, and compare the result with your mixdown.
+
+BandLab keeps the silence before a part that comes in late, so your stems line up without moving anything. Some stems can be longer than others, because the tail of an effect or a drum sound is included.
+
+<Callout type="tip" title="If you see “Loop Tempo Detected”">
+
+In the Music workspace, Audacity looks for a tempo in files of a minute or less. You may see this message more than once, because it checks each stem.
+
+- **The first time:** if the BPM shown is right for your song, choose **Match project tempo to loop**. If it isn't, choose **Do nothing**.
+- **Every other time:** choose **Do nothing**. Your stems already fit together, and **Stretch loop to project tempo** can put them out of time.
+
+</Callout>
+
+<Pitfalls>
+
+**M4A files don't import.** [Install FFmpeg](/manual/installing-ffmpeg), or download the stems as WAV.
+
+**The mixdown sounds louder or more even than your stems.** BandLab may adjust the overall volume of the mixdown, but not of the stems. Adjust the volume of each track, using the mixdown as your guide.
+
+</Pitfalls>
+
+## 3. Save your project
+
+Press <Shortcut client:load keys="cmd+s" /> and choose where to keep it:
+
+- **Save to computer** creates an `.aup4` file on your drive. You don't need an account.
+- **Save to cloud** stores the project on audio.com. This needs an account and an internet connection.
+
+See [Save your project](/manual/getting-started/save-your-project) for more.
+
+## 4. Keep working on your song
+
+- **Record something new:** [Make your first recording](/manual/getting-started/make-your-first-recording)
+- **Cut, trim and move clips:** [Basic audio editing](/manual/getting-started/basic-audio-editing)
+- **Add effects:** [Apply your first effect](/manual/getting-started/apply-your-first-effect)
+
+## 5. Export your finished song
+
+1. Open **File → Export audio**, or press <Shortcut client:load keys="cmd+shift+e" />.
+2. Under **Type**, choose **Export full project audio**.
+3. Pick a format. WAV keeps full quality, and MP3 makes a smaller file for sharing.
+4. Click **Export**.
+
+## Common questions
+
+### Will I lose my BandLab projects?
+
+BandLab says they stay in your Library, and that you can keep downloading mixdowns and stems. Opening or editing them in Studio will need a paid membership.
+
+### Can I do this on my phone?
+
+Audacity runs on Windows, macOS and Linux only. Use a computer for these steps.
+
+_BandLab is a trademark of its owner. Audacity is not affiliated with or endorsed by BandLab._
