@@ -5,8 +5,13 @@ import badgeBWhite from "../../assets/img/musehub/musehub-badge-b-white.svg";
 import badgeCWhite from "../../assets/img/musehub/musehub-badge-c-white.svg";
 import badgeDownloadOn from "../../assets/img/musehub/musehub-badge-download-on.svg";
 
-/** @param {{ surface?: "hero" }} [props] */
-function DownloadMuseHubButton({ surface } = {}) {
+/**
+ * `stayOnPage` skips the hand-off to /post-download, for pages whose
+ * instructions the reader still needs after downloading.
+ *
+ * @param {{ surface?: "hero", stayOnPage?: boolean }} [props]
+ */
+function DownloadMuseHubButton({ surface, stayOnPage = false } = {}) {
   function handleClick(link, variant, experimentName) {
     const os = link.osLabel;
     trackEvent(
@@ -22,6 +27,7 @@ function DownloadMuseHubButton({ surface } = {}) {
       url: link.href,
       source: "primary-musehub-button",
     });
+    if (stayOnPage) return;
     setTimeout(() => {
       window.location.href = "/post-download";
     }, 2000);
